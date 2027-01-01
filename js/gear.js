@@ -1,9 +1,9 @@
 // The gear editor, the sheet's Inventory tab.
-import * as E from './engine.js?v=1798822771';
-import { h, modal, closeModal, drawer, closeDrawer, sure } from './dom.js?v=1798822771';
-import { icon } from './icons.js?v=1798822771';
-import { pick, search, badge } from './pick.js?v=1798822771';
-import { note } from './marks.js?v=1798822771';
+import * as E from './engine.js?v=1798822905';
+import { h, modal, closeModal, drawer, closeDrawer, sure } from './dom.js?v=1798822905';
+import { icon } from './icons.js?v=1798822905';
+import { pick, search, badge } from './pick.js?v=1798822905';
+import { note } from './marks.js?v=1798822905';
 
 const TYPES = [['gun', 'Guns'], ['round', 'Ammunition'], ['melee', 'Melee weapons'], ['bow', 'Bows'], ['explosive', 'Explosives'], ['armor', 'Armor'], ['gear', 'Other gear']];
 const KIND = { handgun: 'Handgun', rifle: 'Rifle', shotgun: 'Shotgun', special: 'Special' };
@@ -23,7 +23,7 @@ export const priceText = (p) => (p == null ? 'No price set' : p === 0 ? 'Free' :
 
 /** What an item does, for the side panel. */
 const itemText = (R, b) => [h('div', { class: 'tags left' }, [b.kind && KIND[b.kind], ...facts(b)].filter(Boolean).map((x) => badge(x))), b.ask ? note({ sev: 'ask', text: `Ask your GM. ${b.note || 'No shop sells it.'}` }) : null,
-  h('p', null, h('b', null, 'Price '), priceText(b.price)), b.text && b.text !== 'None' ? h('p', null, b.text + (/[.]$/.test(b.text) ? '' : '.')) : null, b.drawback && b.drawback !== 'None' ? h('p', null, h('b', null, 'Drawback '), b.drawback + '.') : null, traitNotes(R, b.traits || [])];
+  h('p', null, h('b', null, 'Price '), priceText(b.price), b.ask && b.t !== 'armor' && b.price != null ? ' or so, from a private seller' : ''), b.text && b.text !== 'None' ? h('p', null, b.text + (/[.]$/.test(b.text) ? '' : '.')) : null, b.drawback && b.drawback !== 'None' ? h('p', null, h('b', null, 'Drawback '), b.drawback + '.') : null, traitNotes(R, b.traits || [])];
 let query = '';
 
 export function inventory(ctx, c, save) {
@@ -66,5 +66,5 @@ export function inventory(ctx, c, save) {
   draw();
   return [h('div', { class: 'toolbar' }, search('Search items', () => query, (v) => { query = v; draw(); }), h('button', { type: 'button', class: 'plain' + (w.left < 0 ? ' badline' : ''), onclick: money }, `${w.left < 0 ? '–' : ''}${E.money(Math.abs(w.left))}`), h('button', { type: 'button', class: 'plain', onclick: addCustom }, 'Write One In'), h('button', { type: 'button', class: 'btn', onclick: addItem }, 'Add Item', icon('plus'))),
     all.filter((x) => ['money', 'earned', 'worn', 'named'].includes(x.at)).map(note), list,
-    c.items.some((i) => E.itemPrice(R, i).unpriced) ? h('p', { class: 'small dim' }, 'Guns, bows and melee weapons have no set price yet. Press an item’s name to enter what you paid.') : null];
+    c.items.some((i) => E.itemPrice(R, i).unpriced) ? h('p', { class: 'small dim' }, 'An item marked — has no set price. Press its name to enter what you paid.') : null];
 }

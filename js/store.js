@@ -1,4 +1,4 @@
-import { sanitize } from './engine.js?v=1798822771';
+import { sanitize } from './engine.js?v=1798822905';
 const KEY = 'trm-characters', GM = 'trm-gm';
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };

@@ -37,7 +37,7 @@ test('level 3 fighter', () => {
   assert.equal(strike(d, 'Winchester 1873').attack, 1 + 2 + 1); // only trained with guns
   assert.equal(d.skills.find((s) => s.id === 'athletics').total, 4 + 4 + 1);
   assert.equal(d.skills.find((s) => s.id === 'arcana').total, -2);
-  assert.equal(d.wallet.left, 7500 - 1800);
+  assert.equal(d.wallet.left, 7500 - 1800 - 200 - 900); // suit $18, axe $2, Winchester $9
   assert.deepEqual(ill(c), []);
 });
 test('level 5 desperado', () => {
@@ -104,7 +104,7 @@ test('links and files round-trip, and hostile input is cut down', async () => {
   assert.equal(x.level, 10); assert.equal(x.name, ''); assert.deepEqual(x.boosts.b1, ['str']); assert.equal(x.items.length, 1); assert.equal(x.items[0].qty, 0); E.derive(R, x); E.validate(R, x);
 });
 test('rules changes only name choices this character made', () => {
-  const c = fighter(); const R2 = { ...R, version: 3, changes: [...R.changes, { version: 3, note: 'x', ids: ['sudden-charge', 'fan-the-hammer'] }] };
+  const c = fighter(); const R2 = { ...R, version: 9, changes: [...R.changes, { version: 9, note: 'x', ids: ['sudden-charge', 'fan-the-hammer'] }] };
   assert.deepEqual(E.rulesChanges(R2, c).hit, ['sudden-charge']); assert.equal(E.rulesChanges(R, c), null);
 });
 test('data hangs together, and holds nothing meant for the GM', () => {

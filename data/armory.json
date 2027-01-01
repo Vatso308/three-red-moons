@@ -12,7 +12,8 @@
    "hands": 1,
    "traits": [
     "Concealable"
-   ]
+   ],
+   "price": 300
   },
   {
    "id": "webley-bull-dog",
@@ -28,6 +29,7 @@
     "Concealable",
     "slow load"
    ],
+   "price": 300,
    "revolver": true
   },
   {
@@ -43,6 +45,7 @@
    "traits": [
     "Slow load"
    ],
+   "price": 400,
    "revolver": true
   },
   {
@@ -58,6 +61,7 @@
    "traits": [
     "Quick draw"
    ],
+   "price": 800,
    "revolver": true
   },
   {
@@ -73,6 +77,7 @@
    "traits": [
     "Fast load"
    ],
+   "price": 700,
    "revolver": true
   },
   {
@@ -88,6 +93,7 @@
    "traits": [
     "Agile"
    ],
+   "price": 700,
    "revolver": true
   },
   {
@@ -103,6 +109,7 @@
    "traits": [
     "Shotgun barrel 1 (15 ft, scatter 5 ft)"
    ],
+   "price": 1200,
    "revolver": true
   },
   {
@@ -119,6 +126,7 @@
     "Kickback",
     "slow load"
    ],
+   "price": 900,
    "revolver": true
   },
   {
@@ -131,7 +139,8 @@
    "range": 100,
    "shots": 1,
    "hands": 2,
-   "traits": []
+   "traits": [],
+   "price": 400
   },
   {
    "id": "winchester-1866",
@@ -145,7 +154,8 @@
    "hands": 2,
    "traits": [
     "Slow load"
-   ]
+   ],
+   "price": 600
   },
   {
    "id": "winchester-1873",
@@ -159,7 +169,8 @@
    "hands": 2,
    "traits": [
     "Agile"
-   ]
+   ],
+   "price": 900
   },
   {
    "id": "winchester-1886-45-government",
@@ -173,7 +184,8 @@
    "hands": 2,
    "traits": [
     "Deadly d10"
-   ]
+   ],
+   "price": 1400
   },
   {
    "id": "spencer-carbine",
@@ -187,7 +199,8 @@
    "hands": 2,
    "traits": [
     "Fast load"
-   ]
+   ],
+   "price": 900
   },
   {
    "id": "vetterli-1871-carbine",
@@ -202,7 +215,8 @@
    "traits": [
     "Bolt action",
     "slow load"
-   ]
+   ],
+   "price": 900
   },
   {
    "id": "martini-henry",
@@ -216,7 +230,8 @@
    "hands": 2,
    "traits": [
     "Falling block"
-   ]
+   ],
+   "price": 800
   },
   {
    "id": "sharps-1874",
@@ -228,7 +243,8 @@
    "range": 150,
    "shots": 1,
    "hands": 2,
-   "traits": []
+   "traits": [],
+   "price": 900
   },
   {
    "id": "single-barrel-shotgun",
@@ -242,7 +258,8 @@
    "hands": 2,
    "traits": [
     "Scatter 10 ft"
-   ]
+   ],
+   "price": 300
   },
   {
    "id": "sawn-off",
@@ -256,7 +273,8 @@
    "hands": 1,
    "traits": [
     "Scatter 5 ft"
-   ]
+   ],
+   "price": 600
   },
   {
    "id": "coach-gun",
@@ -270,7 +288,8 @@
    "hands": 2,
    "traits": [
     "Scatter 10 ft"
-   ]
+   ],
+   "price": 700
   },
   {
    "id": "spencer-1882-pump",
@@ -285,7 +304,8 @@
    "traits": [
     "Scatter 10 ft",
     "slow load"
-   ]
+   ],
+   "price": 900
   },
   {
    "id": "winchester-1887-lever",
@@ -301,7 +321,8 @@
     "Kickback",
     "scatter 5 ft",
     "slow load"
-   ]
+   ],
+   "price": 900
   },
   {
    "id": "bergmann-1896-pistol",
@@ -318,6 +339,7 @@
     "concealable",
     "fast load"
    ],
+   "price": 6000,
    "ask": true
   },
   {
@@ -333,6 +355,7 @@
    "traits": [
     "Fast load"
    ],
+   "price": 6000,
    "ask": true
   },
   {
@@ -348,6 +371,7 @@
    "traits": [
     "Fast load"
    ],
+   "price": 6000,
    "ask": true
   },
   {
@@ -363,6 +387,7 @@
    "traits": [
     "Bolt action"
    ],
+   "price": 6000,
    "ask": true
   },
   {
@@ -380,6 +405,7 @@
     "kickback",
     "slow load"
    ],
+   "price": 6000,
    "ask": true
   },
   {
@@ -396,6 +422,7 @@
     "Kickback",
     "scatter 10 ft"
    ],
+   "price": 6000,
    "ask": true
   },
   {
@@ -411,6 +438,7 @@
    "traits": [
     "Shotgun barrel 2 (30 ft, scatter 10 ft)"
    ],
+   "price": 6000,
    "ask": true
   },
   {
@@ -427,6 +455,7 @@
     "Deadly d10",
     "disguised"
    ],
+   "price": 6000,
    "ask": true
   },
   {
@@ -443,6 +472,7 @@
     "Slow load",
     "temperamental"
    ],
+   "price": 6000,
    "ask": true
   },
   {
@@ -458,6 +488,7 @@
    "traits": [
     "Air-powered"
    ],
+   "price": 6000,
    "ask": true
   }
  ],
@@ -475,7 +506,8 @@
     "finesse",
     "thrown 10 ft",
     "versatile S"
-   ]
+   ],
+   "price": 20
   },
   {
    "id": "brass-knuckles",
@@ -488,7 +520,8 @@
    "traits": [
     "Agile",
     "free-hand"
-   ]
+   ],
+   "price": 20
   },
   {
    "id": "machete",
@@ -500,7 +533,8 @@
    "group": "sword",
    "traits": [
     "Sweep"
-   ]
+   ],
+   "price": 50
   },
   {
    "id": "baseball-bat",
@@ -512,7 +546,8 @@
    "group": "club",
    "traits": [
     "Two-hand d8"
-   ]
+   ],
+   "price": 10
   },
   {
    "id": "spear",
@@ -524,7 +559,8 @@
    "group": "spear",
    "traits": [
     "Thrown 20 ft"
-   ]
+   ],
+   "price": 10
   },
   {
    "id": "pitchfork",
@@ -534,7 +570,8 @@
    "dt": "P",
    "hands": 2,
    "group": "spear",
-   "traits": []
+   "traits": [],
+   "price": 20
   },
   {
    "id": "throwing-knives",
@@ -548,7 +585,8 @@
     "Agile",
     "finesse",
     "thrown 20 ft"
-   ]
+   ],
+   "price": 20
   },
   {
    "id": "bowie-knife",
@@ -562,7 +600,8 @@
     "Agile",
     "finesse",
     "versatile S"
-   ]
+   ],
+   "price": 100
   },
   {
    "id": "hatchet-or-tomahawk",
@@ -576,7 +615,8 @@
     "Agile",
     "sweep",
     "thrown 10 ft"
-   ]
+   ],
+   "price": 50
   },
   {
    "id": "cavalry-sabre",
@@ -589,7 +629,8 @@
    "traits": [
     "Forceful",
     "sweep"
-   ]
+   ],
+   "price": 200
   },
   {
    "id": "bullwhip",
@@ -605,7 +646,8 @@
     "nonlethal",
     "reach",
     "trip"
-   ]
+   ],
+   "price": 100
   },
   {
    "id": "war-club",
@@ -617,7 +659,8 @@
    "group": "club",
    "traits": [
     "Shove"
-   ]
+   ],
+   "price": 100
   },
   {
    "id": "cavalry-lance",
@@ -630,7 +673,8 @@
    "traits": [
     "Deadly d8",
     "reach"
-   ]
+   ],
+   "price": 200
   },
   {
    "id": "miners-pick",
@@ -642,7 +686,8 @@
    "group": "pick",
    "traits": [
     "Fatal d12"
-   ]
+   ],
+   "price": 100
   },
   {
    "id": "felling-axe",
@@ -654,7 +699,8 @@
    "group": "axe",
    "traits": [
     "Sweep"
-   ]
+   ],
+   "price": 200
   },
   {
    "id": "rail-hammer",
@@ -666,7 +712,8 @@
    "group": "hammer",
    "traits": [
     "Shove"
-   ]
+   ],
+   "price": 200
   },
   {
    "id": "katana",
@@ -681,6 +728,7 @@
     "two-hand d10",
     "versatile P"
    ],
+   "price": 3000,
    "ask": true,
    "note": "Brought by a Japanese swordsman who no longer has a lord."
   },
@@ -699,6 +747,7 @@
     "parry",
     "twin"
    ],
+   "price": 3000,
    "ask": true,
    "note": "Brought by enforcers in San Francisco’s Chinatown."
   },
@@ -716,6 +765,7 @@
     "reach",
     "trip"
    ],
+   "price": 3000,
    "ask": true,
    "note": "Brought by a travelling Chinese acrobat."
   },
@@ -731,6 +781,7 @@
     "Deadly d10",
     "sweep"
    ],
+   "price": 3000,
    "ask": true,
    "note": "Brought by someone who dug it out of a Mexican tomb, with the obsidian still sharp."
   },
@@ -746,6 +797,7 @@
     "Tethered",
     "thrown 20 ft"
    ],
+   "price": 3000,
    "ask": true,
    "note": "Brought by a New England whaler a long way from the sea."
   },
@@ -760,6 +812,7 @@
    "traits": [
     "Built-in pistol"
    ],
+   "price": 3000,
    "ask": true,
    "note": "Brought by a US Navy armory, decades ago."
   }
@@ -774,7 +827,8 @@
    "range": 120,
    "hands": "2",
    "group": "crossbow",
-   "traits": []
+   "traits": [],
+   "price": 300
   },
   {
    "id": "hunting-bow",
@@ -787,7 +841,8 @@
    "group": "bow",
    "traits": [
     "Deadly d10"
-   ]
+   ],
+   "price": 300
   },
   {
    "id": "war-bow",
@@ -801,7 +856,8 @@
    "traits": [
     "Deadly d10",
     "volley 30 ft"
-   ]
+   ],
+   "price": 600
   }
  ],
  "mods": [
@@ -1275,6 +1331,11 @@
    "id": "alchemists-toolkit",
    "name": "Alchemist's Toolkit",
    "price": 300
+  },
+  {
+   "id": "arrows-and-bolts",
+   "name": "Arrows and bolts",
+   "price": 1
   },
   {
    "id": "artisans-toolkit",

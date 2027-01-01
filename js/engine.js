@@ -215,7 +215,7 @@ function skillPotency(c, level) {
 // ---------- items
 export const baseItem = (R, it) => R.item.get(it.ref);
 export const itemName = (R, it) => it.name || (baseItem(R, it) || {}).name || it.ref.split(':').pop().replace(/-/g, ' ') || 'Unnamed item';
-/** Price of one, in copper, with everything fitted. `unpriced` means the armory has no price yet. */
+/** Price of one, in cents, with everything fitted. `unpriced` means it has no set price. */
 export function itemPrice(R, it) {
   const b = baseItem(R, it); let extra = 0;
   for (const m of it.mods || []) extra += (R.mod.get(m) || {}).price || 0;
