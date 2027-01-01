@@ -1,0 +1,1002 @@
+{
+ "races": [
+  {
+   "id": "human",
+   "name": "Human",
+   "rarity": "common",
+   "apart": "The most numerous race nearly everywhere",
+   "differ": "As in our world",
+   "hp": 8,
+   "size": "Medium",
+   "speed": 25,
+   "vision": "Normal",
+   "boosts": [],
+   "free": 2,
+   "flaws": [],
+   "src": "Player Core",
+   "lic": "ORC",
+   "features": []
+  },
+  {
+   "id": "dwarf",
+   "name": "Dwarf",
+   "rarity": "common",
+   "apart": "Short, dense and hard to poison",
+   "differ": "Beard, build and the colour of the eyes in the dark",
+   "hp": 10,
+   "size": "Medium",
+   "speed": 20,
+   "vision": "Darkvision",
+   "boosts": [
+    "con",
+    "wis"
+   ],
+   "free": 1,
+   "flaws": [
+    "cha"
+   ],
+   "src": "Player Core",
+   "lic": "ORC",
+   "features": [
+    {
+     "name": "Clan Dagger",
+     "text": "You get one Clan Dagger of your clan for free, as it was given to you at birth. Selling this dagger is a terrible taboo and earns you the disdain of other dwarves."
+    }
+   ]
+  },
+  {
+   "id": "orc",
+   "name": "Orc",
+   "rarity": "common",
+   "apart": "Tusks, heavy bones and wounds that close fast",
+   "differ": "Skin from slate grey to green-brown, and tusks from stubs to hooks",
+   "hp": 10,
+   "size": "Medium",
+   "speed": 25,
+   "vision": "Darkvision",
+   "boosts": [],
+   "free": 2,
+   "flaws": [],
+   "src": "Player Core",
+   "lic": "ORC",
+   "features": []
+  },
+  {
+   "id": "goblin",
+   "name": "Goblin",
+   "rarity": "common",
+   "apart": "Small, with teeth that grow back all their lives",
+   "differ": "Ear shape, and skin from ochre to moss",
+   "hp": 6,
+   "size": "Small",
+   "speed": 25,
+   "vision": "Darkvision",
+   "boosts": [
+    "cha",
+    "dex"
+   ],
+   "free": 1,
+   "flaws": [
+    "wis"
+   ],
+   "src": "Player Core",
+   "lic": "ORC",
+   "features": []
+  },
+  {
+   "id": "gnome",
+   "name": "Gnome",
+   "rarity": "common",
+   "apart": "Lose their colour, then their fingers, if nothing new happens to them",
+   "differ": "Hair in any colour, often the same shade for a whole village",
+   "hp": 8,
+   "size": "Small",
+   "speed": 25,
+   "vision": "Low-light vision",
+   "boosts": [
+    "cha",
+    "con"
+   ],
+   "free": 1,
+   "flaws": [
+    "str"
+   ],
+   "src": "Player Core",
+   "lic": "ORC",
+   "features": []
+  },
+  {
+   "id": "halfling",
+   "name": "Halfling",
+   "rarity": "common",
+   "apart": "Small, quick and easy to overlook",
+   "differ": "As humans do",
+   "hp": 6,
+   "size": "Small",
+   "speed": 25,
+   "vision": "Normal",
+   "boosts": [
+    "dex",
+    "wis"
+   ],
+   "free": 1,
+   "flaws": [
+    "str"
+   ],
+   "src": "Player Core",
+   "lic": "ORC",
+   "features": [
+    {
+     "name": "Keen Eyes",
+     "text": "Your eyes are sharp, allowing you to make out small details about Concealed or even Invisible creatures that others might miss. You gain a +2 circumstance bonus when using the Seek action to find Hidden or Undetected creatures within 30 feet of you. When you target an opponent that is concealed from you or hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one."
+    }
+   ]
+  },
+  {
+   "id": "elf",
+   "name": "Elf",
+   "rarity": "common",
+   "apart": "Live for centuries, with eyes that are all one colour",
+   "differ": "Height, ear length and the colour of the eyes",
+   "hp": 6,
+   "size": "Medium",
+   "speed": 30,
+   "vision": "Low-light vision",
+   "boosts": [
+    "dex",
+    "int"
+   ],
+   "free": 1,
+   "flaws": [
+    "con"
+   ],
+   "src": "Player Core",
+   "lic": "ORC",
+   "features": []
+  },
+  {
+   "id": "lizardfolk",
+   "name": "Lizardfolk",
+   "rarity": "uncommon",
+   "apart": "Scaled and cold to the touch, and they never stop growing",
+   "differ": "Scale pattern, crest and length of jaw",
+   "hp": 8,
+   "size": "Medium",
+   "speed": 25,
+   "vision": "Normal",
+   "boosts": [
+    "str",
+    "wis"
+   ],
+   "free": 1,
+   "flaws": [
+    "int"
+   ],
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "features": [
+    {
+     "name": "Aquatic Adaptation",
+     "text": "Your reptilian biology allows you to hold your breath for a long time. You gain the Breath Control general feat as a bonus feat."
+    },
+    {
+     "name": "Claws",
+     "text": "Your sharp claws offer an alternative to the fists other humanoids bring to a fight. You have a claw unarmed attack that deals 1d4 slashing damage and has the agile and finesse traits."
+    }
+   ]
+  },
+  {
+   "id": "ratfolk",
+   "name": "Ratfolk",
+   "rarity": "uncommon",
+   "apart": "Live in large families and carry food in their cheeks",
+   "differ": "Coat colour, and how much tail is left",
+   "hp": 6,
+   "size": "Small",
+   "speed": 25,
+   "vision": "Low-light vision",
+   "boosts": [
+    "dex",
+    "int"
+   ],
+   "free": 1,
+   "flaws": [
+    "str"
+   ],
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "features": [
+    {
+     "name": "Sharp Teeth",
+     "text": "Your prominent incisors offer an alternative to the fists other humanoids bring to a fight. You have a jaws unarmed attack that deals 1d4 piercing damage, is in the brawling group, and has the agile and finesse traits."
+    }
+   ]
+  },
+  {
+   "id": "tengu",
+   "name": "Tengu",
+   "rarity": "uncommon",
+   "apart": "Crow-headed, and able to repeat any voice they have heard",
+   "differ": "Black, grey, white or pied feathers",
+   "hp": 6,
+   "size": "Medium",
+   "speed": 25,
+   "vision": "Low-light vision",
+   "boosts": [
+    "dex"
+   ],
+   "free": 1,
+   "flaws": [],
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "features": [
+    {
+     "name": "Sharp Beak",
+     "text": "With your sharp beak, you are never without a weapon. You have a beak unarmed attack that deals 1d6 piercing damage. Your beak is in the brawling weapon group and has the finesse and unarmed traits."
+    }
+   ]
+  },
+  {
+   "id": "skeleton",
+   "name": "Skeleton",
+   "rarity": "rare",
+   "apart": "Someone who died and got back up",
+   "differ": "Whatever they were buried in",
+   "hp": 6,
+   "size": "Medium",
+   "speed": 25,
+   "vision": "Normal",
+   "boosts": [
+    "dex",
+    "cha"
+   ],
+   "free": 1,
+   "flaws": [
+    "int"
+   ],
+   "src": "Book of the Dead",
+   "lic": "OGL",
+   "features": [
+    {
+     "name": "Basic Undead Benefits",
+     "text": "Necril: You know the Necril language.\nUndead Vision: You gain low-light vision, or you gain darkvision if your ancestry already has low-light vision.\nVoid Healing: You are damaged by vitality damage and aren't healed by vitality healing effects. You don't take void damage and are healed by void effects that heal undead.\nVoid Survival: Unlike normal undead, you aren't destroyed when reduced to 0 Hit Points. Instead, powerful void energy attempts to keep you from being destroyed even in dire straits. You are knocked out and begin dying when reduced to 0 Hit Points. Because you're undead, many methods of bringing someone back from dying, such as Stabilize, don't benefit you. When you would die, you're destroyed rather than dead, just like other undead.\nImmunity to Death Effects: You're immune to death effects. This keeps you from being automatically killed or from having your dying value automatically increase, but it doesn't make you immune to other parts of the spell or effect. For example, you can still take mental damage and become frightened by a Phantasmal Killer, you just don't instantly die from it.\nDisease and Poison Protection: You gain a +1 circumstance bonus to saving throws (or any other defense) against disease and poison.\nUndead Hunger: While you don't eat or drink the same food as humanoids do, you usually have thirsts and hungers related to your undead state, such as a ghoul's hunger for humanoid flesh, a zombie's craving for brains, and a vampire's desire for blood. Additionally, while you don't sleep, you enter a state of quiescence for at least 4 hours a day to recuperate, which lets your undead flesh reknit and recover naturally. Many undead choose to rest when the sun is at its highest."
+    }
+   ]
+  },
+  {
+   "id": "automaton",
+   "name": "Automaton",
+   "rarity": "rare",
+   "apart": "Built in a workshop, with something alive inside",
+   "differ": "The maker’s style",
+   "hp": 8,
+   "size": "Medium",
+   "speed": 25,
+   "vision": "Low-light vision",
+   "boosts": [
+    "str"
+   ],
+   "free": 1,
+   "flaws": [],
+   "src": "Guns & Gears",
+   "lic": "ORC",
+   "features": [
+    {
+     "name": "Automaton Core",
+     "text": "Your body contains an automaton core infused with planar quintessence that grants you power to perform various tasks and houses your soul and life energy. This life energy flows through you much like the blood of humanoids. As a result, you are a living creature. You don't have the typical construct immunities, can be affected by effects that target a living creature, and can recover Hit Points normally via vitality energy. Additionally, you are not destroyed when reduced to 0 Hit Points. Instead, your life energy attempts to keep you active even in dire straits; you are knocked out and begin dying when reduced to 0 Hit Points."
+    },
+    {
+     "name": "Constructed Body",
+     "text": "Your physiological needs are different than those of living creatures. You don't need to eat or drink. You don't need to sleep, but you still need a daily period of rest. During this period of rest, you must enter a recuperating standby state for 2 hours, which is similar to sleeping except you are aware of your surroundings and don't take penalties for being Unconscious. Much like with sleeping, if you go too long without entering your standby state, you become Fatigued and can't recover until you enter standby for 2 hours."
+    }
+   ]
+  }
+ ],
+ "heritages": [
+  {
+   "id": "aiuvarin",
+   "name": "Aiuvarin",
+   "text": "You have elves, or possibly other aiuvarins, in your family tree. You have pointed ears and other telltale signs of elf heritage. You gain the elf trait, the aiuvarin trait, and low-light vision. In addition, when you gain an ancestry feat, you can choose from aiuvarin and elf feats in addition to those from your ancestry.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "traits": [
+    "aiuvarin"
+   ],
+   "mixed": [
+    "human",
+    "elf"
+   ],
+   "feats": [
+    "human",
+    "elf",
+    "aiuvarin"
+   ],
+   "vision": "low",
+   "alias": "half-elf"
+  },
+  {
+   "id": "ancient-elf",
+   "name": "Ancient Elf",
+   "text": "In your long life, you've dabbled in many paths and many styles. A typical ancient elf is at least 100 years old, though you might be younger at the GM's discretion. Choose a class other than your own. You gain the multiclass dedication feat for that class, even though you don't meet its level prerequisite. You must still meet its other prerequisites to gain the feat.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "elf"
+  },
+  {
+   "id": "ancient-blooded-dwarf",
+   "name": "Ancient-Blooded Dwarf",
+   "text": "Dwarven heroes of old could shrug off their enemies' magic, and some of that resistance manifests in you. You gain the Call on Ancient Blood reaction.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "dwarf"
+  },
+  {
+   "id": "arctic-elf",
+   "name": "Arctic Elf",
+   "text": "You dwell deep in the frozen north and have gained incredible resilience against cold environments, granting you cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "elf"
+  },
+  {
+   "id": "badlands-orc",
+   "name": "Badlands Orc",
+   "text": "You come from sun-scorched badlands, where long legs and an ability to withstand the elements helped you thrive. You can Hustle twice as long while exploring before you have to stop, and you treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme heat becomes severe, and so on).",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "orc"
+  },
+  {
+   "id": "battle-ready-orc",
+   "name": "Battle-Ready Orc",
+   "text": "You descend from a line of terrifying battlefield commanders. You become trained in Intimidation, and you gain the Intimidating Glare skill feat.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "fx": {
+    "skills": [
+     "intimidation"
+    ]
+   },
+   "race": "orc"
+  },
+  {
+   "id": "cavern-elf",
+   "name": "Cavern Elf",
+   "text": "You were born or spent many years in underground tunnels or caverns where light is scarce. You gain darkvision.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "elf",
+   "fx": {
+    "vision": "dark"
+   }
+  },
+  {
+   "id": "chameleon-gnome",
+   "name": "Chameleon Gnome",
+   "text": "You can slowly change the vibrancy and the exact color, and the coloration can be different across your body, allowing you to create patterns or other colorful designs. It takes a single action for minor localized shifts and up to an hour for dramatic shifts throughout your body. While you're asleep, the colors shift on their own in tune with your dreams, giving you an unusual coloration each morning. When you're in an area where your coloration is roughly similar to the environment (for instance, forest green in a forest), you can use the single action to make minor localized shifts designed to help you blend into your surroundings. This grants you a +2 circumstance bonus to Stealth checks until your surroundings shift in coloration or pattern.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "gnome"
+  },
+  {
+   "id": "charhide-goblin",
+   "name": "Charhide Goblin",
+   "text": "Your ancestors have always had a connection to fire and a thicker skin, which allows you to resist burning. You gain fire resistance equal to half your level (minimum 1). You can also recover from being on fire more easily. Your flat check to remove persistent fire damage is DC 10 instead of DC 15, which is reduced to DC 5 Flat check if another creature uses a particularly appropriate action to help.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "goblin"
+  },
+  {
+   "id": "cliffscale-lizardfolk",
+   "name": "Cliffscale Lizardfolk",
+   "text": "Your toes are adapted for gripping and climbing. You gain the Combat Climber feat as a bonus feat, and as long as you aren't wearing footwear, you can use the sticky pads on your feet to climb, leaving your hands free. Additionally, if you roll a success on an Athletics check to climb, you get a critical success instead.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "lizardfolk"
+  },
+  {
+   "id": "cloudleaper-lizardfolk",
+   "name": "Cloudleaper Lizardfolk",
+   "text": "Your body is light with flaps of skin along your limbs that catch the air that passes beneath you. As long as you can act and have enough room, you can open the flaps to slow any fall just enough to avoid taking damage (whether you have the room to do so depends on the GM's discretion).",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "lizardfolk"
+  },
+  {
+   "id": "compact-skeleton",
+   "name": "Compact Skeleton",
+   "text": "For tasks that require a lighter touch, gnome, goblin, and halfling remains are more suitable than a larger creature's. These smaller, nimbler skeletons fit well in a traveling chest, can be forced through tight spaces, and more easily avoid detection. Your size is Small instead of Medium. You gain the Quick Squeeze feat, even if you aren't trained in Acrobatics. Tight spaces not tight enough to require the Squeeze activity aren't difficult terrain for you.",
+   "src": "Book of the Dead",
+   "lic": "OGL",
+   "race": "skeleton"
+  },
+  {
+   "id": "death-warden-dwarf",
+   "name": "Death Warden Dwarf",
+   "text": "Your ancestors were tomb guardians, and their power to ward off death passed on to you. If you roll a success on a saving throw against an effect that has the void trait or was created by an undead creature, you get a critical success instead.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "dwarf"
+  },
+  {
+   "id": "deep-orc",
+   "name": "Deep Orc",
+   "text": "Your calloused hands and red eyes speak to a life spent in the deep darkness of mountain caverns, where you learned to battle on rocky cliffs and survive with minimal resources. You gain the Terrain Expertise skill feat for underground terrain and the Combat Climber skill feat.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "orc"
+  },
+  {
+   "id": "deep-rat",
+   "name": "Deep Rat",
+   "text": "Your ancestors lived deeper underground than other ratfolk, granting you the ability to see in the dark. You gain darkvision.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "ratfolk",
+   "fx": {
+    "vision": "dark"
+   }
+  },
+  {
+   "id": "desert-rat",
+   "name": "Desert Rat",
+   "text": "You are native to arid plains and likely grew up traveling the roads. If you have both hands free, you can increase your Speed to 30 feet as you run on all fours. In addition, environmental heat effects are one step less extreme for you, and you can go 10 times longer than normal before you are affected by starvation or thirst. However, unless you wear protective gear or take shelter, environmental cold effects are one step more extreme for you.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "ratfolk"
+  },
+  {
+   "id": "dhampir",
+   "name": "Dhampir",
+   "text": "You are the scion of a vampire, half living and half undead, gifted with uncanny charm and grace, a bloodless pallor, and elongated incisors. You gain the dhampir trait, in addition to the traits from your ancestry. You have the void healing ability, which means you are harmed by vitality damage and healed by void effects as if you were undead. You also gain low-light vision, or you gain darkvision if your ancestry already has low-light vision. You can select from dhampir feats and feats from your ancestry whenever you gain an ancestry feat.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "traits": [
+    "dhampir"
+   ],
+   "rarity": "uncommon",
+   "any": true,
+   "vision": "low"
+  },
+  {
+   "id": "dogtooth-tengu",
+   "name": "Dogtooth Tengu",
+   "text": "In addition to a beak, your mouth also features a number of vicious, pointed teeth. Some legends claim your powerful jaws can even bite through steel. While you aren't that strong yet, your fangs can still leave terrible wounds. Your beak unarmed attack gains the deadly d8 trait.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "tengu"
+  },
+  {
+   "id": "dromaar",
+   "name": "Dromaar",
+   "text": "Orcish strength emboldens your bloodline. You have a green tinge to your skin and other indicators of orc heritage. You gain the orc trait, the dromaar trait, and low-light vision. When you gain an ancestry feat, you can choose from dromaar and orc feats in addition to those from your ancestry.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "traits": [
+    "dromaar"
+   ],
+   "mixed": [
+    "human",
+    "orc"
+   ],
+   "feats": [
+    "human",
+    "orc",
+    "dromaar"
+   ],
+   "vision": "low",
+   "alias": "half-orc"
+  },
+  {
+   "id": "fey-touched-gnome",
+   "name": "Fey-Touched Gnome",
+   "text": "The blood of the fey flows through your veins, saturating you with their magic and making you truly one of them. You gain the fey trait, in addition to the gnome and humanoid traits. Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "gnome"
+  },
+  {
+   "id": "fodder-skeleton",
+   "name": "Fodder Skeleton",
+   "text": "Humans, and those who are physically closest to them, are the favored material of necromancers. They are readily available, and their physiology has been studied the most extensively, so these skeletons can be easily mass-produced. Despite their name, fodder skeletons make rather mobile foot soldiers due to how efficiently they transfer necromantic energy within their bodies. You have a base Speed of 30 feet, instead of 25 feet.",
+   "src": "Book of the Dead",
+   "lic": "OGL",
+   "race": "skeleton",
+   "fx": {
+    "speedSet": 30
+   }
+  },
+  {
+   "id": "forge-dwarf",
+   "name": "Forge Dwarf",
+   "text": "You have a remarkable adaptation to hot environments. This grants you fire resistance equal to half your level (minimum 1), and you treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme heat becomes severe, and so on).",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "dwarf"
+  },
+  {
+   "id": "frilled-lizardfolk",
+   "name": "Frilled Lizardfolk",
+   "text": "You can flare your neck frill and flex your dorsal spines, Demoralizing your foes. When you do, Demoralize loses the auditory trait and gains the visual trait, and you don't take a penalty when you attempt to Demoralize a creature that doesn't understand your language. You also gain the Threatening Approach action.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "lizardfolk"
+  },
+  {
+   "id": "grave-orc",
+   "name": "Grave Orc",
+   "text": "You were exposed to powerful necromantic energies that should have killed you—but you survived. Your skin is cold, clammy, and gray. You gain resistance to void damage equal to half your level (minimum 1). You also gain a +1 circumstance bonus to saving throws against effects with the death or void trait.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "orc"
+  },
+  {
+   "id": "gutsy-halfling",
+   "name": "Gutsy Halfling",
+   "text": "Your family line is known for keeping a level head and staving off fear when the chips were down. When you roll a success on a saving throw against an emotion effect, you get a critical success instead.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "halfling"
+  },
+  {
+   "id": "half-dwarf",
+   "name": "Half-dwarf",
+   "text": "You have the dwarf and human traits, and low-light vision. You can take ancestry feats from both lists.",
+   "src": "Three Red Moons",
+   "mixed": [
+    "human",
+    "dwarf"
+   ],
+   "feats": [
+    "human",
+    "dwarf"
+   ],
+   "vision": "low"
+  },
+  {
+   "id": "half-gnome",
+   "name": "Half-gnome",
+   "text": "You have the gnome and human traits, and low-light vision. You can take ancestry feats from both lists.",
+   "src": "Three Red Moons",
+   "mixed": [
+    "human",
+    "gnome"
+   ],
+   "feats": [
+    "human",
+    "gnome"
+   ],
+   "vision": "low"
+  },
+  {
+   "id": "hillock-halfling",
+   "name": "Hillock Halfling",
+   "text": "Accustomed to a calm life in the hills, your people find rest and relaxation especially replenishing, particularly when indulging in creature comforts. When you regain Hit Points overnight, add your level to the Hit Points regained. When anyone uses the Medicine skill to Treat your Wounds, you can eat a snack to add your level to the Hit Points you regain from their treatment.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "halfling"
+  },
+  {
+   "id": "hold-scarred-orc",
+   "name": "Hold-Scarred Orc",
+   "text": "You are part of an orc community that participates in ritual scarification or tattooing. The marks on your skin show your exceptional hardiness and vitality. You gain 12 Hit Points from your ancestry instead of 10. You also gain the Diehard feat.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "fx": {
+    "ancestryHp": 12
+   },
+   "race": "orc"
+  },
+  {
+   "id": "hunter-automaton",
+   "name": "Hunter Automaton",
+   "text": "You were designed to serve as a scout or assassin and have a body resembling a pack hunter like a large cat or wolf. Though you typically move like a quadruped, you can still stand and fight like a biped, allowing you to use all equipment normally. Your quadruped design allows you to move quickly; if you have both hands free, you can increase your Speed to 30 feet as you run on all fours.",
+   "src": "Guns & Gears",
+   "lic": "ORC",
+   "race": "automaton"
+  },
+  {
+   "id": "irongut-goblin",
+   "name": "Irongut Goblin",
+   "text": "You can subsist on food that most folks would consider spoiled. You can keep yourself fed with poor meals in a settlement as long as garbage is readily available, without using the Subsist downtime activity. You can eat and drink things when you are Sickened.\nYou gain a +2 circumstance bonus to saving throws against afflictions, against gaining the sickened condition, and to remove the sickened condition. When you roll a success on a Fortitude save affected by this bonus, you get a critical success instead. All these benefits apply only when the affliction or condition resulted from something you ingested.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "goblin"
+  },
+  {
+   "id": "jinxed-tengu",
+   "name": "Jinxed Tengu",
+   "text": "Your lineage has been exposed to curse after curse, and now they slide off your feathers like rain. If you succeed at a saving throw against a curse or misfortune effect, you get a critical success instead. When you would gain the Doomed condition, attempt a DC 17 Flat check. On a success, reduce the value of the doomed condition you would gain by 1.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "tengu"
+  },
+  {
+   "id": "longsnout-rat",
+   "name": "Longsnout Rat",
+   "text": "Your long snout gives you a keener sense of smell than most ratfolk. You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature's location. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind.\nIn addition, you gain a +2 circumstance bonus to Perception checks to Seek a creature or object within the range of your scent.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "ratfolk"
+  },
+  {
+   "id": "mage-automaton",
+   "name": "Mage Automaton",
+   "text": "The chamber housing your core has a more direct connection to the rest of your humanoid shape, allowing you to tap into your core's magical energy. You gain one cantrip from the arcane spell list. You can cast this spell as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.",
+   "src": "Guns & Gears",
+   "lic": "ORC",
+   "race": "automaton"
+  },
+  {
+   "id": "monstrous-skeleton",
+   "name": "Monstrous Skeleton",
+   "text": "Inhuman skeletons are often created for both their deadly physical attacks and their terrifying appearances. Beasts and monstrous humanoids with the strangest skeletons tend to be the centerpiece of the collection of a necromancer skilled enough to raise one. You gain a claw, horn, tail, or wing unarmed attack that deals 1d6 damage. A claw deals slashing damage, a horn deals piercing damage, and a tail or wing deals bludgeoning damage. This unarmed attack is in the brawling group and has the finesse and unarmed traits.",
+   "src": "Book of the Dead",
+   "lic": "OGL",
+   "race": "skeleton"
+  },
+  {
+   "id": "moonborn",
+   "name": "Moonborn",
+   "text": "You were born on a night when the red moons were up, and the county has a file on you. You gain low-light vision, or darkvision if you already had it. Choose one mark.",
+   "src": "Three Red Moons",
+   "any": true,
+   "vision": "up",
+   "marks": [
+    {
+     "id": "teeth",
+     "name": "Second row of teeth",
+     "text": "You have a jaws attack that deals 1d6 piercing damage."
+    },
+    {
+     "id": "joint",
+     "name": "An extra joint in each arm",
+     "text": "You gain a +1 circumstance bonus to Grapple and Escape."
+    },
+    {
+     "id": "eyelids",
+     "name": "No eyelids",
+     "text": "You sleep with your eyes open, and take no Perception penalty while you do."
+    },
+    {
+     "id": "heartbeats",
+     "name": "Two heartbeats",
+     "text": "When you go down, you bleed out at the end of your fourth turn, not your third."
+    }
+   ]
+  },
+  {
+   "id": "mountainkeeper-tengu",
+   "name": "Mountainkeeper Tengu",
+   "text": "You come from a line of tengu ascetics, leaving you with a link to the spirits of the world and the Great Beyond. You can cast the Vitality Lash cantrip as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. Each time you cast a spell from a tengu heritage or ancestry feat, you can decide whether it's a divine or primal spell.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "tengu"
+  },
+  {
+   "id": "nomadic-halfling",
+   "name": "Nomadic Halfling",
+   "text": "Your ancestors have traveled from place to place for generations, never content to settle down. You gain two additional languages of your choice, chosen from among the common and uncommon languages available to you, and every time you take the Multilingual feat, you gain another new language.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "halfling"
+  },
+  {
+   "id": "rainfall-orc",
+   "name": "Rainfall Orc",
+   "text": "You were born in a rain forest with only tangles of trees providing protection from torrential rainstorms and flash floods. You've learned to move adeptly through jungle terrain and resist the various ailments common in humid environs. You gain a +2 circumstance bonus to Athletics checks to Climb or Swim and a +1 circumstance bonus to saving throws against diseases.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "orc"
+  },
+  {
+   "id": "razortooth-goblin",
+   "name": "Razortooth Goblin",
+   "text": "Your family's teeth are formidable weapons. You gain a jaws unarmed attack that deals 1d6 piercing damage. Your jaws are in the brawling group and have the finesse and unarmed traits.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "goblin"
+  },
+  {
+   "id": "rock-dwarf",
+   "name": "Rock Dwarf",
+   "text": "Your ancestors lived and worked among the ancient stones of the mountains or the depths of the earth. This makes you solid as a rock when you plant your feet. You gain a +2 circumstance bonus to your Fortitude or Reflex DC against attempts to Reposition, Shove, or Trip you. This bonus also applies to saving throws against spells or effects that attempt to force you to move or knock you Prone.\nIn addition, if any effect would force you to move 10 feet or more, you are moved only half the distance.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "dwarf"
+  },
+  {
+   "id": "sandstrider-lizardfolk",
+   "name": "Sandstrider Lizardfolk",
+   "text": "Your thick scales help you retain water and combat the sun's glare. You gain fire resistance equal to half your level (minimum 1). Environmental heat effects are one step less extreme for you, and you can go 10 times as long as normal before you are affected by starvation or thirst. However, unless you wear protective gear or take shelter, environmental cold effects are one step more extreme for you.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "lizardfolk"
+  },
+  {
+   "id": "seer-elf",
+   "name": "Seer Elf",
+   "text": "You have an inborn ability to detect and understand magical phenomena. You can cast the Detect Magic cantrip as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\nIn addition, you gain a +1 circumstance bonus to checks to Identify Magic and to Decipher Writing of a magical nature. These skill actions typically use the Arcana, Nature, Occultism, or Religion skill.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "elf"
+  },
+  {
+   "id": "sensate-gnome",
+   "name": "Sensate Gnome",
+   "text": "You see all colors as brighter, hear all sounds as richer, and especially smell all scents with incredible detail. You gain a special sense: imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine the exact location of a creature. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind.\nIn addition, you gain a +2 circumstance bonus to Perception checks whenever you're trying to locate an undetected creature that is within the range of your scent.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "gnome"
+  },
+  {
+   "id": "sewer-rat",
+   "name": "Sewer Rat",
+   "text": "You come from a long line of ratfolk with a community based in the sewers beneath a large settlement. You are immune to the disease putrid plague. You gain a +1 circumstance bonus to saving throws against diseases and poisons. If you roll a success on a saving throw against a disease or poison, you get a critical success instead. If you have a different ability that would improve the save in this way (such as the Battle Hardened fighter class feature), if you roll a critical failure on the save you get a failure instead.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "ratfolk"
+  },
+  {
+   "id": "shadow-rat",
+   "name": "Shadow Rat",
+   "text": "Your ancestors lived in dark spaces underground, granting you dark fur and a vaguely unnatural mien. You gain the trained proficiency rank in Intimidation and can use Intimidation to Coerce animals. When you Demoralize an animal, you don't take a penalty for not sharing a language with it. If you would automatically become trained in Intimidation (from your background or class, for example), you become trained in another skill of your choice.\nAnimals' attitudes toward you begin one degree worse than normal, usually starting at unfriendly instead of indifferent for domesticated animals, and hostile instead of unfriendly for wild animals.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "fx": {
+    "skills": [
+     "intimidation"
+    ]
+   },
+   "race": "ratfolk"
+  },
+  {
+   "id": "sharpshooter-automaton",
+   "name": "Sharpshooter Automaton",
+   "text": "Your lithe, humanoid shape is designed for speed and accuracy suitable for ranged combat. You gain the Automaton Aim action.",
+   "src": "Guns & Gears",
+   "lic": "ORC",
+   "race": "automaton"
+  },
+  {
+   "id": "skilled-human",
+   "name": "Skilled Human",
+   "text": "Your ingenuity allows you to train in a wide variety of skills. You become trained in one skill of your choice. At 5th level, you become an expert in the chosen skill.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "human",
+   "fx": {
+    "train": 1
+   }
+  },
+  {
+   "id": "skyborn-tengu",
+   "name": "Skyborn Tengu",
+   "text": "Your bones may be especially light, you may be a rare tengu with wings, or your connection to the spirits of wind and sky might be stronger than most, slowing your descent through the air. You take no damage from falling, regardless of the distance you fall.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "tengu"
+  },
+  {
+   "id": "snow-goblin",
+   "name": "Snow Goblin",
+   "text": "You are acclimated to living in frigid lands and have skin ranging from sky blue to navy in color, as well as blue fur. You gain cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "goblin"
+  },
+  {
+   "id": "snow-rat",
+   "name": "Snow Rat",
+   "text": "You have a thicker coat and bulkier frame to defend against the cold, granting you cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "ratfolk"
+  },
+  {
+   "id": "stormtossed-tengu",
+   "name": "Stormtossed Tengu",
+   "text": "Whether due to a blessing from Hei Feng or hatching from your egg during a squall, you are resistant to storms. You gain electricity resistance equal to half your level (minimum 1). You automatically succeed at the flat check to target a Concealed creature if that creature is concealed only by rain or fog.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "tengu"
+  },
+  {
+   "id": "strong-blooded-dwarf",
+   "name": "Strong-Blooded Dwarf",
+   "text": "Your blood runs hearty and strong, and you can shake off toxins. You gain poison resistance equal to half your level (minimum 1), and each of your successful saving throws against a poison affliction reduces its stage by 2, or by 1 for a virulent poison. Each critical success against an ongoing poison reduces its stage by 3, or by 2 for a virulent poison.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "dwarf"
+  },
+  {
+   "id": "sturdy-skeleton",
+   "name": "Sturdy Skeleton",
+   "text": "Certain hazardous conditions are not suitable for the average skeleton, so a necromancer might choose to reanimate the bones of a dwarf, orc, or other creature with a reputation for sturdiness. You have 10 Hit Points instead of 6 and gain the Diehard feat.",
+   "src": "Book of the Dead",
+   "lic": "OGL",
+   "fx": {
+    "ancestryHp": 10
+   },
+   "race": "skeleton"
+  },
+  {
+   "id": "taloned-tengu",
+   "name": "Taloned Tengu",
+   "text": "Your talons are every bit as sharp and strong as your beak. You gain a talons unarmed attack that deals 1d4 slashing damage. Your talons are in the brawling group and have the agile, finesse, unarmed, and versatile P traits.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "tengu"
+  },
+  {
+   "id": "tunnel-rat",
+   "name": "Tunnel Rat",
+   "text": "You can easily compress your body and squeeze through gaps. You gain the Quick Squeeze feat as a bonus feat, even if you aren't trained in Acrobatics. Tight spaces not tight enough to require the Squeeze action aren't difficult terrain for you.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "ratfolk"
+  },
+  {
+   "id": "twilight-halfling",
+   "name": "Twilight Halfling",
+   "text": "Your ancestors performed many secret acts under the concealing cover of dusk, whether for good or ill, and over time they developed the ability to see in twilight beyond even the usual keen sight of halflings. You gain low-light vision.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "halfling",
+   "fx": {
+    "vision": "low"
+   }
+  },
+  {
+   "id": "umbral-gnome",
+   "name": "Umbral Gnome",
+   "text": "Whether from a connection to dark or shadowy fey, from the underground gnomes known as drathnelar, or from another source, you can see in complete darkness. You gain darkvision.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "gnome",
+   "fx": {
+    "vision": "dark"
+   }
+  },
+  {
+   "id": "unbreakable-goblin",
+   "name": "Unbreakable Goblin",
+   "text": "You're able to bounce back from injuries easily due to an exceptionally thick skull, cartilaginous bones, or some other mixed blessing. You gain 10 Hit Points from your ancestry instead of 6. When you fall, reduce the falling damage you take as though you had fallen half the distance.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "fx": {
+    "ancestryHp": 10
+   },
+   "race": "goblin"
+  },
+  {
+   "id": "unseen-lizardfolk",
+   "name": "Unseen Lizardfolk",
+   "text": "You can change your skin color to blend in with your surroundings, making minor shifts with a single action and dramatic changes over the course of an hour. When you're in an area where your coloration is roughly similar to the environment (for instance, forest green in a forest), you can use the minor, single-action application of this ability to make localized changes that help you blend into your surroundings, gaining a +2 circumstance bonus to Stealth checks until your surroundings change in coloration or pattern.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "lizardfolk"
+  },
+  {
+   "id": "versatile-human",
+   "name": "Versatile Human",
+   "text": "Humanity's versatility and ambition have fueled its ascendance to be the most common ancestry in most nations throughout the world. Select a general feat of your choice for which you meet the prerequisites (as with your ancestry feat, you can select this general feat at any point during character creation).",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "human",
+   "fx": {
+    "slot": "general"
+   }
+  },
+  {
+   "id": "warrior-automaton",
+   "name": "Warrior Automaton",
+   "text": "Sporting a bulkier, powerful design, your body has been designed for combat. You have a bulky, humanoid shape. The damage die for your fist increases to 1d6 instead of 1d4. You don't take a penalty when making a lethal attack with your fist or any other unarmed attack.",
+   "src": "Guns & Gears",
+   "lic": "ORC",
+   "race": "automaton"
+  },
+  {
+   "id": "wavediver-tengu",
+   "name": "Wavediver Tengu",
+   "text": "You're one of the rare tengu who can cut through water like a bird through air, and you often lurk in rivers or oceans where few expect you. You gain a swim Speed of 15 feet.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "tengu"
+  },
+  {
+   "id": "wellspring-gnome",
+   "name": "Wellspring Gnome",
+   "text": "Some other source of magic has a greater hold on you than the primal magic of your fey lineage does. This connection might come from an occult plane or an ancient occult song; a deity, celestial, or fiend; magical effluent left behind by a mage war; or ancient rune magic.\nChoose arcane, divine, or occult. You gain one cantrip from that magical tradition's spell list. You can cast this spell as an innate spell at will, as a spell of your chosen tradition. A cantrip is heightened to a spell rank equal to half your level rounded up. Whenever you gain a primal innate spell from a gnome ancestry feat, change its tradition from primal to your chosen tradition.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "gnome"
+  },
+  {
+   "id": "wetlander-lizardfolk",
+   "name": "Wetlander Lizardfolk",
+   "text": "Your family is descended from the most common lizardfolk heritage, and you are accustomed to aquatic environments. You gain a 15-foot swim Speed.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "lizardfolk"
+  },
+  {
+   "id": "whisper-elf",
+   "name": "Whisper Elf",
+   "text": "Your ears are finely tuned, able to detect even the slightest whispers of sound. You gain a +2 circumstance bonus when using the Seek action to find Hidden or Undetected creatures within 30 feet of you. When you target an opponent that is Concealed from you or hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one. This benefit doesn't apply if you can't hear or if the creature is incapable of making sound (for example, if it's affected by a Silence spell).",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "elf"
+  },
+  {
+   "id": "wildwood-halfling",
+   "name": "Wildwood Halfling",
+   "text": "You hail from deep within a jungle or forest, and you've learned how to use your small size to wriggle through undergrowth and other obstacles. You ignore any difficult terrain caused by plants and fungi, such as bushes, vines, and undergrowth.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "halfling"
+  },
+  {
+   "id": "winter-orc",
+   "name": "Winter Orc",
+   "text": "Your ancestors survived in cold climates. You become trained in Survival, and you treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
+   "src": "Player Core",
+   "lic": "ORC",
+   "fx": {
+    "skills": [
+     "survival"
+    ]
+   },
+   "race": "orc"
+  },
+  {
+   "id": "woodland-elf",
+   "name": "Woodland Elf",
+   "text": "You're adapted to life in the forest, the deep jungle, or a similar environment, and you know how to climb trees and use foliage to your advantage. When Climbing trees, vines, and other foliage, you move at half your Speed on a success and at full Speed on a critical success (and you move at full Speed on a success if you have Quick Climb). This doesn't affect you if you're using a climb Speed.\nYou can always use the Take Cover action when you are within forest terrain to gain cover, even if you're not next to an obstacle you can Take Cover behind.",
+   "src": "Player Core",
+   "lic": "ORC",
+   "race": "elf"
+  },
+  {
+   "id": "woodstalker-lizardfolk",
+   "name": "Woodstalker Lizardfolk",
+   "text": "You move easily through thick forest and jungle, using every branch or bush. You can always use the Take Cover action when in forest or jungle terrain to gain cover, even if you're not next to an obstacle you would normally be able to Take Cover behind. You gain the Terrain Stalker feat, even if you're not trained in Stealth, and you must choose underbrush as your chosen terrain.",
+   "src": "Player Core 2",
+   "lic": "ORC",
+   "race": "lizardfolk"
+  }
+ ],
+ "illnesses": [
+  {
+   "id": "healthy",
+   "name": "Healthy",
+   "text": ""
+  },
+  {
+   "id": "sleeping-sickness",
+   "name": "Sleeping sickness",
+   "text": "You need ten hours of sleep, and take a –2 penalty to initiative if you were woken for the fight"
+  },
+  {
+   "id": "thin-blood",
+   "name": "Thin blood",
+   "text": "When you go down, you bleed out one turn sooner"
+  },
+  {
+   "id": "weak-lungs",
+   "name": "Weak lungs",
+   "text": "–1 to Fortitude saves against poison, smoke and disease"
+  },
+  {
+   "id": "clouded-eyes",
+   "name": "Clouded eyes",
+   "text": "–1 to Perception checks that rely on sight"
+  },
+  {
+   "id": "brittle-bones",
+   "name": "Brittle bones",
+   "text": "You take 1 extra damage per die from falls and bear traps"
+  }
+ ],
+ "brain": "Part of your brain never formed. Agree with the GM on one thing your character can’t do, such as read, count or judge danger. You fail any check that depends on it, unless someone you trust is beside you and helping. Then you roll as normal."
+}

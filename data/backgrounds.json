@@ -1,0 +1,158 @@
+[
+ {
+  "id": "railway-hand",
+  "name": "Railway hand",
+  "boost": [
+   "str",
+   "con"
+  ],
+  "skill": "athletics",
+  "lore": "Railroad Lore",
+  "feat": "hefty-hauler",
+  "saw": "A cattle car came in sealed. The foreman had you hose it out through the slats"
+ },
+ {
+  "id": "boilermaker",
+  "name": "Boilermaker",
+  "boost": [
+   "int",
+   "con"
+  ],
+  "skill": "crafting",
+  "lore": "Engineering Lore",
+  "feat": "specialty-crafting",
+  "saw": "There were teeth fused to the inside of a new boiler"
+ },
+ {
+  "id": "army-deserter",
+  "name": "Army deserter",
+  "boost": [
+   "dex",
+   "con"
+  ],
+  "skill": "stealth",
+  "lore": "Warfare Lore",
+  "feat": "terrain-stalker",
+  "saw": "Men shot at dawn answered roll call at noon, and the sergeant marked them present"
+ },
+ {
+  "id": "field-surgeon",
+  "name": "Field surgeon",
+  "boost": [
+   "int",
+   "wis"
+  ],
+  "skill": "medicine",
+  "lore": "Surgery Lore",
+  "feat": "battle-medicine",
+  "saw": "An arm you had taken off was holding a cup the next morning"
+ },
+ {
+  "id": "gravedigger",
+  "name": "Gravedigger",
+  "boost": [
+   "con",
+   "wis"
+  ],
+  "skill": "religion",
+  "lore": "Burial Lore",
+  "feat": "pilgrims-token",
+  "saw": "A coffin weighed more on the second day than on the first"
+ },
+ {
+  "id": "claim-jumper",
+  "name": "Claim jumper",
+  "boost": [
+   "dex",
+   "cha"
+  ],
+  "skill": "deception",
+  "lore": "Mining Lore",
+  "feat": "lie-to-me",
+  "saw": "The man whose claim you took was digging there a week after you buried him"
+ },
+ {
+  "id": "company-clerk",
+  "name": "Company clerk",
+  "boost": [
+   "int",
+   "wis"
+  ],
+  "skill": "society",
+  "lore": "Accounting Lore",
+  "feat": "glean-contents",
+  "saw": "You paid a dead man’s wages for two years, and somebody signed for them"
+ },
+ {
+  "id": "telegraph-operator",
+  "name": "Telegraph operator",
+  "boost": [
+   "int",
+   "dex"
+  ],
+  "skill": "society",
+  "lore": "Telegraph Lore",
+  "feat": "read-lips",
+  "saw": "A station that had burned down asked for you by name"
+ },
+ {
+  "id": "cattle-drover",
+  "name": "Cattle drover",
+  "boost": [
+   "str",
+   "wis"
+  ],
+  "skill": "nature",
+  "lore": "Herding Lore",
+  "feat": "train-animal",
+  "saw": "One of the steers had hands. It went to market with the rest"
+ },
+ {
+  "id": "homesteader",
+  "name": "Homesteader",
+  "boost": [
+   "con",
+   "wis"
+  ],
+  "skill": "nature",
+  "lore": "Farming Lore",
+  "feat": "natural-medicine",
+  "saw": "The well started bringing up hair, and it was the only well"
+ },
+ {
+  "id": "card-sharp",
+  "name": "Card sharp",
+  "boost": [
+   "dex",
+   "cha"
+  ],
+  "skill": "thievery",
+  "lore": "Gambling Lore",
+  "feat": "pickpocket",
+  "saw": "A man bet his eyes, lost, and paid at the table"
+ },
+ {
+  "id": "bounty-hunter",
+  "name": "Bounty hunter",
+  "boost": [
+   "str",
+   "wis"
+  ],
+  "skill": "survival",
+  "lore": "Legal Lore",
+  "feat": "experienced-tracker",
+  "saw": "You have brought in the same man twice, dead both times"
+ },
+ {
+  "id": "tent-preacher",
+  "name": "Tent preacher",
+  "boost": [
+   "wis",
+   "cha"
+  ],
+  "skill": "diplomacy",
+  "lore": "Scripture Lore",
+  "feat": "group-impression",
+  "saw": "A man in the back row sang every hymn with his mouth sewn shut"
+ }
+]

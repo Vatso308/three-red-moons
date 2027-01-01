@@ -1,0 +1,116 @@
+// Each expected number below was worked out by hand from the rules.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import * as E from '../js/engine.js';
+const load = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+const R = E.indexRules(Object.fromEntries(['version', 'races', 'backgrounds', 'classes', 'feats', 'armory', 'rules'].map((f) => [f, load(f)])));
+const item = (ref, o = {}) => ({ uid: E.newId(), ref, qty: 1, ...o });
+const ill = (c) => E.validate(R, c).filter((x) => x.sev === 'illegal').map((x) => x.text);
+
+function fighter() {
+  const c = E.blankCharacter(R, { level: 3 });
+  Object.assign(c, { name: 'Ned', grudge: 'The sergeant', race: 'human', heritage: 'versatile-human', background: 'railway-hand', cls: 'fighter', key: 'str', classSkill: 'acrobatics' });
+  c.boosts = { race: ['str', 'con'], bg: ['str', 'con'], b1: ['str', 'con', 'dex', 'wis'], b5: [], b10: [] };
+  c.trained = ['intimidation', 'medicine', 'survival']; c.increases = { 3: 'athletics' }; c.potency = { 3: 'athletics' };
+  c.feats = { 'general-heritage': { id: 'toughness' }, 'ancestry-1': { id: 'cooperative-nature' }, 'class-1': { id: 'sudden-charge' }, 'class-2': { id: 'drag-them-out' }, 'skill-2': { id: 'battle-medicine' }, 'general-3': { id: 'fleet' } };
+  c.items = [item('armor:boiler-plate-suit', { worn: true }), item('melee:felling-axe'), item('gun:winchester-1873', { loaded: 15 })];
+  return c;
+}
+function slinger(level = 5) {
+  const c = E.blankCharacter(R, { level });
+  Object.assign(c, { name: 'Kid', grudge: 'A banker', race: 'elf', heritage: 'cavern-elf', background: 'card-sharp', cls: 'gunslinger', way: 'desperado', classSkill: 'deception' });
+  c.boosts = { race: ['cha'], bg: ['dex', 'con'], b1: ['dex', 'con', 'wis', 'cha'], b5: ['dex', 'con', 'wis', 'cha'], b10: ['dex', 'con', 'wis', 'cha'] };
+  return c;
+}
+const strike = (d, n) => d.strikes.find((s) => s.name === n);
+
+test('level 3 fighter', () => {
+  const c = fighter(), d = E.derive(R, c);
+  assert.deepEqual(d.a, { str: 4, dex: 1, con: 3, int: 0, wis: 1, cha: 0 });
+  assert.equal(d.hp, 8 + 3 * (10 + 3 + 1)); // human 8, fighter 10, Con 3, Toughness 1
+  assert.equal(d.ac, 10 + 1 + 2 + 5);
+  assert.deepEqual([d.saves.fortitude.total, d.saves.reflex.total, d.saves.will.total, d.perception.total], [7, 5, 5, 5]);
+  assert.equal(d.speed, 25 + 5 - 10 + 5); // Fleet, heavy armor, Strength met
+  assert.equal(d.classDc, 16);
+  assert.deepEqual([strike(d, 'Felling axe').attack, strike(d, 'Felling axe').damage], [4 + 4 + 1, '1d12 + 4 S']);
+  assert.equal(strike(d, 'Winchester 1873').attack, 1 + 2 + 1); // only trained with guns
+  assert.equal(d.skills.find((s) => s.id === 'athletics').total, 4 + 4 + 1);
+  assert.equal(d.skills.find((s) => s.id === 'arcana').total, -2);
+  assert.equal(d.wallet.left, 7500 - 1800);
+  assert.deepEqual(ill(c), []);
+});
+test('level 5 desperado', () => {
+  const c = slinger(); c.items = [item('armor:leather-duster', { worn: true, work: 'fitted' }), item('gun:colt-single-action-army'), item('gun:colt-walker'), item('melee:bowie-knife')];
+  const d = E.derive(R, c);
+  assert.deepEqual(d.a, { str: 0, dex: 4, con: 2, int: 1, wis: 2, cha: 3 }); // dex 4 takes two boosts to rise; elf con flaw
+  assert.equal(d.hp, 6 + 5 * (8 + 2));
+  assert.equal(d.ac, 10 + 4 + 2 + 1 + 1);
+  assert.deepEqual([strike(d, 'Colt Single Action Army').attack, strike(d, 'Colt Single Action Army').damage], [4 + 6 + 1, '2d8 P + 1d4 precision']);
+  assert.deepEqual([strike(d, 'Colt Walker').attack, strike(d, 'Colt Walker').damage], [4 + 6 + 1 - 2, '2d10 + 1 P + 1d4 precision']); // kickback, Str 0
+  assert.equal(strike(d, 'Bowie knife').attack, 4 + 4 + 1);
+  assert.equal(d.vision, 'Darkvision');
+  assert.equal(E.trainedAllowance(R, c).n, 3 + 1);
+  assert.equal(E.reloadSize(R, c, item('gun:colt-walker')), 6); // Full Cylinder
+});
+test('level 10 numbers', () => {
+  const s = slinger(10); s.items = [item('gun:sharps-1874')]; const d = E.derive(R, s);
+  assert.equal(d.a.dex, 5); assert.equal(strike(d, 'Sharps 1874').attack, 5 + 6 + 2); assert.equal(strike(d, 'Sharps 1874').damage, '2d12 + 3 P + 1d4 precision');
+  assert.equal(d.perception.total, 3 + 6 + 1); assert.equal(d.classDc, 10 + 5 + 4);
+  const f = fighter(); f.level = 10; f.group = 'axe'; f.boosts.b5 = ['str', 'con', 'dex', 'wis']; f.boosts.b10 = ['str', 'con', 'dex', 'wis']; f.items[0].work = 'masterwork';
+  const g = E.derive(R, f);
+  assert.equal(g.a.str, 5); assert.equal(strike(g, 'Felling axe').attack, 5 + 6 + 2); assert.equal(strike(g, 'Felling axe').damage, '2d12 + 8 S');
+  assert.equal(strike(g, 'Winchester 1873').attack, 3 + 4 + 2); assert.equal(g.saves.fortitude.total, 4 + 6 + 1); assert.equal(g.ac, 10 + 1 + 2 + 5 + 1);
+});
+test('wounds and scars', () => {
+  const c = fighter(), before = E.derive(R, c);
+  c.play.wounds = ['bad-arm', 'bad-leg', 'cracked-ribs'].map((id, slot) => ({ slot, id, days: null })); c.play.scars = ['lost-eye'];
+  const d = E.derive(R, c);
+  assert.equal(strike(d, 'Felling axe').attack, strike(before, 'Felling axe').attack - 1); assert.equal(d.speed, before.speed - 10);
+  assert.equal(d.saves.fortitude.total, before.saves.fortitude.total - 1); assert.equal(d.perception.total, before.perception.total - 1); assert.equal(d.breath, Math.floor(d.hp / 2));
+  c.play.wounds = [{ slot: 0, id: 'gut-wound', days: null }]; assert.equal(E.derive(R, c).breath, Math.floor(d.hp / 4));
+});
+test('gun mods', () => {
+  const g = E.gunStats(R, item('gun:coach-gun', { mods: ['cut-down'] })); assert.deepEqual([g.die, g.range, g.hands], [8, 15, 1]);
+  assert.equal(E.gunStats(R, item('gun:sharps-1874', { mods: ['long-barrel'] })).range, 225);
+  assert.match(E.modProblem(R, item('gun:sharps-1874'), 'speedloader'), /revolvers/);
+});
+test('illegal choices are kept and reported', () => {
+  const has = (f, re) => { const c = fighter(); f(c); assert.ok(ill(c).some((t) => re.test(t)), `${re} not in ${ill(c).join(' | ')}`); };
+  has((c) => { c.boosts.b1.push('int'); }, /5 chosen, and the rules give 4/);
+  has((c) => { c.boosts.bg = ['int', 'cha']; }, /must be Strength or Constitution/);
+  has((c) => { c.adjust.str = 2; }, /changed by hand \(\+2\)/);
+  has((c) => { c.trained.push('stealth'); }, /rules give 3/);
+  has((c) => { c.feats['class-1'] = { id: 'fan-the-hammer' }; }, /another class/);
+  has((c) => { c.feats['class-1'] = { id: 'human-shield' }; }, /level 4 feat in a level 1 slot/);
+  has((c) => { c.feats['ancestry-1'] = { id: 'dwarven-lore' }; }, /another race/);
+  has((c) => { c.feats['general-3'] = { id: 'toughness' }; }, /already has it/);
+  has((c) => { c.start.money = 100; }, /^Spent/);
+  has((c) => { c.items[2].mods = ['bayonet', 'scope', 'long-barrel']; }, /more mods/);
+  has((c) => { c.items.push(item('round:named', { qty: 2 })); }, /one named round/);
+  has((c) => { c.feats['class-1'] = { id: 'no-such-feat' }; }, /isn’t in the current rules/);
+});
+test('half-gnome and half-orc can take feats from both parents', () => {
+  const c = fighter(); c.heritage = 'dromaar'; c.illness = 'healthy'; assert.ok(['human', 'orc'].every((x) => E.featTraits(R, c).has(x)));
+  c.heritage = 'half-gnome'; c.race = 'orc'; assert.ok(ill(c).some((t) => /needs a human or gnome parent/.test(t)));
+});
+test('links and files round-trip, and hostile input is cut down', async () => {
+  const c = fighter(); c.notes = 'Żółć “quotes” 🐊'; const s = await E.encodeCharacter(c);
+  assert.ok(s.length < 1900, `link is ${s.length} long`); const back = await E.decodeCharacter(R, s);
+  assert.deepEqual(back, E.sanitize(R, JSON.parse(JSON.stringify(c)))); assert.deepEqual(E.derive(R, back), E.derive(R, c));
+  await assert.rejects(E.decodeCharacter(R, s.slice(0, 50)));
+  assert.throws(() => E.sanitize(R, { v: 2 })); assert.throws(() => E.sanitize(R, null));
+  const x = E.sanitize(R, JSON.parse('{"v":1,"id":"<img>","level":99,"name":{"a":1},"boosts":{"b1":["str","hack"]},"feats":{"__proto__":{"id":"x"},"class-1":{"id":5}},"items":[null,{"qty":-5,"uid":"\\"><script>"}],"play":{"wounds":"x"}}'));
+  assert.equal(x.level, 10); assert.equal(x.name, ''); assert.deepEqual(x.boosts.b1, ['str']); assert.equal(x.items.length, 1); assert.equal(x.items[0].qty, 0); E.derive(R, x); E.validate(R, x);
+});
+test('rules changes only name choices this character made', () => {
+  const c = fighter(); const R2 = { ...R, version: 2, changes: [...R.changes, { version: 2, note: 'x', ids: ['sudden-charge', 'fan-the-hammer'] }] };
+  assert.deepEqual(E.rulesChanges(R2, c).hit, ['sudden-charge']); assert.equal(E.rulesChanges(R, c), null);
+});
+test('data hangs together, and holds nothing meant for the GM', () => {
+  assert.equal(R.feat.size, R.feats.length); for (const b of R.backgrounds) assert.ok(R.feat.get(b.feat), b.feat);
+  for (const f of R.feats) { assert.ok(f.name && f.text && f.level >= 1, f.id); assert.doesNotMatch(f.text, /@UUID|\[\[|undefined/); }
+  for (const r of R.races.races) assert.ok(R.races.heritages.some((h) => h.race === r.id), r.id);
+  // every feat can be checked in every kind of slot without an error
+  const c = fighter(); for (const s of E.featSlots(R, c)) for (const f of R.feats) E.featProblems(R, c, f, s);
+});

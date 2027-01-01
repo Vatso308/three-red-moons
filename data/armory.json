@@ -1,0 +1,1534 @@
+{
+ "guns": [
+  {
+   "id": "remington-double-derringer",
+   "name": "Remington double derringer",
+   "kind": "handgun",
+   "prof": "simple",
+   "die": 6,
+   "dt": "P",
+   "range": 20,
+   "shots": 2,
+   "hands": 1,
+   "traits": [
+    "Concealable"
+   ]
+  },
+  {
+   "id": "webley-bull-dog",
+   "name": "Webley Bull Dog",
+   "kind": "handgun",
+   "prof": "simple",
+   "die": 6,
+   "dt": "P",
+   "range": 20,
+   "shots": 5,
+   "hands": 1,
+   "traits": [
+    "Concealable",
+    "slow load"
+   ],
+   "revolver": true
+  },
+  {
+   "id": "colt-1851-navy",
+   "name": "Colt 1851 Navy",
+   "kind": "handgun",
+   "prof": "simple",
+   "die": 6,
+   "dt": "P",
+   "range": 40,
+   "shots": 6,
+   "hands": 1,
+   "traits": [
+    "Slow load"
+   ],
+   "revolver": true
+  },
+  {
+   "id": "colt-single-action-army",
+   "name": "Colt Single Action Army",
+   "kind": "handgun",
+   "prof": "martial",
+   "die": 8,
+   "dt": "P",
+   "range": 40,
+   "shots": 6,
+   "hands": 1,
+   "traits": [
+    "Quick draw"
+   ],
+   "revolver": true
+  },
+  {
+   "id": "smith-and-wesson-schofield",
+   "name": "Smith & Wesson Schofield",
+   "kind": "handgun",
+   "prof": "martial",
+   "die": 6,
+   "dt": "P",
+   "range": 40,
+   "shots": 6,
+   "hands": 1,
+   "traits": [
+    "Fast load"
+   ],
+   "revolver": true
+  },
+  {
+   "id": "colt-1892-new-army",
+   "name": "Colt 1892 New Army",
+   "kind": "handgun",
+   "prof": "martial",
+   "die": 6,
+   "dt": "P",
+   "range": 40,
+   "shots": 6,
+   "hands": 1,
+   "traits": [
+    "Agile"
+   ],
+   "revolver": true
+  },
+  {
+   "id": "lemat",
+   "name": "LeMat",
+   "kind": "handgun",
+   "prof": "martial",
+   "die": 6,
+   "dt": "P",
+   "range": 40,
+   "shots": 8,
+   "hands": 1,
+   "traits": [
+    "Shotgun barrel 1 (15 ft, scatter 5 ft)"
+   ],
+   "revolver": true
+  },
+  {
+   "id": "colt-walker",
+   "name": "Colt Walker",
+   "kind": "handgun",
+   "prof": "martial",
+   "die": 10,
+   "dt": "P",
+   "range": 40,
+   "shots": 6,
+   "hands": 1,
+   "traits": [
+    "Kickback",
+    "slow load"
+   ],
+   "revolver": true
+  },
+  {
+   "id": "springfield-1866",
+   "name": "Springfield 1866",
+   "kind": "rifle",
+   "prof": "simple",
+   "die": 10,
+   "dt": "P",
+   "range": 100,
+   "shots": 1,
+   "hands": 2,
+   "traits": []
+  },
+  {
+   "id": "winchester-1866",
+   "name": "Winchester 1866",
+   "kind": "rifle",
+   "prof": "simple",
+   "die": 6,
+   "dt": "P",
+   "range": 60,
+   "shots": 12,
+   "hands": 2,
+   "traits": [
+    "Slow load"
+   ]
+  },
+  {
+   "id": "winchester-1873",
+   "name": "Winchester 1873",
+   "kind": "rifle",
+   "prof": "martial",
+   "die": 6,
+   "dt": "P",
+   "range": 80,
+   "shots": 15,
+   "hands": 2,
+   "traits": [
+    "Agile"
+   ]
+  },
+  {
+   "id": "winchester-1886-45-government",
+   "name": "Winchester 1886, .45 Government",
+   "kind": "rifle",
+   "prof": "martial",
+   "die": 8,
+   "dt": "P",
+   "range": 100,
+   "shots": 8,
+   "hands": 2,
+   "traits": [
+    "Deadly d10"
+   ]
+  },
+  {
+   "id": "spencer-carbine",
+   "name": "Spencer carbine",
+   "kind": "rifle",
+   "prof": "martial",
+   "die": 8,
+   "dt": "P",
+   "range": 60,
+   "shots": 7,
+   "hands": 2,
+   "traits": [
+    "Fast load"
+   ]
+  },
+  {
+   "id": "vetterli-1871-carbine",
+   "name": "Vetterli 1871 carbine",
+   "kind": "rifle",
+   "prof": "martial",
+   "die": 10,
+   "dt": "P",
+   "range": 80,
+   "shots": 6,
+   "hands": 2,
+   "traits": [
+    "Bolt action",
+    "slow load"
+   ]
+  },
+  {
+   "id": "martini-henry",
+   "name": "Martini-Henry",
+   "kind": "rifle",
+   "prof": "martial",
+   "die": 10,
+   "dt": "P",
+   "range": 120,
+   "shots": 1,
+   "hands": 2,
+   "traits": [
+    "Falling block"
+   ]
+  },
+  {
+   "id": "sharps-1874",
+   "name": "Sharps 1874",
+   "kind": "rifle",
+   "prof": "martial",
+   "die": 12,
+   "dt": "P",
+   "range": 150,
+   "shots": 1,
+   "hands": 2,
+   "traits": []
+  },
+  {
+   "id": "single-barrel-shotgun",
+   "name": "Single-barrel shotgun",
+   "kind": "shotgun",
+   "prof": "simple",
+   "die": 8,
+   "dt": "P",
+   "range": 30,
+   "shots": 1,
+   "hands": 2,
+   "traits": [
+    "Scatter 10 ft"
+   ]
+  },
+  {
+   "id": "sawn-off",
+   "name": "Sawn-off",
+   "kind": "shotgun",
+   "prof": "martial",
+   "die": 8,
+   "dt": "P",
+   "range": 15,
+   "shots": 2,
+   "hands": 1,
+   "traits": [
+    "Scatter 5 ft"
+   ]
+  },
+  {
+   "id": "coach-gun",
+   "name": "Coach gun",
+   "kind": "shotgun",
+   "prof": "martial",
+   "die": 10,
+   "dt": "P",
+   "range": 30,
+   "shots": 2,
+   "hands": 2,
+   "traits": [
+    "Scatter 10 ft"
+   ]
+  },
+  {
+   "id": "spencer-1882-pump",
+   "name": "Spencer 1882 pump",
+   "kind": "shotgun",
+   "prof": "martial",
+   "die": 8,
+   "dt": "P",
+   "range": 30,
+   "shots": 5,
+   "hands": 2,
+   "traits": [
+    "Scatter 10 ft",
+    "slow load"
+   ]
+  },
+  {
+   "id": "winchester-1887-lever",
+   "name": "Winchester 1887 lever",
+   "kind": "shotgun",
+   "prof": "martial",
+   "die": 10,
+   "dt": "P",
+   "range": 20,
+   "shots": 5,
+   "hands": 2,
+   "traits": [
+    "Kickback",
+    "scatter 5 ft",
+    "slow load"
+   ]
+  },
+  {
+   "id": "bergmann-1896-pistol",
+   "name": "Bergmann 1896 pistol",
+   "kind": "handgun",
+   "prof": "advanced",
+   "die": 6,
+   "dt": "P",
+   "range": 40,
+   "shots": 5,
+   "hands": 1,
+   "traits": [
+    "Agile",
+    "concealable",
+    "fast load"
+   ],
+   "ask": true
+  },
+  {
+   "id": "mauser-c96-pistol",
+   "name": "Mauser C96 pistol",
+   "kind": "handgun",
+   "prof": "advanced",
+   "die": 8,
+   "dt": "P",
+   "range": 60,
+   "shots": 10,
+   "hands": 1,
+   "traits": [
+    "Fast load"
+   ],
+   "ask": true
+  },
+  {
+   "id": "lee-model-1895-us-navy",
+   "name": "Lee Model 1895, US Navy",
+   "kind": "rifle",
+   "prof": "advanced",
+   "die": 10,
+   "dt": "P",
+   "range": 200,
+   "shots": 5,
+   "hands": 2,
+   "traits": [
+    "Fast load"
+   ],
+   "ask": true
+  },
+  {
+   "id": "springfield-1892-krag",
+   "name": "Springfield 1892 Krag",
+   "kind": "rifle",
+   "prof": "advanced",
+   "die": 12,
+   "dt": "P",
+   "range": 150,
+   "shots": 5,
+   "hands": 2,
+   "traits": [
+    "Bolt action"
+   ],
+   "ask": true
+  },
+  {
+   "id": "nitro-express-double-rifle",
+   "name": "Nitro Express double rifle",
+   "kind": "rifle",
+   "prof": "advanced",
+   "die": 12,
+   "dt": "P",
+   "range": 100,
+   "shots": 2,
+   "hands": 2,
+   "traits": [
+    "Deadly d12",
+    "kickback",
+    "slow load"
+   ],
+   "ask": true
+  },
+  {
+   "id": "whalers-bomb-lance",
+   "name": "Whaler’s bomb lance",
+   "kind": "special",
+   "prof": "advanced",
+   "die": 12,
+   "dt": "P",
+   "range": 40,
+   "shots": 1,
+   "hands": 2,
+   "traits": [
+    "Kickback",
+    "scatter 10 ft"
+   ],
+   "ask": true
+  },
+  {
+   "id": "drilling",
+   "name": "Drilling",
+   "kind": "rifle",
+   "prof": "advanced",
+   "die": 8,
+   "dt": "P",
+   "range": 80,
+   "shots": 1,
+   "hands": 2,
+   "traits": [
+    "Shotgun barrel 2 (30 ft, scatter 10 ft)"
+   ],
+   "ask": true
+  },
+  {
+   "id": "remington-cane-gun",
+   "name": "Remington cane gun",
+   "kind": "rifle",
+   "prof": "advanced",
+   "die": 6,
+   "dt": "P",
+   "range": 20,
+   "shots": 1,
+   "hands": 1,
+   "traits": [
+    "Deadly d10",
+    "disguised"
+   ],
+   "ask": true
+  },
+  {
+   "id": "evans-repeater",
+   "name": "Evans repeater",
+   "kind": "rifle",
+   "prof": "advanced",
+   "die": 8,
+   "dt": "P",
+   "range": 60,
+   "shots": 28,
+   "hands": 2,
+   "traits": [
+    "Slow load",
+    "temperamental"
+   ],
+   "ask": true
+  },
+  {
+   "id": "girardoni-air-rifle",
+   "name": "Girardoni air rifle",
+   "kind": "rifle",
+   "prof": "advanced",
+   "die": 8,
+   "dt": "P",
+   "range": 80,
+   "shots": 20,
+   "hands": 2,
+   "traits": [
+    "Air-powered"
+   ],
+   "ask": true
+  }
+ ],
+ "melee": [
+  {
+   "id": "skinning-knife",
+   "name": "Skinning knife",
+   "prof": "simple",
+   "die": 4,
+   "dt": "P",
+   "hands": 1,
+   "group": "knife",
+   "traits": [
+    "Agile",
+    "finesse",
+    "thrown 10 ft",
+    "versatile S"
+   ]
+  },
+  {
+   "id": "brass-knuckles",
+   "name": "Brass knuckles",
+   "prof": "simple",
+   "die": 4,
+   "dt": "B",
+   "hands": 1,
+   "group": "brawling",
+   "traits": [
+    "Agile",
+    "free-hand"
+   ]
+  },
+  {
+   "id": "machete",
+   "name": "Machete",
+   "prof": "simple",
+   "die": 6,
+   "dt": "S",
+   "hands": 1,
+   "group": "sword",
+   "traits": [
+    "Sweep"
+   ]
+  },
+  {
+   "id": "baseball-bat",
+   "name": "Baseball bat",
+   "prof": "simple",
+   "die": 6,
+   "dt": "B",
+   "hands": 1,
+   "group": "club",
+   "traits": [
+    "Two-hand d8"
+   ]
+  },
+  {
+   "id": "spear",
+   "name": "Spear",
+   "prof": "simple",
+   "die": 6,
+   "dt": "P",
+   "hands": 1,
+   "group": "spear",
+   "traits": [
+    "Thrown 20 ft"
+   ]
+  },
+  {
+   "id": "pitchfork",
+   "name": "Pitchfork",
+   "prof": "simple",
+   "die": 8,
+   "dt": "P",
+   "hands": 2,
+   "group": "spear",
+   "traits": []
+  },
+  {
+   "id": "throwing-knives",
+   "name": "Throwing knives",
+   "prof": "martial",
+   "die": 4,
+   "dt": "P",
+   "hands": 1,
+   "group": "knife",
+   "traits": [
+    "Agile",
+    "finesse",
+    "thrown 20 ft"
+   ]
+  },
+  {
+   "id": "bowie-knife",
+   "name": "Bowie knife",
+   "prof": "martial",
+   "die": 6,
+   "dt": "P",
+   "hands": 1,
+   "group": "knife",
+   "traits": [
+    "Agile",
+    "finesse",
+    "versatile S"
+   ]
+  },
+  {
+   "id": "hatchet-or-tomahawk",
+   "name": "Hatchet or tomahawk",
+   "prof": "martial",
+   "die": 6,
+   "dt": "S",
+   "hands": 1,
+   "group": "axe",
+   "traits": [
+    "Agile",
+    "sweep",
+    "thrown 10 ft"
+   ]
+  },
+  {
+   "id": "cavalry-sabre",
+   "name": "Cavalry sabre",
+   "prof": "martial",
+   "die": 6,
+   "dt": "S",
+   "hands": 1,
+   "group": "sword",
+   "traits": [
+    "Forceful",
+    "sweep"
+   ]
+  },
+  {
+   "id": "bullwhip",
+   "name": "Bullwhip",
+   "prof": "martial",
+   "die": 4,
+   "dt": "S",
+   "hands": 1,
+   "group": "flail",
+   "traits": [
+    "Disarm",
+    "finesse",
+    "nonlethal",
+    "reach",
+    "trip"
+   ]
+  },
+  {
+   "id": "war-club",
+   "name": "War club",
+   "prof": "martial",
+   "die": 8,
+   "dt": "B",
+   "hands": 1,
+   "group": "club",
+   "traits": [
+    "Shove"
+   ]
+  },
+  {
+   "id": "cavalry-lance",
+   "name": "Cavalry lance",
+   "prof": "martial",
+   "die": 8,
+   "dt": "P",
+   "hands": 2,
+   "group": "spear",
+   "traits": [
+    "Deadly d8",
+    "reach"
+   ]
+  },
+  {
+   "id": "miners-pick",
+   "name": "Miner’s pick",
+   "prof": "martial",
+   "die": 10,
+   "dt": "P",
+   "hands": 2,
+   "group": "pick",
+   "traits": [
+    "Fatal d12"
+   ]
+  },
+  {
+   "id": "felling-axe",
+   "name": "Felling axe",
+   "prof": "martial",
+   "die": 12,
+   "dt": "S",
+   "hands": 2,
+   "group": "axe",
+   "traits": [
+    "Sweep"
+   ]
+  },
+  {
+   "id": "rail-hammer",
+   "name": "Rail hammer",
+   "prof": "martial",
+   "die": 12,
+   "dt": "B",
+   "hands": 2,
+   "group": "hammer",
+   "traits": [
+    "Shove"
+   ]
+  },
+  {
+   "id": "katana",
+   "name": "Katana",
+   "prof": "advanced",
+   "die": 8,
+   "dt": "S",
+   "hands": 1,
+   "group": "sword",
+   "traits": [
+    "Deadly d8",
+    "two-hand d10",
+    "versatile P"
+   ],
+   "ask": true,
+   "note": "Brought by a Japanese swordsman who no longer has a lord."
+  },
+  {
+   "id": "butterfly-swords",
+   "name": "Butterfly swords",
+   "prof": "advanced",
+   "die": 6,
+   "dt": "S",
+   "hands": 1,
+   "group": "sword",
+   "traits": [
+    "Agile",
+    "disarm",
+    "finesse",
+    "parry",
+    "twin"
+   ],
+   "ask": true,
+   "note": "Brought by enforcers in San Francisco’s Chinatown."
+  },
+  {
+   "id": "rope-dart",
+   "name": "Rope dart",
+   "prof": "advanced",
+   "die": 8,
+   "dt": "P",
+   "hands": 2,
+   "group": "dart",
+   "traits": [
+    "Disarm",
+    "finesse",
+    "reach",
+    "trip"
+   ],
+   "ask": true,
+   "note": "Brought by a travelling Chinese acrobat."
+  },
+  {
+   "id": "macuahuitl",
+   "name": "Macuahuitl",
+   "prof": "advanced",
+   "die": 8,
+   "dt": "S",
+   "hands": 1,
+   "group": "sword",
+   "traits": [
+    "Deadly d10",
+    "sweep"
+   ],
+   "ask": true,
+   "note": "Brought by someone who dug it out of a Mexican tomb, with the obsidian still sharp."
+  },
+  {
+   "id": "whalers-harpoon",
+   "name": "Whaler’s harpoon",
+   "prof": "advanced",
+   "die": 10,
+   "dt": "P",
+   "hands": 2,
+   "group": "spear",
+   "traits": [
+    "Tethered",
+    "thrown 20 ft"
+   ],
+   "ask": true,
+   "note": "Brought by a New England whaler a long way from the sea."
+  },
+  {
+   "id": "elgin-cutlass-pistol",
+   "name": "Elgin cutlass pistol",
+   "prof": "advanced",
+   "die": 8,
+   "dt": "S",
+   "hands": 1,
+   "group": "sword",
+   "traits": [
+    "Built-in pistol"
+   ],
+   "ask": true,
+   "note": "Brought by a US Navy armory, decades ago."
+  }
+ ],
+ "bows": [
+  {
+   "id": "crossbow",
+   "name": "Crossbow",
+   "prof": "simple",
+   "die": 8,
+   "dt": "P",
+   "range": 120,
+   "hands": "2",
+   "group": "crossbow",
+   "traits": []
+  },
+  {
+   "id": "hunting-bow",
+   "name": "Hunting bow",
+   "prof": "martial",
+   "die": 6,
+   "dt": "P",
+   "range": 60,
+   "hands": "1+",
+   "group": "bow",
+   "traits": [
+    "Deadly d10"
+   ]
+  },
+  {
+   "id": "war-bow",
+   "name": "War bow",
+   "prof": "martial",
+   "die": 8,
+   "dt": "P",
+   "range": 100,
+   "hands": "1+",
+   "group": "bow",
+   "traits": [
+    "Deadly d10",
+    "volley 30 ft"
+   ]
+  }
+ ],
+ "mods": [
+  {
+   "id": "long-barrel",
+   "name": "Long barrel",
+   "level": 1,
+   "price": 2000,
+   "text": "Range increases by half",
+   "drawback": "Can’t be concealed or use quick draw",
+   "fx": {
+    "rangeMul": 1.5
+   }
+  },
+  {
+   "id": "cut-down",
+   "name": "Cut-down",
+   "level": 1,
+   "price": 2000,
+   "text": "A two-handed gun becomes one-handed and concealable",
+   "drawback": "Range is halved, and the damage die drops one size",
+   "fx": {
+    "rangeMul": 0.5,
+    "dieDown": 1,
+    "hands": 1
+   },
+   "needs": "twoHanded"
+  },
+  {
+   "id": "bayonet",
+   "name": "Bayonet",
+   "level": 1,
+   "price": 2000,
+   "text": "A melee attack for 1d6 piercing (two-handed guns only)",
+   "drawback": "The gun can’t be hidden",
+   "needs": "twoHanded"
+  },
+  {
+   "id": "weighted-stock",
+   "name": "Weighted stock",
+   "level": 2,
+   "price": 3500,
+   "text": "You ignore the attack penalty from kickback",
+   "drawback": "–5 feet to Speed while the gun is drawn"
+  },
+  {
+   "id": "choke",
+   "name": "Choke",
+   "level": 2,
+   "price": 3500,
+   "text": "A shotgun’s range increases by 15 feet",
+   "drawback": "It loses scatter",
+   "fx": {
+    "range": 15,
+    "noScatter": 1
+   },
+   "needs": "shotgun"
+  },
+  {
+   "id": "scope",
+   "name": "Scope",
+   "level": 3,
+   "price": 6000,
+   "text": "Spend one action to aim. Your next shot this turn ignores lesser cover and the penalty for the second range increment",
+   "drawback": "Can’t aim at anything within 30 feet"
+  },
+  {
+   "id": "speedloader",
+   "name": "Speedloader",
+   "level": 3,
+   "price": 6000,
+   "text": "One Interact action loads up to four rounds",
+   "drawback": "Revolvers only",
+   "needs": "revolver"
+  },
+  {
+   "id": "silencer",
+   "name": "Silencer",
+   "level": 4,
+   "price": 10000,
+   "text": "The shot is heard only within 100 feet",
+   "drawback": "The damage die drops one size",
+   "fx": {
+    "dieDown": 1
+   }
+  },
+  {
+   "id": "automatic-mechanism",
+   "name": "Automatic mechanism",
+   "level": 8,
+   "price": 100000,
+   "text": "Lets you Empty the Gun (below)",
+   "drawback": "Takes both mod slots, and needs a gun that holds six or more shots",
+   "fx": {
+    "slots": 2
+   },
+   "needs": "six"
+  }
+ ],
+ "rounds": [
+  {
+   "id": "ordinary",
+   "name": "Ordinary",
+   "guns": "All",
+   "price": 1,
+   "text": "None",
+   "drawback": "None"
+  },
+  {
+   "id": "silver",
+   "name": "Silver",
+   "guns": "All",
+   "price": 100,
+   "text": "Counts as silver, and ignores the undead’s resistance to piercing",
+   "drawback": "Range is halved"
+  },
+  {
+   "id": "hollow-point",
+   "name": "Hollow point",
+   "guns": "Handguns, rifles",
+   "price": 50,
+   "text": "A hit on a living target also deals 1 persistent bleed damage, or 1d6 on a critical hit",
+   "drawback": "Resistances against it are doubled"
+  },
+  {
+   "id": "incendiary",
+   "name": "Incendiary",
+   "guns": "All",
+   "price": 100,
+   "text": "Deals fire damage instead of piercing",
+   "drawback": "Range is halved, and the flash shows everyone where you are"
+  },
+  {
+   "id": "high-velocity",
+   "name": "High velocity",
+   "guns": "Rifles",
+   "price": 50,
+   "text": "Range increases by half",
+   "drawback": "The shot gains kickback"
+  },
+  {
+   "id": "slug",
+   "name": "Slug",
+   "guns": "Shotguns",
+   "price": 20,
+   "text": "Range increases by 20 feet",
+   "drawback": "The shot loses scatter"
+  },
+  {
+   "id": "rock-salt",
+   "name": "Rock salt",
+   "guns": "Shotguns",
+   "price": 10,
+   "text": "Damage is nonlethal, and a hit pushes the target back 5 feet",
+   "drawback": "Doesn’t hurt the undead"
+  },
+  {
+   "id": "blank",
+   "name": "Blank",
+   "guns": "All",
+   "price": 10,
+   "text": "Demoralize one creature that can hear the shot, with a +1 circumstance bonus",
+   "drawback": "No damage"
+  },
+  {
+   "id": "named",
+   "name": "Named",
+   "guns": "All",
+   "price": null,
+   "text": "Against the person whose name is scratched into it, your attack roll is one degree of success better",
+   "drawback": "It must be the name of your Grudge, and you can only have one at a time"
+  }
+ ],
+ "explosives": [
+  {
+   "id": "dynamite-stick",
+   "name": "Dynamite stick",
+   "level": 1,
+   "price": 300,
+   "text": "2d6 B damage in a 10-foot burst, basic Reflex save, DC 15."
+  },
+  {
+   "id": "fire-bottle",
+   "name": "Fire bottle",
+   "level": 1,
+   "price": 300,
+   "text": "1d6 fire, and 1d4 persistent fire on a failure damage in a 5-foot burst, basic Reflex save, DC 15."
+  },
+  {
+   "id": "dynamite-bundle",
+   "name": "Dynamite bundle",
+   "level": 5,
+   "price": 1200,
+   "text": "4d6 B damage in a 15-foot burst, basic Reflex save, DC 20."
+  }
+ ],
+ "armor": [
+  {
+   "id": "quilted-work-coat",
+   "name": "Quilted work coat",
+   "kind": "light",
+   "level": 0,
+   "price": 20,
+   "ac": 1,
+   "dex": 3,
+   "check": 0,
+   "speed": 0,
+   "str": 0,
+   "text": "You can sleep in it without penalty"
+  },
+  {
+   "id": "leather-duster",
+   "name": "Leather duster",
+   "kind": "light",
+   "level": 0,
+   "price": 200,
+   "ac": 1,
+   "dex": 4,
+   "check": -1,
+   "speed": 0,
+   "str": 0,
+   "text": "Hides one one-handed gun"
+  },
+  {
+   "id": "buckskins",
+   "name": "Buckskins",
+   "kind": "light",
+   "level": 0,
+   "price": 300,
+   "ac": 2,
+   "dex": 3,
+   "check": -1,
+   "speed": 0,
+   "str": 1,
+   "text": "No check penalty to Stealth"
+  },
+  {
+   "id": "steel-backed-waistcoat",
+   "name": "Steel-backed waistcoat",
+   "kind": "light",
+   "level": 2,
+   "price": 3500,
+   "ac": 2,
+   "dex": 3,
+   "check": -1,
+   "speed": 0,
+   "str": 1,
+   "text": "Passes for ordinary clothes"
+  },
+  {
+   "id": "silk-lined-vest",
+   "name": "Silk-lined vest",
+   "kind": "light",
+   "level": 4,
+   "price": 10000,
+   "ac": 1,
+   "dex": 4,
+   "check": 0,
+   "speed": 0,
+   "str": 0,
+   "text": "Passes for ordinary clothes. The first time a gun would give you a Wound, the vest stops it. You take the damage, and the vest is ruined.",
+   "ask": true
+  },
+  {
+   "id": "buffalo-hide-coat",
+   "name": "Buffalo-hide coat",
+   "kind": "medium",
+   "level": 0,
+   "price": 200,
+   "ac": 3,
+   "dex": 2,
+   "check": -2,
+   "speed": -5,
+   "str": 2,
+   "text": "You can sleep in it without penalty"
+  },
+  {
+   "id": "smiths-apron",
+   "name": "Smith’s apron",
+   "kind": "medium",
+   "level": 0,
+   "price": 400,
+   "ac": 3,
+   "dex": 2,
+   "check": -2,
+   "speed": -5,
+   "str": 2,
+   "text": "Once per turn, draw or put away a tool or weapon as a free action"
+  },
+  {
+   "id": "cavalry-breastplate",
+   "name": "Cavalry breastplate",
+   "kind": "medium",
+   "level": 0,
+   "price": 800,
+   "ac": 4,
+   "dex": 1,
+   "check": -2,
+   "speed": -5,
+   "str": 3,
+   "text": "No check penalty while mounted"
+  },
+  {
+   "id": "express-guards-coat",
+   "name": "Express guard’s coat",
+   "kind": "medium",
+   "level": 3,
+   "price": 6000,
+   "ac": 4,
+   "dex": 1,
+   "check": -2,
+   "speed": -5,
+   "str": 2,
+   "text": "Cartridge loops: your first reload each fight loads two extra rounds"
+  },
+  {
+   "id": "stove-iron-plates",
+   "name": "Stove-iron plates",
+   "kind": "heavy",
+   "level": 0,
+   "price": 1000,
+   "ac": 5,
+   "dex": 1,
+   "check": -3,
+   "speed": -10,
+   "str": 3,
+   "text": "Noisy: its check penalty always applies to Stealth"
+  },
+  {
+   "id": "boiler-plate-suit",
+   "name": "Boiler-plate suit",
+   "kind": "heavy",
+   "level": 1,
+   "price": 1800,
+   "ac": 5,
+   "dex": 1,
+   "check": -3,
+   "speed": -10,
+   "str": 3,
+   "text": "Once per fight, when an enemy’s weapon would give you a Wound, the suit takes it instead. Someone must then spend an hour hammering it straight. It doesn’t cover the legs, so it can’t stop a Wound from Dead to Rights."
+  },
+  {
+   "id": "bank-guards-plate",
+   "name": "Bank guard’s plate",
+   "kind": "heavy",
+   "level": 3,
+   "price": 6000,
+   "ac": 5,
+   "dex": 1,
+   "check": -2,
+   "speed": -5,
+   "str": 3,
+   "text": ""
+  },
+  {
+   "id": "diving-suit",
+   "name": "Diving suit",
+   "kind": "heavy",
+   "level": 4,
+   "price": 10000,
+   "ac": 6,
+   "dex": 0,
+   "check": -4,
+   "speed": -15,
+   "str": 4,
+   "text": "Bulwark: on Reflex saves against damage, you can add +3 instead of your Dexterity; carries ten minutes of air"
+  },
+  {
+   "id": "conquistadors-plate",
+   "name": "Conquistador’s plate",
+   "kind": "heavy",
+   "level": 5,
+   "price": 16000,
+   "ac": 6,
+   "dex": 0,
+   "check": -3,
+   "speed": -10,
+   "str": 4,
+   "text": "Bulwark: on Reflex saves against damage, you can add +3 instead of your Dexterity",
+   "ask": true
+  },
+  {
+   "id": "ironclad-suit",
+   "name": "Ironclad suit",
+   "kind": "heavy",
+   "level": 8,
+   "price": 50000,
+   "ac": 6,
+   "dex": 0,
+   "check": -3,
+   "speed": -10,
+   "str": 4,
+   "text": "Bulwark: on Reflex saves against damage, you can add +3 instead of your Dexterity; takes a Wound for you like the boiler-plate suit, but twice per fight, and it covers the legs",
+   "ask": true
+  }
+ ],
+ "workmanship": [
+  {
+   "id": "fitted",
+   "name": "Fitted",
+   "level": 5,
+   "price": 16000,
+   "text": "+1 to AC"
+  },
+  {
+   "id": "masterwork",
+   "name": "Masterwork",
+   "level": 8,
+   "price": 50000,
+   "text": "+1 to all saves, as well as the +1 to AC (needs Fitted first)"
+  }
+ ],
+ "fittings": [
+  {
+   "id": "shoulder-plate",
+   "name": "Shoulder plate",
+   "level": 2,
+   "price": 3500,
+   "text": "Guards against Bad arm"
+  },
+  {
+   "id": "steel-gauntlets",
+   "name": "Steel gauntlets",
+   "level": 2,
+   "price": 3500,
+   "text": "Guards against Torn hand"
+  },
+  {
+   "id": "greaves",
+   "name": "Greaves",
+   "level": 3,
+   "price": 6000,
+   "text": "Guards against Bad leg"
+  },
+  {
+   "id": "steel-hat-lining",
+   "name": "Steel hat lining",
+   "level": 3,
+   "price": 6000,
+   "text": "Guards against Head wound"
+  },
+  {
+   "id": "belly-plate",
+   "name": "Belly plate",
+   "level": 4,
+   "price": 10000,
+   "text": "Guards against Gut wound"
+  },
+  {
+   "id": "quick-release-straps",
+   "name": "Quick-release straps",
+   "level": 6,
+   "price": 25000,
+   "text": "You can drop the armor with one Interact action"
+  }
+ ],
+ "runes": [
+  {
+   "id": "ghost-touch",
+   "name": "Ghost touch",
+   "text": "For things without a body."
+  },
+  {
+   "id": "returning",
+   "name": "Returning",
+   "text": "For thrown hatchets and knives."
+  }
+ ],
+ "gear": [
+  {
+   "id": "alchemists-toolkit",
+   "name": "Alchemist's Toolkit",
+   "price": 300
+  },
+  {
+   "id": "artisans-toolkit",
+   "name": "Artisan's Toolkit",
+   "price": 400
+  },
+  {
+   "id": "backpack",
+   "name": "Backpack",
+   "price": 10
+  },
+  {
+   "id": "bedroll",
+   "name": "Bedroll",
+   "price": 2
+  },
+  {
+   "id": "candle",
+   "name": "Candle",
+   "price": 1
+  },
+  {
+   "id": "chain-10-feet",
+   "name": "Chain (10 feet)",
+   "price": 400
+  },
+  {
+   "id": "chalk",
+   "name": "Chalk",
+   "price": 1
+  },
+  {
+   "id": "climbing-kit",
+   "name": "Climbing Kit",
+   "price": 50
+  },
+  {
+   "id": "clothing-fine",
+   "name": "Clothing (Fine)",
+   "price": 200
+  },
+  {
+   "id": "clothing-ordinary",
+   "name": "Clothing (Ordinary)",
+   "price": 10
+  },
+  {
+   "id": "compass",
+   "name": "Compass",
+   "price": 100
+  },
+  {
+   "id": "crowbar",
+   "name": "Crowbar",
+   "price": 50
+  },
+  {
+   "id": "cutlery",
+   "name": "Cutlery",
+   "price": 10
+  },
+  {
+   "id": "disguise-kit",
+   "name": "Disguise Kit",
+   "price": 200
+  },
+  {
+   "id": "fishing-tackle",
+   "name": "Fishing Tackle",
+   "price": 80
+  },
+  {
+   "id": "flint-and-steel",
+   "name": "Flint and Steel",
+   "price": 5
+  },
+  {
+   "id": "grappling-hook",
+   "name": "Grappling Hook",
+   "price": 10
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer",
+   "price": 10
+  },
+  {
+   "id": "healers-toolkit",
+   "name": "Healer's Toolkit",
+   "price": 500
+  },
+  {
+   "id": "ladder-10-foot",
+   "name": "Ladder (10-foot)",
+   "price": 3
+  },
+  {
+   "id": "lantern-bulls-eye",
+   "name": "Lantern (Bull's Eye)",
+   "price": 100
+  },
+  {
+   "id": "lantern-hooded",
+   "name": "Lantern (Hooded)",
+   "price": 70
+  },
+  {
+   "id": "lock-simple",
+   "name": "Lock (Simple)",
+   "price": 200
+  },
+  {
+   "id": "magnifying-glass",
+   "name": "Magnifying Glass",
+   "price": 4000
+  },
+  {
+   "id": "manacles-simple",
+   "name": "Manacles (Simple)",
+   "price": 300
+  },
+  {
+   "id": "merchants-scale",
+   "name": "Merchant's Scale",
+   "price": 20
+  },
+  {
+   "id": "mirror",
+   "name": "Mirror",
+   "price": 100
+  },
+  {
+   "id": "musical-instrument-handheld",
+   "name": "Musical Instrument (Handheld)",
+   "price": 80
+  },
+  {
+   "id": "piton",
+   "name": "Piton",
+   "price": 1
+  },
+  {
+   "id": "rations",
+   "name": "Rations",
+   "price": 40
+  },
+  {
+   "id": "religious-symbol-wooden",
+   "name": "Religious Symbol (Wooden)",
+   "price": 10
+  },
+  {
+   "id": "repair-toolkit",
+   "name": "Repair Toolkit",
+   "price": 200
+  },
+  {
+   "id": "rope",
+   "name": "Rope",
+   "price": 50
+  },
+  {
+   "id": "sack",
+   "name": "Sack",
+   "price": 1
+  },
+  {
+   "id": "signal-whistle",
+   "name": "Signal Whistle",
+   "price": 8
+  },
+  {
+   "id": "soap",
+   "name": "Soap",
+   "price": 2
+  },
+  {
+   "id": "spyglass",
+   "name": "Spyglass",
+   "price": 2000
+  },
+  {
+   "id": "tent-four-person",
+   "name": "Tent (Four-Person)",
+   "price": 500
+  },
+  {
+   "id": "tent-pup",
+   "name": "Tent (Pup)",
+   "price": 80
+  },
+  {
+   "id": "thieves-toolkit",
+   "name": "Thieves' Toolkit",
+   "price": 300
+  },
+  {
+   "id": "tool-long",
+   "name": "Tool (Long)",
+   "price": 100
+  },
+  {
+   "id": "tool-short",
+   "name": "Tool (Short)",
+   "price": 40
+  },
+  {
+   "id": "torch",
+   "name": "Torch",
+   "price": 1
+  },
+  {
+   "id": "waterskin",
+   "name": "Waterskin",
+   "price": 5
+  },
+  {
+   "id": "writing-set",
+   "name": "Writing Set",
+   "price": 100
+  }
+ ],
+ "traits": {
+  "concealable": "Easy to hide. You gain a +2 circumstance bonus to Stealth checks and DCs to conceal it.",
+  "kickback": "Deals 1 extra damage. Each shot takes a –2 circumstance penalty to the attack roll, unless your Strength is +2 or higher.",
+  "scatter": "On a hit, every creature within the listed distance of the target takes 1 splash damage per weapon die.",
+  "agile": "Your multiple attack penalty is –4 and –8 with this weapon.",
+  "finesse": "You can use Dexterity instead of Strength for the attack roll.",
+  "thrown": "You can throw it, with the listed range. Add Strength to damage.",
+  "versatile": "You can deal the listed damage type instead.",
+  "sweep": "+1 circumstance bonus to the attack roll if you already attacked a different target this turn.",
+  "two-hand": "In two hands, the damage die becomes the one listed.",
+  "deadly": "On a critical hit, add one die of the listed size.",
+  "fatal": "On a critical hit, the damage dice become the listed size and you add one more.",
+  "disarm": "You can Disarm with it.",
+  "trip": "You can Trip with it.",
+  "shove": "You can Shove with it.",
+  "reach": "You can attack 10 feet away.",
+  "nonlethal": "Its damage is nonlethal.",
+  "forceful": "Your second attack with it each turn deals 1 extra damage per weapon die, and later ones deal 2.",
+  "parry": "One action gives you +1 AC until your next turn.",
+  "twin": "+1 damage per weapon die if you already attacked with the other of the pair this turn.",
+  "free-hand": "The hand still counts as free.",
+  "volley": "–2 penalty to attacks within the listed distance.",
+  "tethered": "You can pull it back after a throw with one Interact action.",
+  "air-powered": "Shots are heard only within 100 feet. Refilling the gun means pumping the air tank for ten minutes. It fires plain lead balls, which any camp can cast.",
+  "disguised": "It passes for a walking stick until someone handles it.",
+  "temperamental": "The gun jams on a natural 1, 2 or 3.",
+  "bolt action": "You can Strike with this gun no more than twice per turn.",
+  "falling block": "The first time you reload this gun each turn, it’s a free action.",
+  "fast load": "One Interact action fills the whole gun.",
+  "quick draw": "Once per fight, you can draw this gun and Strike with it as a single action.",
+  "shotgun barrel": "The gun also holds the listed number of shotgun shells. Each deals 1d8 piercing, with the range and scatter listed. Choose the barrel each time you Strike. One Interact action reloads up to two shells, separately from the gun’s other rounds.",
+  "slow load": "One Interact action loads one round.",
+  "built-in pistol": "The blade has a single-shot pistol fixed above it, which deals 1d8 piercing with a range of 20 feet. Choose the blade or the pistol each time you Strike. One Interact action reloads it."
+ }
+}

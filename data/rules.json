@@ -1,0 +1,224 @@
+{
+ "wounds": [
+  {
+   "id": "bad-arm",
+   "n": 1,
+   "name": "Bad arm",
+   "text": "–1 to attack rolls"
+  },
+  {
+   "id": "bad-leg",
+   "n": 2,
+   "name": "Bad leg",
+   "text": "–10 feet to Speed"
+  },
+  {
+   "id": "cracked-ribs",
+   "n": 3,
+   "name": "Cracked ribs",
+   "text": "–1 to Fortitude and Reflex saves"
+  },
+  {
+   "id": "head-wound",
+   "n": 4,
+   "name": "Head wound",
+   "text": "–1 to Perception and Will saves"
+  },
+  {
+   "id": "torn-hand",
+   "n": 5,
+   "name": "Torn hand",
+   "text": "Reloading takes one extra action"
+  },
+  {
+   "id": "gut-wound",
+   "n": 6,
+   "name": "Gut wound",
+   "text": "Catching your breath restores a quarter of your Hit Points, not half"
+  }
+ ],
+ "healing": [
+  {
+   "slot": "First",
+   "dc": 15,
+   "fail": 7,
+   "success": 4,
+   "crit": 2
+  },
+  {
+   "slot": "Second",
+   "dc": 20,
+   "fail": 14,
+   "success": 7,
+   "crit": 4
+  },
+  {
+   "slot": "Third",
+   "dc": 25,
+   "fail": 21,
+   "success": 11,
+   "crit": 7
+  }
+ ],
+ "scars": [
+  {
+   "id": "bad-leg",
+   "name": "Bad leg",
+   "text": "–5 feet to Speed"
+  },
+  {
+   "id": "lost-eye",
+   "name": "Lost eye",
+   "text": "–1 to Perception checks"
+  },
+  {
+   "id": "shaking-hands",
+   "name": "Shaking hands",
+   "text": "–1 to Thievery and Medicine checks"
+  },
+  {
+   "id": "ruined-face",
+   "name": "Ruined face",
+   "text": "–1 to Diplomacy, +1 to Intimidation"
+  },
+  {
+   "id": "burned-lungs",
+   "name": "Burned lungs",
+   "text": "–1 to Fortitude saves"
+  }
+ ],
+ "money": [
+  1500,
+  3000,
+  7500,
+  14000,
+  27000,
+  45000,
+  72000,
+  110000,
+  160000,
+  230000
+ ],
+ "pages": [
+  {
+   "title": "Guns",
+   "items": [
+    [
+     "Firing",
+     "Each shot uses one round. A gun with rounds left needs no action between shots."
+    ],
+    [
+     "Reloading",
+     "One Interact action loads up to two rounds."
+    ],
+    [
+     "Jams",
+     "A natural 1 on the attack roll jams the gun. An Interact action clears it."
+    ],
+    [
+     "Loud",
+     "A gunshot carries half a mile."
+    ],
+    [
+     "The dead don’t bleed",
+     "The undead have resistance 3 to piercing damage, or 5 from 5th level. Blades and hammers work better."
+    ]
+   ]
+  },
+  {
+   "title": "Wounds",
+   "items": [
+    [
+     "Three slots",
+     "They fill in order: first, second, third."
+    ],
+    [
+     "Taking a Wound",
+     "An enemy’s critical hit deals normal damage instead of double, and fills a slot. So does an announced attack that lands."
+    ],
+    [
+     "No pile-ons",
+     "After an enemy gives you a Wound, enemies can’t give you another until the end of your next turn. You still take the damage."
+    ],
+    [
+     "Catching your breath",
+     "Ten minutes of rest restores half your maximum Hit Points. No healing removes a Wound."
+    ]
+   ]
+  },
+  {
+   "title": "Hitting 0 Hit Points",
+   "items": [
+    [
+     "All slots full",
+     "You die."
+    ],
+    [
+     "Go down",
+     "You fall unconscious and bleed out at the end of your third turn. An ally beside you can stop the bleeding with one Interact action. Any damage you take while down costs you one of those turns. Once the bleeding stops, you wake after ten minutes with 1 Hit Point."
+    ],
+    [
+     "Stay up",
+     "Fill a Wound slot, regain half your maximum Hit Points and keep fighting. You can do this even while protected from pile-ons."
+    ]
+   ]
+  },
+  {
+   "title": "Healing a Wound",
+   "items": [
+    [
+     "Treatment",
+     "It takes an hour, healer’s tools and one Medicine check per Wound. Anyone can try, trained or not. An untreated Wound never heals, but it doesn’t get worse."
+    ],
+    [
+     "Scars",
+     "Whenever your third slot fills, you also gain a scar that stays after the Wound heals. Dead characters can’t be brought back."
+    ]
+   ]
+  },
+  {
+   "title": "Dead to Rights",
+   "items": [
+    [
+     "The warning",
+     "Big attacks are announced a round early. The enemy spends two actions and names a target it can see. At the start of its next turn, the attack hits automatically for normal damage and causes a Wound."
+    ],
+    [
+     "What stops it",
+     "The target gets behind cover or out of sight. Someone critically hits, grabs, disarms or knocks down the attacker. An ally beside the target uses a reaction to take the hit, and the Wound, for them."
+    ]
+   ]
+  },
+  {
+   "title": "Checks",
+   "items": [
+    [
+     "Difficulty",
+     "DCs are 10, 15, 20 or 25."
+    ],
+    [
+     "Proficiency",
+     "Your level isn’t added to anything. Untrained is –2, trained +2, expert +4, master +6."
+    ],
+    [
+     "Automatic bonuses",
+     "Attack rolls gain +1 at 2nd level and +2 at 10th. Strikes deal two damage dice from 4th level. Skills gain bonuses at 3rd, 6th and 9th level, and Perception gains +1 at 7th."
+    ]
+   ]
+  },
+  {
+   "title": "Grudges",
+   "items": [
+    [
+     "One name",
+     "Once per session, when you put your Grudge ahead of the group and it costs them something, gain a Hero Point."
+    ]
+   ]
+  }
+ ],
+ "notice": [
+  "On nights when the red moons are up, bring the animals in, cover the well and turn the beds away from the window.",
+  "Livestock born under the moons should be counted, legs first, and reported to the county.",
+  "Household members found standing outside are not to be let in before morning."
+ ]
+}

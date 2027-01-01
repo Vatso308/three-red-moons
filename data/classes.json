@@ -1,0 +1,450 @@
+[
+ {
+  "id": "fighter",
+  "name": "Fighter",
+  "hp": 10,
+  "key": [
+   "str",
+   "dex"
+  ],
+  "skillPick": [
+   "acrobatics",
+   "athletics"
+  ],
+  "train": 3,
+  "best": "Best in melee. Pins gunmen down and cuts through the dead.",
+  "fears": "Open ground.",
+  "saves": {
+   "fortitude": [
+    [
+     1,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "reflex": [
+    [
+     1,
+     2
+    ]
+   ],
+   "will": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  "perception": [
+   [
+    1,
+    2
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "dc": [
+   [
+    1,
+    1
+   ]
+  ],
+  "armor": {
+   "unarmored": 1,
+   "light": 1,
+   "medium": 1,
+   "heavy": 1
+  },
+  "weapons": {
+   "firearm": {
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "other": {
+    "unarmed": [
+     [
+      1,
+      2
+     ]
+    ],
+    "simple": [
+     [
+      1,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "groupMaster": 5,
+  "features": [
+   {
+    "level": 1,
+    "name": "Reactive Strike",
+    "act": "Reaction",
+    "text": "Trigger A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using.\nYou lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
+   },
+   {
+    "level": 1,
+    "name": "Into the Teeth",
+    "text": "Stride, ending closer to an enemy than you started. You gain a +2 circumstance bonus to AC against ranged attacks until the start of your next turn.",
+    "act": "1",
+    "src": "Three Red Moons"
+   },
+   {
+    "level": 1,
+    "name": "Butcher’s Work",
+    "text": "When you critically hit a living enemy with a melee weapon, it takes a –1 status penalty to attack rolls until the fight ends, to a maximum of –2.",
+    "act": "Passive",
+    "src": "Three Red Moons"
+   },
+   {
+    "level": 3,
+    "name": "Bravery",
+    "text": "Your critical successes on Will saves against fear come from ordinary successes too. Whenever you become frightened, reduce the value by 1."
+   },
+   {
+    "level": 5,
+    "name": "Fighter weapon mastery",
+    "text": "Choose one weapon group other than firearms. You are a master with its simple and martial weapons, an expert with its advanced ones, and gain its critical specialization effects."
+   },
+   {
+    "level": 7,
+    "name": "Battlefield surveyor",
+    "text": "You are a master in Perception, and gain a +2 circumstance bonus to Perception checks for initiative."
+   },
+   {
+    "level": 7,
+    "name": "Weapon specialization",
+    "text": "You deal 2 extra damage with weapons you are an expert with, or 3 if you are a master."
+   },
+   {
+    "level": 9,
+    "name": "Combat flexibility",
+    "text": "Each morning, choose one extra fighter feat of 8th level or lower. You have it until the next morning."
+   },
+   {
+    "level": 9,
+    "name": "Battle hardened",
+    "text": "You are a master in Fortitude saves. A success on one counts as a critical success."
+   }
+  ],
+  "builds": [
+   {
+    "name": "The ironclad outlaw",
+    "text": "Homemade plate, after Ned Kelly. Take the boiler-plate suit, with an axe, sabre or gun."
+   },
+   {
+    "name": "The cavalry veteran",
+    "text": "A sabre, a breastplate and somebody else’s war."
+   }
+  ]
+ },
+ {
+  "id": "gunslinger",
+  "name": "Gunslinger",
+  "hp": 8,
+  "key": [
+   "dex"
+  ],
+  "train": 3,
+  "best": "The best shot. Drops one living target from across the street.",
+  "fears": "Being cornered, or running dry.",
+  "saves": {
+   "fortitude": [
+    [
+     1,
+     2
+    ]
+   ],
+   "reflex": [
+    [
+     1,
+     2
+    ]
+   ],
+   "will": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  "perception": [
+   [
+    1,
+    2
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "dc": [
+   [
+    1,
+    1
+   ],
+   [
+    9,
+    2
+   ]
+  ],
+  "armor": {
+   "unarmored": 1,
+   "light": 1,
+   "medium": 1,
+   "heavy": 0
+  },
+  "weapons": {
+   "firearm": {
+    "simple": [
+     [
+      1,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "other": {
+    "unarmed": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "features": [
+   {
+    "level": 1,
+    "name": "Slinger’s precision",
+    "text": "Your Strikes with guns deal 1d4 extra precision damage, and your Strikes with crossbows deal 2."
+   },
+   {
+    "level": 1,
+    "name": "Full Cylinder",
+    "text": "Any reload you make, including your slinger’s reload, fills the gun completely.",
+    "act": "Passive",
+    "src": "Three Red Moons"
+   },
+   {
+    "level": 3,
+    "name": "Stubborn",
+    "text": "When you fail a Will save against an effect that would control you, you can try again at the start of your next turn. A critical failure can’t be retried."
+   },
+   {
+    "level": 5,
+    "name": "Gunslinger weapon mastery",
+    "text": "You are a master with simple and martial guns and crossbows, and an expert with advanced ones and with other simple and martial weapons. You gain the critical specialization effects of guns and crossbows."
+   },
+   {
+    "level": 7,
+    "name": "Perception mastery",
+    "text": "You are a master in Perception."
+   },
+   {
+    "level": 7,
+    "name": "Weapon specialization",
+    "text": "You deal 2 extra damage with weapons you are an expert with, or 3 if you are a master."
+   },
+   {
+    "level": 9,
+    "name": "Gunslinger expertise",
+    "text": "You are an expert in your gunslinger class DC."
+   }
+  ],
+  "ways": [
+   {
+    "id": "desperado",
+    "name": "Desperado",
+    "official": "Way of the Pistolero",
+    "text": "The young duelist, after Billy the Kid.",
+    "skill": [
+     "deception",
+     "intimidation"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Raconteur's Reload",
+      "act": "1",
+      "text": "Your rapid or forceful words draw the enemy's attention away from your hands long enough to chamber another bullet. Interact to reload and then attempt a Deception check to Create a Diversion or an Intimidation check to Demoralize."
+     },
+     {
+      "level": 1,
+      "name": "Ten Paces",
+      "act": "Free",
+      "text": "Trigger You roll initiative.\nYou react to trouble with lightning speed, positioning yourself just right. You gain a +2 circumstance bonus to your initiative roll, and you can Interact to draw a one-handed firearm or one-handed crossbow. As your first action on your first turn, you can Step up to 10 feet as a free action."
+     },
+     {
+      "level": 9,
+      "name": "Pistolero's Retort",
+      "act": "Reaction",
+      "text": "Requirements You're wielding a one-handed firearm or one-handed crossbow.\nTrigger A foe within the first range increment of the one-handed firearm or one-handed crossbow you're wielding critically fails an attack roll against you.\nYou punish your foe's failure with a shot. Make a Strike against the triggering foe with a one-handed firearm or one-handed crossbow."
+     }
+    ]
+   },
+   {
+    "id": "sniper",
+    "name": "Sniper",
+    "official": "Way of the Sniper",
+    "text": "The buffalo hunter and showman, after Buffalo Bill.",
+    "skill": [
+     "stealth"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Covered Reload",
+      "act": "1",
+      "text": "You duck into a safe position or minimize your profile while reloading to make your next attack. Either Take Cover or attempt to Hide, then Interact to reload. As normal, you must meet the requirements to Take Cover or Hide; you must be Prone, benefiting from cover, or near a feature that allows you to Take Cover, and you need to be benefiting from cover or Concealed to a creature to Hide from that creature."
+     },
+     {
+      "level": 1,
+      "name": "One Shot, One Kill",
+      "act": "Free",
+      "text": "Trigger You roll Stealth for initiative.\nYour first shot is the deadliest. Interact to draw a firearm or crossbow. Your first successful Strike with that weapon during this encounter deals an additional 1d6 precision damage. This precision damage increases to 2d6 at 9th level and 3d6 at 15th level."
+     },
+     {
+      "level": 9,
+      "name": "Vital Shot",
+      "act": "2",
+      "text": "Your careful shot against an unsuspecting opponent pierces a vital artery or organ. Make a ranged Strike. If the target is Off-Guard, the Strike deals an extra die of weapon damage, and the foe takes persistent bleed damage equal to the amount of precision damage from your One Shot, One Kill."
+     }
+    ]
+   },
+   {
+    "id": "drifter",
+    "name": "Drifter",
+    "official": "Way of the Drifter",
+    "text": "A gun in one hand and a knife in the other.",
+    "skill": [
+     "acrobatics"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Reloading Strike",
+      "act": "1",
+      "text": "Requirements You're wielding a firearm or crossbow in one hand, and your other hand either wields a one-handed melee weapon or is empty.\nYou make a melee attack and reload in one fluid movement. Strike an opponent within reach with your one-handed melee weapon (or, if your other hand is empty, with an unarmed attack), and then Interact to reload. You don't need a free hand to reload in this way and this reload does not trigger reactions."
+     },
+     {
+      "level": 1,
+      "name": "Into the Fray",
+      "act": "Free",
+      "text": "Trigger You roll initiative.\nYou know trouble can lurk around every corner, and your hands never stray far from your holsters. You can Interact to draw a one-handed ranged weapon and can then Interact to draw a one-handed melee weapon. As your first action on your first turn, you can Stride as a free action toward an enemy you can perceive. If you can't perceive any enemies or can't end your movement closer to one, you can't use this Stride."
+     },
+     {
+      "level": 9,
+      "name": "Finish the Job",
+      "act": "1",
+      "text": "Requirements On your last action, you failed (but didn't critically fail) a Strike with a firearm or crossbow you're holding in one hand, and your other hand is either wielding a melee weapon or empty.\nYour last attack failed, but it set you up for another. Make a Strike with your other hand, using a one-handed melee weapon or unarmed attack. This Strike uses the same multiple attack penalty as the Strike that failed on the last action. Afterward, increase your multiple attack penalty normally."
+     }
+    ]
+   }
+  ],
+  "builds": []
+ }
+]
