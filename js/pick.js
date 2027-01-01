@@ -1,7 +1,7 @@
 // The "Select a ..." window: search, a list, and a side panel with the full text.
-import { h, modal, closeModal, drawer } from './dom.js?v=1798822905';
-import { icon, glyph } from './icons.js?v=1798822905';
-import { note } from './marks.js?v=1798822905';
+import { h, modal, closeModal, drawer } from './dom.js?v=1798823441';
+import { icon, glyph } from './icons.js?v=1798823441';
+import { note } from './marks.js?v=1798823441';
 export const badge = (t, cls = '') => h('span', { class: 'badge ' + cls }, t);
 /** A searchable text box that keeps its place when the list redraws. */
 export function search(label, get, set) {

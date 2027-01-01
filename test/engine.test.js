@@ -46,7 +46,7 @@ test('level 5 desperado', () => {
   assert.deepEqual(d.a, { str: 0, dex: 4, con: 2, int: 1, wis: 2, cha: 3 }); // dex 4 takes two boosts to rise; elf con flaw
   assert.equal(d.hp, 6 + 5 * (8 + 2));
   assert.equal(d.ac, 10 + 4 + 2 + 1 + 1);
-  assert.deepEqual([strike(d, 'Colt Single Action Army').attack, strike(d, 'Colt Single Action Army').damage], [4 + 6 + 1, '2d8 P + 1d4 precision']);
+  assert.deepEqual([strike(d, 'Colt Peacemaker').attack, strike(d, 'Colt Single Action Army').damage], [4 + 6 + 1, '2d8 P + 1d4 precision']);
   assert.deepEqual([strike(d, 'Colt Walker').attack, strike(d, 'Colt Walker').damage], [4 + 6 + 1 - 2, '2d10 + 1 P + 1d4 precision']); // kickback, Str 0
   assert.equal(strike(d, 'Bowie knife').attack, 4 + 4 + 1);
   assert.equal(d.vision, 'Darkvision');
