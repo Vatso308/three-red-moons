@@ -34,7 +34,7 @@ test('level 3 fighter', () => {
   assert.equal(d.speed, 25 + 5 - 10 + 5 + 5); // Fleet, heavy armor, Strength met, Used to the Weight
   assert.equal(d.classDc, 16);
   assert.deepEqual([strike(d, 'Felling axe').attack, strike(d, 'Felling axe').damage], [4 + 4 + 1, '1d12 + 4 S']);
-  assert.equal(strike(d, 'Winchester 1873').attack, 1 + 2 + 1); // only trained with guns
+  assert.equal(strike(d, 'Winchester 1873, .44-40').attack, 1 + 2 + 1); // only trained with guns
   assert.equal(d.skills.find((s) => s.id === 'athletics').total, 4 + 4 + 1);
   assert.equal(d.skills.find((s) => s.id === 'arcana').total, -2);
   assert.equal(d.wallet.left, 7500 - 1800 - 200 - 900); // suit $18, axe $2, Winchester $9
@@ -60,7 +60,7 @@ test('level 10 numbers', () => {
   const f = fighter(); f.level = 10; f.group = 'axe'; f.boosts.b5 = ['str', 'con', 'dex', 'wis']; f.boosts.b10 = ['str', 'con', 'dex', 'wis']; f.items[0].work = 'masterwork';
   const g = E.derive(R, f);
   assert.equal(g.a.str, 5); assert.equal(strike(g, 'Felling axe').attack, 5 + 6 + 2); assert.equal(strike(g, 'Felling axe').damage, '2d12 + 8 S');
-  assert.equal(strike(g, 'Winchester 1873').attack, 3 + 4 + 2); assert.equal(g.saves.fortitude.total, 4 + 6 + 1); assert.equal(g.ac, 10 + 1 + 2 + 5 + 1);
+  assert.equal(strike(g, 'Winchester 1873, .44-40').attack, 3 + 4 + 2); assert.equal(g.saves.fortitude.total, 4 + 6 + 1); assert.equal(g.ac, 10 + 1 + 2 + 5 + 1);
 });
 test('wounds and scars', () => {
   const c = fighter(), before = E.derive(R, c);
@@ -125,9 +125,9 @@ test('the unformed brain is an illness a mixed character chooses', () => {
 
 test('fighter subclasses', () => {
   const at = (way) => { const c = fighter(); c.way = way; return c; };
-  const gun = (way, name = 'Winchester 1873') => strike(E.derive(R, at(way)), name).attack;
+  const gun = (way, name = 'Winchester 1873, .44-40') => strike(E.derive(R, at(way)), name).attack;
   assert.deepEqual([gun('ironclad'), gun('brawler'), gun('soldier')], [4, 4, 6]); // Dex 1, +1 potency, trained or expert
-  const c = at('soldier'); c.level = 10; assert.equal(strike(E.derive(R, c), 'Winchester 1873').rank, 2);
+  const c = at('soldier'); c.level = 10; assert.equal(strike(E.derive(R, c), 'Winchester 1873, .44-40').rank, 2);
   c.items.push(item('gun:colt-single-action-army')); c.level = 1; assert.equal(strike(E.derive(R, c), E.itemName(R, c.items.at(-1))).rank, 1); // one-handed
   assert.equal(E.derive(R, at('soldier')).speed, 25);
   const fist = (w) => strike(E.derive(R, at(w)), 'Fist'); assert.equal(fist('brawler').damage, '1d6 + 4 B'); assert.ok(!fist('brawler').traits.includes('Nonlethal')); assert.equal(fist('soldier').damage, '1d4 + 4 B');
@@ -137,7 +137,7 @@ test('fighter subclasses', () => {
 test('Bayonet Drill frees the mod slot', () => {
   const c = fighter(); c.way = 'soldier'; c.level = 10; c.items[2].mods = ['long-barrel', 'scope', 'bayonet'];
   const over = () => ill(c).some((t) => /more mods/.test(t)); assert.ok(over()); c.feats['class-1'] = { id: 'bayonet-drill' };
-  assert.ok(!over()); assert.match(strike(E.derive(R, c), 'Winchester 1873, bayonet').damage, /^2d8/);
+  assert.ok(!over()); assert.match(strike(E.derive(R, c), 'Winchester 1873, .44-40, bayonet').damage, /^2d8/);
 });
 test('the Two-Gun, and characters saved with the Drifter', () => {
   const c = slinger(); c.way = 'two-gun'; c.classSkill = 'performance'; assert.ok(!ill(c).some((t) => /class skill|kind of/.test(t)));

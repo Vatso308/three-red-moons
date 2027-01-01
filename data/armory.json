@@ -144,7 +144,7 @@
   },
   {
    "id": "winchester-1866",
-   "name": "Winchester 1866",
+   "name": "Winchester 1866 Yellow Boy, .44 Henry",
    "kind": "rifle",
    "prof": "simple",
    "die": 6,
@@ -159,7 +159,7 @@
   },
   {
    "id": "winchester-1873",
-   "name": "Winchester 1873",
+   "name": "Winchester 1873, .44-40",
    "kind": "rifle",
    "prof": "martial",
    "die": 6,
@@ -174,7 +174,7 @@
   },
   {
    "id": "winchester-1886-45-government",
-   "name": "Winchester 1886, .45 Government",
+   "name": "Winchester 1886, .45-70 Government",
    "kind": "rifle",
    "prof": "martial",
    "die": 8,
@@ -309,7 +309,7 @@
   },
   {
    "id": "winchester-1887-lever",
-   "name": "Winchester 1887 lever",
+   "name": "Winchester 1887 shotgun, 12 gauge",
    "kind": "shotgun",
    "prof": "martial",
    "die": 10,

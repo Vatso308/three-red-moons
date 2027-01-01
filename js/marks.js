@@ -1,4 +1,4 @@
-import { h } from './dom.js?v=1798823441';
+import { h } from './dom.js?v=1798823528';
 /** One warning line: red with an exclamation mark for broken rules, plain for things the GM decides. */
 export const note = (x) => h('p', { class: x.sev === 'illegal' ? 'warn' : 'ask' }, h('b', { class: x.sev === 'illegal' ? 'bang' : 'query', 'aria-label': x.sev === 'illegal' ? 'Breaks the rules' : 'Ask your GM' }, x.sev === 'illegal' ? '!' : '?'), ' ', x.text);
 /** Rules text: one paragraph a line, **bold** lead-ins, and lists for lines that start with a bullet. */
