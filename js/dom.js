@@ -32,13 +32,16 @@ export function pickFiles(fn) {
   const i = h('input', { type: 'file', accept: '.json,application/json', multiple: true, hidden: true, onchange: async () => { const fs = [...i.files]; i.remove(); for (const f of fs) { if (f.size > 2e6) { toast(`${f.name} is too big to be a character.`); continue; } await fn(await f.text(), f.name); } } });
   document.body.append(i); i.click();
 }
-let current = null;
-export function closeModal() { if (current) current.close(); }
-/** body(redraw) returns the contents. */
-export function modal(title, body) {
-  closeModal();
-  const box = h('div', { class: 'modal-body' }); const draw = () => box.replaceChildren(...[body(draw)].flat(Infinity).filter(Boolean));
-  const d = h('dialog', { class: 'paper', 'aria-label': title, onclick: (e) => { if (e.target === d) d.close(); }, onclose: () => { d.remove(); if (current === d) current = null; } },
-    h('div', { class: 'modal-head' }, h('h2', null, title), h('button', { type: 'button', class: 'plain', onclick: () => d.close() }, 'Close')), box);
-  document.body.append(d); current = d; draw(); d.showModal(); return d;
+// A window, and a side panel that can open on top of it.
+const open = { modal: null, drawer: null };
+export function closeModal() { closeDrawer(); if (open.modal) open.modal.close(); }
+export function closeDrawer() { if (open.drawer) open.drawer.close(); }
+function dialog(kind, title, body, action) {
+  const box = h('div', { class: 'modal-body' }), draw = () => box.replaceChildren(...[body(draw)].flat(Infinity).filter(Boolean));
+  const d = h('dialog', { class: kind, 'aria-label': typeof title === 'string' ? title : title[0], onclick: (e) => { if (e.target === d) d.close(); }, onclose: () => { d.remove(); if (open[kind] === d) open[kind] = null; } },
+    h('div', { class: 'modal-head' }, h('h2', null, title), action || null, h('button', { type: 'button', class: 'round sm', 'aria-label': 'Close', onclick: () => d.close() }, '×')), box);
+  document.body.append(d); open[kind] = d; draw(); d.showModal(); return d;
 }
+/** body(redraw) returns the contents. */
+export function modal(title, body) { closeModal(); return dialog('modal', title, body); }
+export function drawer(title, body, action) { closeDrawer(); return dialog('drawer', title, body, action); }

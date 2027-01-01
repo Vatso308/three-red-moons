@@ -1,13 +1,15 @@
-import * as E from './engine.js?v=1798820556';
-import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js?v=1798820556';
-import { makeStore } from './store.js?v=1798820556';
-import { builder, STEPS } from './builder.js?v=1798820556';
-import { card } from './card.js?v=1798820556';
-import { sheet } from './sheet.js?v=1798820556';
-import { gmPage, addToParty } from './gm.js?v=1798820556';
-const BUILD = 1798820556;
+import * as E from './engine.js?v=1798821807';
+import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js?v=1798821807';
+import { makeStore } from './store.js?v=1798821807';
+import { icon } from './icons.js?v=1798821807';
+import { search } from './pick.js?v=1798821807';
+import { builder, STEPS, portrait } from './builder.js?v=1798821807';
+import { card } from './card.js?v=1798821807';
+import { sheet } from './sheet.js?v=1798821807';
+import { gmPage, addToParty } from './gm.js?v=1798821807';
+const BUILD = 1798821807;
 
-const FILES = ['version', 'races', 'backgrounds', 'classes', 'feats', 'armory', 'rules'];
+const FILES = ['version', 'races', 'backgrounds', 'classes', 'feats', 'armory', 'rules', 'actions'];
 const base = () => location.origin + location.pathname;
 
 async function main() {
@@ -25,26 +27,26 @@ async function main() {
     const url = base() + '#/open/' + await E.encodeCharacter(c);
     await copy(url, url.length > 1900 ? 'Link copied. It’s too long for one Discord message, so send the .json file there instead.' : 'Link copied. It holds the character as it is now.');
   }
-  let last = '';
+  let last = '', find = '';
   function draw() {
     const [, page = '', id = '', sub = ''] = location.hash.split('?')[0].split('/'); const q = new URLSearchParams(location.hash.split('?')[1] || '');
     const same = last === location.hash; const y = scrollY;
     const open = new Set([...document.querySelectorAll('details[data-k][open]')].map((d) => d.dataset.k));
     const focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
     let view;
-    if (page === 'new') { const c = E.blankCharacter(R, { level: +(q.get('level') || 3), gp: q.has('gp') && Number.isFinite(+q.get('gp')) ? +q.get('gp') : null }); store.save(c); location.replace('#/build/' + c.id + '/race'); return; }
+    if (page === 'new') { const c = E.blankCharacter(R, { level: +(q.get('level') || 3), gp: q.has('gp') && Number.isFinite(+q.get('gp')) ? +q.get('gp') : null }); store.save(c); location.replace('#/build/' + c.id + '/home'); return; }
     if (['build', 'card', 'sheet'].includes(page)) {
       const c = store.get(id); if (!c) view = missing();
-      else view = page === 'build' ? builder(ctx, c, STEPS.some((s) => s.id === sub) ? sub : 'race') : page === 'card' ? card(ctx, c) : sheet(ctx, c, '#/card/' + c.id);
+      else view = page === 'build' ? builder(ctx, c, STEPS.some((s) => s.id === sub) ? sub : 'levels') : page === 'card' ? card(ctx, c) : sheet(ctx, c, '#/card/' + c.id);
     } else if (page === 'gm') { const p = id === 'sheet' && store.gm().party.find((x) => x.c.id === sub); view = p ? sheet(ctx, p.c, '#/gm') : gmPage(ctx); }
     else if (page === 'open') { view = opening(id); }
     else if (page === 'rules') view = rulesPage(R);
     else if (page === 'legal') view = legalPage(R);
     else view = home();
     $('#app').replaceChildren(...[view].flat());
+    if (!same && q.has('lv')) open.add('lv' + q.get('lv'));
     document.querySelectorAll('details[data-k]').forEach((d) => { if (open.has(d.dataset.k)) d.open = true; });
     document.querySelectorAll('nav.top a').forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#/' + (page === 'gm' || page === 'rules' ? page : '')));
-    const here = document.querySelector('.steps [aria-current]'); if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.offsetLeft - 12;
     if (same) { scrollTo(0, y); if (focus) { const f = [...document.querySelectorAll('[data-f]')].find((x) => x.dataset.f === focus); if (f) f.focus({ preventScroll: true }); } } else { scrollTo(0, 0); closeModal(); }
     last = location.hash;
   }
@@ -60,18 +62,20 @@ async function main() {
   const importFiles = () => pickFiles(async (text, name) => { try { bring(E.sanitize(R, JSON.parse(text))); } catch { toast(`${name} isn’t a Three Red Moons character.`); } });
 
   function home() {
-    const list = store.all();
-    return [h('section', { class: 'paper pad poster' },
-      h('p', { class: 'office' }, 'County Records Office'), h('hr', { class: 'dbl' }), h('h1', { class: 'huge' }, 'Three Red Moons'), h('p', { class: 'kicker' }, 'Character records'), h('hr'),
-      h('ol', { class: 'notice' }, R.rules.notice.map((n) => h('li', null, n))), h('hr', { class: 'dbl' }),
-      h('div', { class: 'row center' }, h('a', { class: 'btn', href: '#/new' }, 'New character'), h('button', { type: 'button', class: 'plain', onclick: importFiles }, 'Import .json'))),
-    h('section', { class: 'paper pad' }, h('h2', null, 'On file'),
-      list.length ? h('ul', { class: 'files' }, list.map((c) => {
-        const bad = E.validate(R, c).filter((x) => x.sev === 'illegal').length;
-        return h('li', null, h('a', { class: 'who', href: '#/card/' + c.id }, c.name || 'Unnamed'), h('span', { class: 'dim' }, describe(R, c)), bad ? h('span', { class: 'flag' }, h('b', { class: 'bang' }, '!'), ` ${bad}`) : null,
-          h('span', { class: 'row tight' }, h('a', { href: '#/build/' + c.id + '/race' }, 'Edit'), sure('Delete', 'Delete for good?', () => { store.remove(c.id); draw(); }, 'link')));
-      })) : h('p', { class: 'dim' }, 'No characters are saved in this browser.'),
-      h('p', { class: 'small' }, 'Characters are saved in this browser only. Export a .json file to keep a backup or to move to another device.'))];
+    const list = store.all(), box = h('div', { class: 'cards' });
+    const one = (c) => {
+      const race = R.race.get(c.race), bg = R.background.get(c.background), k = R.cls.get(c.cls), issues = E.validate(R, c), bad = issues.filter((x) => x.sev === 'illegal' && !x.todo).length, todo = issues.some((x) => x.todo);
+      const line = (i, v) => h('span', { class: 'cardline' + (v ? '' : ' dim') }, icon(i), v || 'Not chosen');
+      return h('article', { class: 'paper charcard' }, h('a', { class: 'open', href: todo ? `#/build/${c.id}/${race || bg || k ? 'levels' : 'home'}` : '#/card/' + c.id }, portrait(c), h('span', null, h('b', null, c.name || 'Unknown Drifter'), h('small', null, `Level ${c.level}`), line('race', race && race.name), line('background', bg && bg.name), line('class', k && k.name))),
+        h('div', { class: 'row between tight' }, h('span', { class: 'row tight' }, todo ? h('a', { class: 'btn sm todo', href: `#/build/${c.id}/levels` }, 'Continue Building') : h('a', { class: 'plainbtn sm', href: `#/build/${c.id}/levels` }, 'Edit'), h('a', { class: 'plainbtn sm', href: '#/card/' + c.id }, 'Sheet'), bad ? h('span', { class: 'flag' }, h('b', { class: 'bang' }, '!'), ` ${bad}`) : null),
+          h('button', { type: 'button', class: 'plain sm', 'aria-label': `Options for ${c.name || 'this character'}`, onclick: () => menu(c) }, '•••')));
+    };
+    const fill = () => { const l = list.filter((c) => `${c.name} ${describe(R, c)}`.toLowerCase().includes(find.toLowerCase())); box.replaceChildren(...(l.length ? l.map(one) : [h('p', { class: 'dim' }, list.length ? 'Nothing matches.' : 'No characters yet. Press + to make one.')])); };
+    const menu = (c) => modal(c.name || 'Unknown Drifter', () => [[['Copy link', 'The link holds the character as it is now.', () => share(c)], ['Export .json', 'A file to keep or send.', () => exportJson(c)], ['Make a copy', 'Saves a second character in this browser.', () => { store.save({ ...structuredClone(c), id: E.newId(), name: (c.name || 'Unnamed') + ' (copy)' }); draw(); }]].map(([a, b, fn]) => h('button', { type: 'button', class: 'menu-row', onclick: () => { closeModal(); fn(); } }, h('b', null, a), h('small', null, b))), sure('Delete', 'Press again to delete for good', () => { store.remove(c.id); closeModal(); draw(); })]);
+    fill();
+    return [h('div', { class: 'pagehead' }, h('h1', null, 'Characters'), search('Search characters', () => find, (v) => { find = v; fill(); }), h('a', { class: 'round blue', href: '#/new', 'aria-label': 'New character', title: 'New character' }, icon('plus')), h('button', { type: 'button', class: 'round', 'aria-label': 'Import .json', title: 'Import .json', onclick: importFiles }, icon('upload'))),
+      box, h('p', { class: 'small dim' }, 'Characters are saved in this browser only. Export a .json file to keep a backup or to move to another device.'),
+      h('details', { class: 'paper pad1 posted', 'data-k': 'notice' }, h('summary', null, 'Posted in every town'), h('ol', { class: 'notice' }, R.rules.notice.map((n) => h('li', null, n))))];
   }
   function opening(data) {
     const box = h('section', { class: 'paper pad' }, h('p', null, 'Reading the record…'));
@@ -100,12 +104,12 @@ function rulesPage(R) {
     h('h2', null, 'Gear traits'), h('dl', null, Object.entries(R.armory.traits).sort().map(([a, b]) => [h('dt', null, E.cap(a)), h('dd', null, b)])));
 }
 function legalPage(R) {
-  const src = [...new Map([...R.feats, ...R.races.races, ...R.races.heritages].filter((x) => x.lic).map((x) => [x.src + x.lic, x])).values()];
+  const src = [...new Map([...R.feats, ...R.actions, ...R.races.races, ...R.races.heritages].filter((x) => x.lic).map((x) => [x.src + x.lic, x])).values()];
   const names = (l) => [...new Set(src.filter((x) => x.lic === l).map((x) => 'Pathfinder ' + x.src))].sort().join('; ');
   return h('section', { class: 'paper pad' }, h('h1', null, 'Licenses'),
     h('p', null, 'Three Red Moons is an unofficial, free supplement. It isn’t published, endorsed or approved by Paizo Inc.'),
     h('h2', null, 'ORC License'), h('p', null, 'Game rules from these books are used under the ', h('a', { href: 'licenses/ORC.md' }, 'ORC License'), ', held in the Library of Congress at TX 9-307-067: ', names('ORC'), '. Their authors are credited in each book, © Paizo Inc. The Three Red Moons rules text on this site is Licensed Material under the same license. Its names, story and setting are Reserved Material.'),
     h('h2', null, 'Open Game License 1.0a'), h('p', null, 'Game rules from these older books are Open Game Content under the ', h('a', { href: 'licenses/OGL.md' }, 'Open Game License'), ': ', names('OGL'), '. Each feat on the site names the book it comes from.'),
-    h('h2', null, 'Fonts'), h('p', null, 'Bevan, Anton and Old Standard are under the SIL Open Font License. Special Elite is under the Apache License 2.0.'));
+    h('h2', null, 'Fonts'), h('p', null, 'Montserrat, Bevan, Anton and Old Standard are under the SIL Open Font License. Special Elite is under the Apache License 2.0.'));
 }
 main();

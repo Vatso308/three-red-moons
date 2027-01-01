@@ -265,7 +265,7 @@ export function modProblem(R, it, id) {
 }
 
 // ---------- the worked-out sheet
-const atLevel = (steps, level) => steps.reduce((r, [l, v]) => (l <= level ? v : r), 0);
+export const atLevel = (steps, level) => steps.reduce((r, [l, v]) => (l <= level ? v : r), 0);
 const wornArmor = (R, c) => c.items.find((i) => i.worn && (baseItem(R, i) || {}).t === 'armor');
 export const potencyBonus = (level) => (level >= 10 ? 2 : level >= 2 ? 1 : 0);
 export const damageDice = (level) => (level >= 4 ? 2 : 1);
@@ -335,7 +335,7 @@ export function derive(R, c) {
   if (hv === 'dark') vi = 2; else if (hv === 'low') vi = h.id === 'dhampir' && vi === 1 ? 2 : Math.max(vi, 1); else if (hv === 'up') vi = Math.min(2, vi + 1);
 
   return {
-    a, hp, ac, armor: ar, armorRank: arRank, work, speed, saves, perception, skills, ranks, key,
+    a, hp, ac, armor: ar, armorRank: arRank, armorRanks, work, speed, saves, perception, skills, ranks, key,
     classDc: 10 + (key ? a[key] : 0) + profBonus(dcRank), dcRank, vision: Object.keys(vis)[vi],
     size: h && h.id === 'compact-skeleton' ? 'Small' : race ? race.size : '', strikes: strikes(R, c, a, W('bad-arm')), wallet: wallet(R, c),
     breath: Math.floor(hp / (W('gut-wound') ? 4 : 2)), slowReload: !!W('torn-hand'),
@@ -444,10 +444,10 @@ export const plain = (t) => t.replace(/\*\*/g, '');
 const REPEATABLE = /multiple times|select this feat (?:more than once|again)|more than once/i;
 
 // ---------- the full list of warnings
-/** Returns [{key, sev:'illegal'|'ask', step, at, text}]. `key` changes when the choice changes, so an accepted warning comes back. */
+/** Returns [{key, sev:'illegal'|'ask', step, at, text, todo}]. `todo` marks a choice that is only missing. `key` changes when the choice changes, so an accepted warning comes back. */
 export function validate(R, c) {
   const out = [];
-  const add = (sev, step, at, val, text) => out.push({ key: `${at}=${val}`, sev, step, at, text });
+  const add = (sev, step, at, val, text, todo = val === '') => out.push({ key: `${at}=${val}`, sev, step, at, text, ...(todo ? { todo } : {}) });
   const bad = (...x) => add('illegal', ...x), ask = (...x) => add('ask', ...x);
   const race = R.race.get(c.race), h = R.heritage.get(c.heritage), k = R.cls.get(c.cls), bg = R.background.get(c.background), L = c.level;
   const gone = (step, at, id) => bad(step, at, 'gone:' + id, `“${id.replace(/^\w+:/, '').replace(/-/g, ' ')}” isn’t in the current rules.`);
@@ -483,7 +483,7 @@ export function validate(R, c) {
   // 4 attributes
   const set = (key, arr, n, label, test) => {
     const v = arr.join();
-    if (arr.length !== n) bad('attributes', key, v, `${label}: ${arr.length} chosen, and the rules give ${n}.`);
+    if (arr.length !== n) bad('attributes', key, v, `${label}: ${arr.length} chosen, and the rules give ${n}.`, arr.length < n);
     if (new Set(arr).size !== arr.length) bad('attributes', key + '-dup', v, `${label}: the same attribute is boosted twice.`);
     if (test) test(v);
   };
@@ -499,7 +499,7 @@ export function validate(R, c) {
 
   // 5 skills
   const allow = trainedAllowance(R, c);
-  if (k && c.trained.length !== allow.n) bad('skills', 'trained', c.trained.join() + allow.n, `${c.trained.length} free skill${c.trained.length === 1 ? '' : 's'} trained, and the rules give ${allow.n}.`);
+  if (k && c.trained.length !== allow.n) bad('skills', 'trained', c.trained.join() + allow.n, `${c.trained.length} free skill${c.trained.length === 1 ? '' : 's'} trained, and the rules give ${allow.n}.`, c.trained.length < allow.n);
   const { auto } = skillRanks(R, c);
   c.trained.forEach((s, i) => {
     if (auto[s]) bad('skills', 'trained-' + s, 'auto', `${skillName(s)} is already trained through ${auto[s]}.`);
