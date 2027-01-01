@@ -184,3 +184,20 @@ test('the Ranger', () => {
   const { ranks } = E.skillRanks(R, c); assert.equal(ranks.nature, 1); assert.equal(ranks.survival, 1);
   c.way = 'bounty-hunter'; c.items = [item('gear:manacles-simple', { found: true })]; assert.ok(!E.validate(R, c).some((v) => /found/.test(v.text))); assert.match(ill(c).join(), /Mature Animal Companion.*requires: Animal Companion/);
 });
+test('the Rogue', () => {
+  const c = E.sanitize(R, { v: 1, level: 5, cls: 'rogue', way: 'gangster', key: 'str', adjust: { str: 1, dex: 3 }, items: [{ ref: 'melee:bowie-knife' }, { ref: 'gun:colt-single-action-army' }], increases: { 2: 'stealth', 3: 'athletics', 11: 'x' } });
+  assert.deepEqual(E.featSlots(R, c).filter((s) => s.kind === 'skill').map((s) => s.level), [1, 2, 3, 4, 5]); assert.equal(c.increases[11], undefined);
+  const { ranks } = E.skillRanks(R, c); assert.equal(ranks.stealth, 2); assert.equal(ranks.athletics, 1); assert.equal(ranks.intimidation, 1); assert.equal(E.keyAbility(R, c), 'str');
+  assert.match(strike(E.derive(R, c), 'Bowie knife').damage, /\+2d6 sneak/); assert.match(strike(E.derive(R, c), 'Colt Peacemaker').damage, /\+2d6 sneak/);
+  for (const [p, r] of [['ruffian racket', 'ok'], ['thief racket', 'fail'], ['Ruffian Rogue', 'ok'], ['sneak attack 2d6', 'ok'], ['Debilitating Strike', 'fail']]) assert.equal(E.checkPrereq(R, c, p, 5, new Set()), r, p);
+  const n = () => +(strike(E.derive(R, c), 'Bowie knife').damage.match(/\+ (\d+)/) || [0, 0])[1], before = n();
+  c.way = 'card-sharp'; assert.equal(E.keyAbility(R, c), ''); assert.ok(ill(c).some((t) => /Dexterity or Charisma as the key/.test(t)));
+  c.way = 'thief'; assert.equal(E.keyAbility(R, c), 'dex'); assert.ok(n() > before); assert.equal(E.skillRanks(R, c).ranks.thievery, 1);
+});
+test('the Investigator', () => {
+  const c = E.sanitize(R, { v: 1, level: 9, cls: 'investigator', way: 'sawbones', adjust: { dex: 2 }, items: [{ ref: 'gun:colt-single-action-army' }, { ref: 'gear:healers-toolkit', found: true }], feats: { 'skill-3': { id: 'combat-climber' }, 'skill-4': { id: 'combat-climber' } } });
+  const s = strike(E.derive(R, c), 'Colt Peacemaker'), a = E.attributes(R, c); assert.match(s.damage, /\+3d6 strategic/); assert.equal(s.stratagem - s.attack, a.int - a.dex);
+  const t = E.validate(R, c).filter((x) => /odd level/.test(x.text)); assert.equal(t.length, 1); assert.ok(!E.validate(R, c).some((x) => /marked as found/.test(x.text)));
+  assert.equal(E.skillRanks(R, c).ranks.medicine, 1); assert.equal(E.featSlots(R, c).filter((x) => x.kind === 'skill').length, 8);
+  assert.equal(E.checkPrereq(R, c, 'forensic medicine methodology', 9, new Set()), 'ok'); assert.equal(E.checkPrereq(R, c, 'empiricism or interrogation methodology', 9, new Set()), 'fail');
+});

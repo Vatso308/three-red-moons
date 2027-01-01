@@ -1017,6 +1017,22 @@
 "kind": "ancestry"
 },
 {
+"id": "eliminate-red-herrings",
+"name": "Eliminate Red Herrings",
+"text": "You have a keen sense for avoiding spurious lines of inquiry. When you roll a critical failure on a skill check to Recall Knowledge related to a question about one of your active investigations, you get a failure instead.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
 "id": "elven-aloofness",
 "name": "Elven Aloofness",
 "text": "As much as you might care for them, you've come to terms with the ephemeral nature of non-elves, and it makes their threats feel less troublesome.\nIf a non-elf rolls a failure on a check to Coerce you using Intimidation, it gets a critical failure instead (and thus can't try to Coerce you again for 1 week).\nWhen a non-elf attempts to Demoralize you, you become temporarily immune for 1 day, instead of 10 minutes.",
@@ -1343,6 +1359,22 @@
 "speed": 5
 },
 "kind": "general"
+},
+{
+"id": "flexible-studies",
+"name": "Flexible Studies",
+"text": "You've collected a cross-section of information on various disciplines you can refer to when preparing for various tasks. During your daily preparations, you can cram on a certain subject to become temporarily trained in one skill of your choice. This proficiency lasts until you prepare again. As this proficiency is temporary, you can't use it as a prerequisite for a permanent character option like a skill increase or a feat.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
 },
 {
 "id": "folksy-patter",
@@ -1907,6 +1939,19 @@
 "kind": "ancestry"
 },
 {
+"id": "kidney-punch",
+"name": "Kidney Punch",
+"level": 1,
+"act": "1",
+"text": "Make a melee Strike against an off-guard living enemy. If it hits, the enemy can’t use reactions until the end of its next turn.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Gangster"
+},
+{
 "id": "know-your-own",
 "name": "Know Your Own",
 "text": "You've spent countless hours studying the history of elves on your world and beyond and are a studied expert in your people's ways.\nIf you critically fail a check to Recall Knowledge about elves, elven society, or elven history, you get a failure instead.",
@@ -1931,6 +1976,35 @@
 ],
 "src": "Three Red Moons",
 "suits": "Bounty Hunter"
+},
+{
+"id": "known-weaknesses",
+"name": "Known Weaknesses",
+"text": "Whenever you Devise a Stratagem, you can also attempt a check to Recall Knowledge as part of that action before rolling the d20. If you critically succeed at the Recall Knowledge check, you notice a weakness and can convey the information to allies to grant each of them a +1 circumstance bonus to their next attack roll against the subject, as long as their attack is made before the beginning of your next turn. If you choose an attack stratagem, this bonus applies to that attack roll too.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
+"id": "lay-them-out",
+"name": "Lay Them Out",
+"level": 1,
+"act": "10 minutes",
+"text": "Examine a body. You learn what killed it, when, whether it was moved and whether it’s going to get up.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Sawbones"
 },
 {
 "id": "lengthy-diversion",
@@ -2178,6 +2252,22 @@
 }
 },
 {
+"id": "nimble-dodge",
+"name": "Nimble Dodge",
+"text": "**Trigger** A creature targets you with an attack and you can see the attacker.\n**Requirements** You are not encumbered.\nYou deftly dodge out of the way, gaining a +2 circumstance bonus to AC against the triggering attack.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "Reaction",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "nimble-elf",
 "name": "Nimble Elf",
 "text": "Your muscles are tightly honed. Your Speed increases by 5 feet.",
@@ -2231,6 +2321,19 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "off-the-record",
+"name": "Off the Record",
+"level": 1,
+"act": "Passive",
+"text": "When you promise not to name someone who’s afraid to talk, you gain a +2 circumstance bonus to Diplomacy checks with them.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Reporter"
 },
 {
 "id": "officers-medical-training",
@@ -2368,6 +2471,25 @@
 "kind": "ancestry"
 },
 {
+"id": "overextending-feint",
+"name": "Overextending Feint",
+"text": "You goad a foe into overextending. On a successful Feint, you can use the following success and critical success effects instead of any other effects that would occur when you Feint.\n**Critical Success** The target takes a –2 circumstance penalty to all attack rolls against you before the end of its next turn.\n**Success** The target takes a –2 circumstance penalty to its next attack roll against you before the end of its next turn.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"prereq": [
+"trained in Deception"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "pack-rat",
 "name": "Pack Rat",
 "text": "You've learned how to cram vast quantities into small spaces. You can fit an additional 50% of the listed Bulk capacity into mundane storage containers or vehicles. For example, you can fit 6 Bulk in a backpack, or 12 Bulk in a chest. This doesn't alter the items' Bulk, nor does it change how much you can store in a magical or extradimensional storage space, such as a spacious pouch.",
@@ -2473,6 +2595,25 @@
 "commander"
 ],
 "change": "Needs a flag or guidon, not a bugle"
+},
+{
+"id": "plant-evidence",
+"name": "Plant Evidence",
+"text": "You can put a single item you're holding of light or negligible Bulk onto a person without them noticing by succeeding at a Thievery check against their Perception DC. If you have the ruffian racket, you can do this as a free action when you successfully Shove a target.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "1",
+"prereq": [
+"Pickpocket"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "play-dead",
@@ -2993,6 +3134,19 @@
 "kind": "skill"
 },
 {
+"id": "someone-elses-coat",
+"name": "Someone Else’s Coat",
+"level": 1,
+"act": "Passive",
+"text": "If you’re wearing the right uniform or work clothes, you can Impersonate one of their number in one minute, with a +2 circumstance bonus.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "War Spy"
+},
+{
 "id": "someone-elses-voice",
 "name": "Someone Else’s Voice",
 "level": 1,
@@ -3277,6 +3431,22 @@
 ]
 },
 {
+"id": "takedown-expert",
+"name": "Takedown Expert",
+"text": "You've mastered combat practices that let you get up close and bring down perpetrators alive. You can use your Intelligence modifier on attack rolls for an attack stratagem if you're using a weapon of the club group in one hand (like a club or staff), in addition to the usual weapons, and those Strikes qualify for your strategic strike. Additionally, you can make any of your Strikes nonlethal without taking the normal –2 penalty.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
 "id": "tengu-lore",
 "name": "Tengu Lore",
 "text": "You learned skills for surviving in the place where your people were dispersed. You gain the trained proficiency rank in Society and Survival. If you would automatically become trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice.\nYou also gain the Additional Lore general feat for Tengu Lore.",
@@ -3342,6 +3512,22 @@
 ],
 "kind": "skill",
 "short": "Choose rubble, snow or underbrush. In it, you can Sneak 5 feet without a check while nobody has noticed you and no enemy is within 10 feet."
+},
+{
+"id": "thats-odd",
+"name": "That's Odd",
+"text": "When you enter a new location, such as a room or corridor, you immediately notice one thing out of the ordinary. The GM determines what it is, or whether there's nothing reasonable to pick up, skipping obvious clues that can be easily noticed without a check or specifically looking for them. You learn only that an area or object is suspicious, but not why it's suspicious. For example, if you entered a study with a large bloodstain on the ground, the bloodstain is so obviously suspicious it's evident to you already, so the GM might note that there's something suspicious about the desk drawer instead. You would then need to investigate the drawer further to find out what specifically is out of the ordinary. If you wish, you can Pursue a Lead concerning this detail even if you have Pursued a Lead less than 10 minutes ago.\nThat's Odd doesn't reveal whether creatures are suspicious. You don't typically get any benefit when you leave and come back to a place, though if a major change has happened there and time has passed, the GM might determine that you do.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
 },
 {
 "id": "tinkering-fingers",
@@ -3428,6 +3614,25 @@
 "short": "Teach an animal a new basic action, or to do one it knows without a check. Training usually takes at least a week."
 },
 {
+"id": "trap-finder",
+"name": "Trap Finder",
+"text": "You have an intuitive sense that alerts you to the dangers and presence of traps. You gain a +1 circumstance bonus to Perception checks to find traps, to AC against attacks made by traps, and to saves against traps. Even if you aren't Searching, you get a check to find traps that normally require you to be Searching. You still need to meet any other requirements to find the trap. You can disable traps that require a proficiency rank of master in Thievery. If you have master proficiency in Thievery, you can disable traps that require a proficiency rank of legendary instead, and your circumstance bonuses against traps increase to +2.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"investigator",
+"rogue"
+],
+"kind": "class",
+"cls": [
+"investigator",
+"rogue"
+],
+"change": "The bonuses also apply on trapped ground"
+},
+{
 "id": "trick-magic-item",
 "name": "Trick Magic Item",
 "text": "You examine a magic item you normally couldn't use in an effort to fool it and activate it temporarily. For example, this might allow a fighter to cast a spell from a wand or allow a wizard to cast a spell that's not on the arcane list using a scroll. You must know what activating the item does, or you can't attempt to trick it.\nAttempt a check using the skill matching the item's magic tradition, or matching a tradition that has the spell on its list, if you're trying to cast a spell from the item. The relevant skills are Arcana check for arcane, Nature check for primal, Occultism check for occult, Religion check for divine, or any of the four for an item that has the magical trait and not a tradition trait. The GM determines the DC based on the item's level (possibly adjusted depending on the item or situation).\nIf you activate a magic item that requires a spell attack modifier or spell DC and you don't have proficiency in the relevant statistic, use your level as your proficiency bonus and the highest of your Intelligence, Wisdom, or Charisma modifiers. If you're a master in the appropriate skill for the item's tradition, you instead use the trained proficiency bonus; if you're legendary, you instead use the expert proficiency bonus.\n**Success** For the rest of the current turn, you can spend actions to activate the item as if you could normally use it.\n**Failure** You can't use the item or try to trick it again this turn, but you can try again on subsequent turns.\n**Critical Failure** You can't use the item, and you can't try to trick it again until your next daily preparations.",
@@ -3446,6 +3651,22 @@
 "kind": "skill"
 },
 {
+"id": "tumble-behind",
+"name": "Tumble Behind",
+"text": "You tumble under and behind your foe, your rapid movement letting you catch them off guard. When you successfully Tumble Through, the foe whose space you passed through is Off-Guard against the next attack you make before the end of your turn.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "tusks-orc",
 "name": "Tusks (Orc)",
 "text": "You have particularly long, jagged tusks perfect for tearing meat from bone. You gain a tusks unarmed attack that deals 1d6 piercing damage. Your tusks are in the brawling group and have the finesse and unarmed traits.\n**Special** You can take this feat only at 1st level, and you can't retrain into this feat. You can retrain out of this feat only through drastic measures, such as breaking, filing, or extracting your tusks.",
@@ -3457,6 +3678,22 @@
 "orc"
 ],
 "kind": "ancestry"
+},
+{
+"id": "twin-feint",
+"name": "Twin Feint",
+"text": "**Requirements** You are wielding two melee weapons, each in a different hand.\nYou use an attack with one weapon to distract your foe from a second attack coming at a different angle. Make one Strike with each of your two melee weapons, both against the same target. The target is automatically Off-Guard against the second attack. Apply your multiple attack penalty to the Strikes normally.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "2",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "twin-takedown",
@@ -3541,6 +3778,22 @@
 "kind": "ancestry"
 },
 {
+"id": "undead-spotter",
+"name": "Undead Spotter",
+"text": "Your studies of the undead have taught you telltale signs of a disguised undead creature. When you Pursue a Lead that involves a corpse or creature within your reach, you can touch that corpse or creature to immediately determine if it is undead. You also gain a +1 circumstance bonus to Recall Knowledge checks about undead creatures and to determine if a creature is undead.",
+"src": "Wake the Dead #4",
+"lic": "OGL",
+"level": 1,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
 "id": "underwater-marauder",
 "name": "Underwater Marauder",
 "text": "You've learned to fight underwater. You are not Off-Guard while in water, and you don't take the usual penalties for using a bludgeoning or slashing melee weapon in water.",
@@ -3556,6 +3809,22 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "underworld-investigator",
+"name": "Underworld Investigator",
+"text": "Your work as an investigator makes you familiar with the criminal element. You might be a criminal yourself, or you might have gained an understanding of how they operate from the outside. You become trained in Underworld Lore, and you gain your Pursue a Lead investigation bonus to Thievery checks to investigate a case (such as checks to Steal a clue from a suspect or Pick a Lock to open a safe with damning documents).",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
 },
 {
 "id": "unfettered-halfling",
@@ -3582,6 +3851,19 @@
 "elf"
 ],
 "kind": "ancestry"
+},
+{
+"id": "up-my-sleeve",
+"name": "Up My Sleeve",
+"level": 1,
+"act": "Free, once per fight",
+"text": "Draw a light weapon or item you had hidden in your sleeve, such as a knife or a small pistol. Your next Strike with it this turn treats the target as off-guard.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Card Sharp"
 },
 {
 "id": "vampire-lore",
@@ -3676,6 +3958,19 @@
 "kind": "ancestry"
 },
 {
+"id": "walk-the-room",
+"name": "Walk the Room",
+"level": 1,
+"act": "10 minutes",
+"text": "Search a place where violence happened in the last week. You learn how many people were there, what weapons they used and who struck first.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Detective"
+},
+{
 "id": "warren-navigator",
 "name": "Warren Navigator",
 "text": "You gain the trained proficiency rank in Survival. If you would automatically become trained in Survival (from your background or class, for example), you become trained in another skill of your choice. When you Sense Direction or attempt a roll against a Quandary spell, you get a result one degree of success better than you rolled. You don't take a penalty to Sense Direction when you lack a compass.",
@@ -3721,6 +4016,29 @@
 "fx": {
 "weapon": 1
 }
+},
+{
+"id": "youre-next",
+"name": "You're Next",
+"text": "**Trigger** You reduce an enemy to 0 Hit Points.\n**Rogue** After downing a foe, you menace another. Attempt to Demoralize a creature within 60 feet, with a +2 circumstance bonus. If you have legendary proficiency in Intimidation, you can use this as a free action with the same trigger.\n**Swashbuckler** After downing a foe, you promise another that you're coming after them next. Attempt an Intimidation check with a +2 circumstance bonus to Demoralize a single creature that you can see and that can see you. If you're legendary in Intimidation, you can use this as a free action with the same trigger.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "Reaction",
+"prereq": [
+"trained in Intimidation"
+],
+"traits": [
+"emotion",
+"fear",
+"mental",
+"rogue",
+"swashbuckler"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "acute-scent",
@@ -3850,6 +4168,25 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "athletic-strategist",
+"name": "Athletic Strategist",
+"text": "You know how to calculatedly manipulate joints and body weight. In addition to using an attack stratagem's roll substitution for a Strike, you can use it to modify a Disarm, Grapple, Reposition, Shove, or Trip attempt, substituting your Devise a Stratagem roll for the Athletics check. You must apply the substitution to the first eligible attack you make, whether it's a Strike or one of the Athletics actions.\nYou can also use your Intelligence modifier instead of Strength for the Athletics check when you substitute your Devise a Stratagem roll, unless you're using a weapon for the maneuver and the weapon doesn't fit the restrictions for using Intelligence with a stratagem.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"prereq": [
+"trained in Athletics"
+],
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
 },
 {
 "id": "automatic-knowledge",
@@ -3985,6 +4322,41 @@
 "suits": "Drifter"
 },
 {
+"id": "break-his-fingers",
+"name": "Break His Fingers",
+"level": 2,
+"act": "1",
+"text": "Attempt an Athletics check against the Fortitude DC of an enemy you have grabbed. On a success, it drops one thing it’s holding, and can’t reload until the end of its next turn.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Gangster"
+},
+{
+"id": "brutal-beating",
+"name": "Brutal Beating",
+"text": "Your critical hits shakes your foes' confidence. Whenever your Strike is a critical hit and deals damage, the target is Frightened 1.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"prereq": [
+"ruffian racket"
+],
+"traits": [
+"emotion",
+"fear",
+"mental",
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "brutish-shove",
 "name": "Brutish Shove",
 "text": "**Requirements** You are wielding a two-handed melee weapon.\nUsing the momentum of your last attack to throw your weight into another, you make your opponent stumble back. Make a Strike with a two-handed melee weapon. If you hit a target that is your size or smaller, that creature is Off-Guard until the end of your current turn, and you can automatically Shove it, with the same benefits as the Shove action (including the critical success effect, if your Strike was a critical hit). If you move to follow the target, your movement doesn't trigger reactions.\nThis Strike has the following failure effect.\n**Failure** The target becomes Off-Guard until the end of your current turn.",
@@ -4002,6 +4374,19 @@
 ]
 },
 {
+"id": "care-to-comment",
+"name": "Care to Comment?",
+"level": 2,
+"act": "1",
+"text": "Ask an enemy within 30 feet that understands you about the thing it least wants asked, and attempt a Diplomacy check against its Will DC. On a success, it’s off-guard against the next attack before the end of your next turn. You can try this on each enemy once per fight.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Reporter"
+},
+{
 "id": "carry-him",
 "name": "Carry Him",
 "level": 2,
@@ -4013,6 +4398,41 @@
 ],
 "src": "Three Red Moons",
 "suits": "Gentle Giant"
+},
+{
+"id": "certain-stratagem",
+"name": "Certain Stratagem",
+"text": "You know exactly where to strike a foe to target their weak spots. When you make a Strike that you're adding your Intelligence modifier to due to Devising a Stratagem and miss, you deal half of your Strategic Strike damage to the target. This damage type is that of the weapon or unarmed attack you used for the Strike.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
+"id": "clever-gambit",
+"name": "Clever Gambit",
+"text": "**Trigger** Your Strike critically hits and deals damage to a creature you've identified with Recall Knowledge.\nYour battle tactics are aided by assessing your foe's capabilities and range. You Step or Stride; this movement doesn't trigger reactions from the triggering creature.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "Reaction",
+"prereq": [
+"mastermind racket"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "combat-grab",
@@ -4083,6 +4503,32 @@
 "kind": "skill"
 },
 {
+"id": "count-their-guns",
+"name": "Count Their Guns",
+"level": 2,
+"act": "10 minutes",
+"text": "Watch a camp or building from hiding. You learn how many people are there, how they’re armed and who gives the orders. If your group fights them that day, all of you gain a +1 circumstance bonus to initiative.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "War Spy"
+},
+{
+"id": "cut-deeper",
+"name": "Cut Deeper",
+"level": 2,
+"act": "Passive",
+"text": "When you fail a check to treat a Wound, you can roll again once. The patient is fatigued until the next morning.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Sawbones"
+},
+{
 "id": "defensive-armaments",
 "name": "Defensive Armaments",
 "text": "You use bulky firearms or crossbows to shield your body. Any two-handed firearms and two-handed crossbows you wield gain the parry trait. If an appropriate weapon already has the parry trait, increase the circumstance bonus to AC it grants when used to parry from +1 to +2. While parrying with your weapon, you are immune to splash damage.",
@@ -4148,6 +4594,25 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "distracting-feint",
+"name": "Distracting Feint",
+"text": "Your Feints are far more distracting than normal. While a creature is Off-Guard by your Feint, it also takes a –2 circumstance penalty to Perception checks and Reflex saves.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"prereq": [
+"scoundrel racket"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "distracting-performance",
@@ -4265,6 +4730,22 @@
 "kind": "skill"
 },
 {
+"id": "exploit-blunder",
+"name": "Exploit Blunder",
+"text": "**Trigger** A creature you Devised a Stratagem against on your most recent turn fails or critically fails a Strike against you.\nBy watching your foes closely, you can make the most out of their mistakes. You Step.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "Reaction",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
 "id": "eyes-of-the-city",
 "name": "Eyes of the City",
 "text": "You can track down targets with the help of locals. You can use Diplomacy or Society, whichever you're trained in, to Track creatures in settlements. You chat with locals to help follow the trail of creatures you Track. At the GM's discretion, there might not be enough people to speak with to keep following the trail.",
@@ -4313,6 +4794,26 @@
 "cls": [
 "ranger"
 ]
+},
+{
+"id": "fifty-two-knives",
+"name": "Fifty-Two Knives",
+"text": "When you enter this stance, choose whether to treat playing cards in your possession as daggers or darts; you can wield a playing card in all ways as the chosen weapon until the stance ends. As long as the majority of the deck remains in your possession, any cards that are lost or thrown can be found after 1 minute. Otherwise, the remaining cards are likely lost or destroyed.",
+"src": "Lost Omens Society Guide",
+"lic": "OGL",
+"level": 2,
+"act": "1",
+"traits": [
+"rogue",
+"stance",
+"swashbuckler"
+],
+"kind": "class",
+"cls": [
+"rogue"
+],
+"official": "Fane's Fourberie",
+"change": "The cards have sharpened edges and aren’t magic"
 },
 {
 "id": "fire-by-turns",
@@ -4390,6 +4891,19 @@
 ],
 "src": "Three Red Moons",
 "suits": "Mad Dog"
+},
+{
+"id": "hand-on-the-gun",
+"name": "Hand on the Gun",
+"level": 2,
+"act": "Passive",
+"text": "When you Devise a Stratagem, you can draw a weapon as part of the same action.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Detective"
 },
 {
 "id": "hunters-aim",
@@ -4526,6 +5040,19 @@
 "kind": "skill"
 },
 {
+"id": "learn-his-tell",
+"name": "Learn His Tell",
+"level": 2,
+"act": "10 minutes",
+"text": "Talk, drink or play cards with someone. For a week, you gain a +2 circumstance bonus to Feint them, lie to them, or tell when they’re lying to you.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Card Sharp"
+},
+{
 "id": "lightning-swap",
 "name": "Lightning Swap",
 "text": "**Exemplar** You have practiced quickly switching between combat styles and the equipment needed for them, especially if you wield more than one weapon ikon. You Interact to stow any number of items from your hands, then draw up to two weapons or a shield and a weapon.\n**Fighter** You have practiced quickly switching between combat styles and the equipment needed for them. You Interact to stow any number of items from your hands, then draw up to two weapons or a shield and a weapon.",
@@ -4620,6 +5147,22 @@
 "suits": "Gang Boss"
 },
 {
+"id": "mobility",
+"name": "Mobility",
+"text": "You move without leaving an opening. When you Stride and move half your Speed or less, that movement does not trigger reactions. You can use Mobility when Climbing, Flying, or Swimming instead of Striding if you have the corresponding movement type.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "monster-warden",
 "name": "Monster Warden",
 "text": "You understand how to defend against your prey. When you grant bonuses from Monster Hunter, each creature who benefits also gains a +2 circumstance bonus either to their AC the next time the creature attacks them or to their next saving throw against an effect from that particular creature (whichever comes first.)",
@@ -4683,6 +5226,22 @@
 "kind": "class",
 "cls": [
 "barbarian"
+]
+},
+{
+"id": "person-of-interest",
+"name": "Person of Interest",
+"text": "**Frequency** once per 10 minutes\nSometimes, you need to follow the leads as they come in the middle of an investigation. Choose a creature that you can see who isn't, to your knowledge, tied to any of your current investigations. For the next minute, you can Devise a Stratagem against that creature as a free action.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
 ]
 },
 {
@@ -4772,7 +5331,8 @@
 "kind": "class",
 "cls": [
 "gunslinger",
-"ranger"
+"ranger",
+"rogue"
 ]
 },
 {
@@ -5005,6 +5565,22 @@
 ]
 },
 {
+"id": "shared-stratagem",
+"name": "Shared Stratagem",
+"text": "The plans you make include your allies as well as yourself. When you hit a creature with an attack on which you substituted your attack roll due to Devising a Stratagem, designate one ally. The creature you hit is Off-Guard to that ally on the next attack that ally makes against that creature before the start of your next turn.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
 "id": "sleek-reposition",
 "name": "Sleek Reposition",
 "text": "**Requirements** You are wielding a finesse weapon or polearm.\nWhile your opponent is still recovering from your prior attack, you snag its armor, clothing, or flesh to move it as you please. Make a melee Strike with a finesse weapon or polearm. If you hit a target that is your size or smaller, you can automatically Reposition it, with the same benefits as the Reposition action (including the critical success effect, if your Strike was a critical hit). If you used a weapon with reach, use the weapon's reach for this Reposition. If you're wielding a polearm, you can ignore Reposition's requirement that you have a hand free.\nThis Strike has the following failure effect.\n**Failure** The target becomes Off-Guard until the end of your current turn.",
@@ -5037,6 +5613,38 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "solid-lead",
+"name": "Solid Lead",
+"text": "Sometimes your case splinters into smaller mysteries, but you never lose sight of the big picture. Once per day when you give up on the subject of a lead due to using Pursue a Lead again, you can designate the lead you stopped pursuing as your solid lead for the day. Even though you stopped following the solid lead, you can change back to your solid lead any number of times by using a single action, which has the concentrate trait. Doing so ends one of your current leads as normal.\nDuring your next daily preparations, you can maintain your solid lead or you can remove it; removing it allows you to designate a new solid lead later that day.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
+"id": "strong-arm",
+"name": "Strong Arm",
+"text": "When you Strike with a thrown weapon, the weapon's range increment increases by 10 feet.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "tactical-expansion",
@@ -5107,6 +5715,44 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "unbalancing-blow",
+"name": "Unbalancing Blow",
+"text": "Interweaving attacks, you unbalance your foes. Whenever your Strike is a critical hit and deals damage, the target is Off-Guard against your attacks until the end of your next turn.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"prereq": [
+"thief racket"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
+"id": "underhanded-assault",
+"name": "Underhanded Assault",
+"text": "You capitalize on the distraction provided by an ally. You Sneak Options=Underhanded Assault up to a foe adjacent to one of your allies. You can roll against the foe you're Sneaking up on, even if it's currently observing you, as though you were Hidden. You take a –2 penalty on your Stealth check. If your Stealth check against the chosen foe succeeds, you can make a melee Strike against that foe at the end of your Sneak.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "2",
+"prereq": [
+"trained in Stealth"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "united-assault",
@@ -5467,6 +6113,23 @@
 ]
 },
 {
+"id": "battle-assessment",
+"name": "Battle Assessment",
+"text": "With careful observation during battle, you identify an enemy's strengths and weaknesses. The GM rolls a secret Perception check for you against the Deception or Stealth DC (whichever is higher) of an enemy of your choice who is not concealed from you, hidden from you, or undetected by you, and who is engaged in combat. The GM might apply a penalty for the distance between you and the enemy. The enemy is then temporarily immune to your Battle Assessment for 1 day.\n**Critical Success** The GM chooses two of the following pieces of information about the enemy to tell you: which of the enemy's weaknesses is highest, which of the enemy's saving throws has the lowest modifier, one immunity the enemy has, or which of the enemy's resistances is highest. If the event of a tie, the GM should pick one at random.\n**Success** The GM chooses one piece of information from the above list to tell you about the enemy.\n**Critical Failure** The GM gives you false information (the GM makes up the information).",
+"src": "Core Rulebook",
+"lic": "OGL",
+"level": 4,
+"act": "1",
+"traits": [
+"rogue",
+"secret"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "between-the-eyes",
 "name": "Between the Eyes",
 "level": 4,
@@ -5634,6 +6297,22 @@
 ]
 },
 {
+"id": "detectives-readiness",
+"name": "Detective's Readiness",
+"text": "When you're on a case, you stay watchful and resolute to avoid tricks your suspect might pull. You gain your investigation bonus from Pursue a Lead on saving throws (and their DCs, as normal) against creatures or effects that are related to the question at the heart of an open investigation, and you can use Clue In to assist an ally's saving throw against that creature or effect.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
 "id": "disrupt-prey",
 "name": "Disrupt Prey",
 "text": "**Trigger** Your hunted prey is within your reach, and it uses a manipulate action, uses a move action, or leaves a square during a move action it's using.\nMake a melee Strike against your prey. If the attack is a critical hit, you disrupt the triggering action.",
@@ -5692,6 +6371,22 @@
 "fighter"
 ],
 "change": "Bows only"
+},
+{
+"id": "dread-striker",
+"name": "Dread Striker",
+"text": "You capitalize on your enemies' fear to slip past their defenses. Any creature that has the Frightened condition is also Off-Guard against your attacks.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "dual-handed-assault",
@@ -5757,6 +6452,19 @@
 "change": "You can also choose undead or people"
 },
 {
+"id": "flash-powder",
+"name": "Flash Powder",
+"level": 4,
+"act": "1, once per fight",
+"text": "Set off your camera’s flash in a 15-foot cone. Each creature there that uses its eyes attempts a Fortitude save against your class DC. On a failure, it’s dazzled until the end of your next turn. On a critical failure, it’s blinded for that long. You also get the photograph.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Reporter"
+},
+{
 "id": "get-him-out",
 "name": "Get Him Out",
 "level": 4,
@@ -5807,7 +6515,8 @@
 "kind": "class",
 "cls": [
 "fighter",
-"ranger"
+"ranger",
+"rogue"
 ]
 },
 {
@@ -5822,6 +6531,22 @@
 ],
 "src": "Three Red Moons",
 "suits": "Bounty Hunter"
+},
+{
+"id": "head-stomp",
+"name": "Head Stomp",
+"text": "Make an unarmed melee Strike against a Prone target. If it hits, until the end of your next turn the target is Stupefied 1 (or Stupefied 2 on a critical hit) and Off-Guard.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "1",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "headbutt",
@@ -5848,6 +6573,19 @@
 ],
 "src": "Three Red Moons",
 "suits": "Snare Setter"
+},
+{
+"id": "hes-going-to-shoot",
+"name": "He’s Going to Shoot",
+"level": 4,
+"act": "Reaction, once per fight",
+"text": "When an enemy you can see names an ally for Dead to Rights, that ally can Stride up to half their Speed.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Detective"
 },
 {
 "id": "human-shield",
@@ -5878,6 +6616,19 @@
 "gunslinger"
 ],
 "change": "Also works when you fire your last round"
+},
+{
+"id": "into-the-alley",
+"name": "Into the Alley",
+"level": 4,
+"act": "2",
+"text": "Make a melee Strike against an enemy of your size or smaller that hasn’t noticed you. If it hits, you drag the enemy up to 10 feet, and nobody hears it.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Gangster"
 },
 {
 "id": "inured-to-alchemy",
@@ -5943,6 +6694,41 @@
 ]
 },
 {
+"id": "lie-detector",
+"name": "Lie Detector",
+"text": "You're adept at noticing the tells of a liar—sweat, flushing, a quavering voice, a quickening pulse. You gain a +1 circumstance bonus to Perception checks to Sense Motive and to Perception DCs against attempts to Lie to you. When you determine someone is lying to you, you can use their deceit to your advantage to gain a +1 circumstance bonus to the next Deception, Diplomacy, Intimidation, or Performance check you attempt against that creature within the next minute.\nIf you would gain your Pursue a Lead investigation bonus to any of the above checks, that bonus increases by 1 instead of you gaining the +1 bonus listed.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"empiricism or interrogation methodology"
+],
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
+"id": "mug",
+"name": "Mug",
+"text": "You make a quick attack and rob your foe in the process. Make a melee Strike against an adjacent enemy. If you hit and deal sneak attack damage, you can also attempt to Steal from the target, even if the target is in combat.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "2",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "observational-analysis",
 "name": "Observational Analysis",
 "text": "You are able to rapidly discern relevant details about your opponents in the heat of combat. When you use Combat Assessment against a target that you or an ally has targeted with a Strike or spell since the start of your last turn, you get a +2 circumstance bonus to the Recall Knowledge check (+4 if the Strike from Combat Assessment is a critical hit.)",
@@ -5983,6 +6769,35 @@
 }
 },
 {
+"id": "one-of-yours",
+"name": "One of Yours",
+"level": 4,
+"act": "1",
+"text": "Attempt a Deception check against the Will DC of an enemy within 30 feet that understands you. On a success, it won’t attack you until the end of its next turn, unless you attack first. You can try this on each enemy once per fight.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "War Spy"
+},
+{
+"id": "ongoing-investigation",
+"name": "Ongoing Investigation",
+"text": "You're always investigating what's around you, even as you perform other activities. You can move at full Speed while using the Investigate exploration activity, and you can use another exploration activity while Investigating.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
 "id": "ostentatious-reload",
 "name": "Ostentatious Reload",
 "text": "**Requirements** You're wielding two one-handed firearms.\nEvery good Firebrand knows that style can be as important as substance—so long as you don't screw up the delivery. Make a Performance check against an easy DC for your level as you spin your guns around and juggle ammunition to reload them.\n**Critical Success** You Interact to reload up to two firearms you are currently wielding.\n**Success** You Interact to reload a single firearm you are currently wielding.\n**Failure** You drop one of the required firearms and a round of ammunition on the ground in your space.\n**Critical Failure** You drop both firearms and two rounds on the ground in your space.",
@@ -6020,6 +6835,19 @@
 ]
 },
 {
+"id": "pack-it-with-cotton",
+"name": "Pack It with Cotton",
+"level": 4,
+"act": "2",
+"text": "Choose one Wound on an ally next to you. They ignore its effect until the fight ends, but it still fills its slot. You can do this once per day for each ally.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Sawbones"
+},
+{
 "id": "paired-shots",
 "name": "Paired Shots",
 "text": "**Requirements** You're wielding two weapons, each of which can be either a loaded one-handed firearm or loaded one-handed crossbow.\nYour shots hit simultaneously. Make two Strikes, one with each of your two ranged weapons, each using your current multiple attack penalty. Both Strikes must have the same target.\nIf both attacks hit, combine their damage and then add any applicable effects from both weapons. You add any precision damage, only once, to the attack of your choice. Combine the damage from both Strikes and apply resistances and weaknesses only once. This counts as two attacks when calculating your multiple attack penalty.",
@@ -6034,6 +6862,19 @@
 "cls": [
 "gunslinger"
 ]
+},
+{
+"id": "palm-the-rounds",
+"name": "Palm the Rounds",
+"level": 4,
+"act": "1",
+"text": "Attempt a Thievery check against the Reflex DC of an adjacent enemy holding a gun. On a success, you unload it.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Card Sharp"
 },
 {
 "id": "parting-shot",
@@ -6052,6 +6893,24 @@
 ]
 },
 {
+"id": "poison-weapon",
+"name": "Poison Weapon",
+"text": "**Requirements** You are wielding a weapon.\nYou apply a contact poison or injury poison to the required weapon; if you have a free hand, you can Interact to draw a poison as part of this action. This poison can be one of the simple injury poisons you can create due to this feat, or another contact or injury poison you've acquired.\n**Special** During your daily preparations, you can prepare a number of simple injury poisons equal to your level. These follow the rules for injury poisons, except that they deal 1d4 poison damage with no saving throw. Only you can apply these poisons properly, and they expire the next time you prepare.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "1",
+"traits": [
+"manipulate",
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+],
+"change": "Can also coat a loaded round. The poison is used up when you fire, hit or miss"
+},
+{
 "id": "powerful-shove",
 "name": "Powerful Shove",
 "text": "You can push larger foes around with your attack. You can use Aggressive Block or Brutish Shove against a creature up to two sizes larger than you.\nWhen a creature you Shove or knock back with a shield, polearm, or club's critical specialization effect has to stop moving because it would hit an object, it takes damage equal to your Strength modifier (minimum 1).",
@@ -6068,6 +6927,22 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "predictable",
+"name": "Predictable!",
+"text": "By observing an opponent, you can get a sense of their next move and prepare to counter or resist it. Choose one target and attempt a Perception check to Sense Motive against the foe's Deception DC or a hard DC of the foe's level, whichever is higher.\n**Critical Success** You precisely discern the target's strategy, gaining a +2 circumstance bonus to AC against the creature until the start of your next turn and a +2 circumstance bonus to your next saving throw against the creature before the start of your next turn.\n**Success** You deduce the gist of the target's strategy; as critical success, except the circumstance bonus is only +1.\n**Failure** You fail to discern the target's strategy and gain no benefit.\n**Critical Failure** You misinterpret the target's strategy and take a –1 circumstance penalty to AC against the creature until the start of your next turn, and a –1 circumstance penalty to your next saving throw against the creature before the start of your next turn.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "1",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -6105,6 +6980,22 @@
 "kind": "class",
 "cls": [
 "barbarian"
+]
+},
+{
+"id": "reactive-pursuit",
+"name": "Reactive Pursuit",
+"text": "**Trigger** An adjacent foe moves away from you, and you can reach at least one space adjacent to the foe with a Stride action.\nYou keep pace with a retreating foe. You Stride, but you must end your movement adjacent to the triggering enemy. Your move does not trigger reactions from the triggering enemy. You can use Reactive Pursuit to Burrow, Climb, Fly, or Swim instead of Stride if you have the corresponding movement type.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "Reaction",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -6170,6 +7061,43 @@
 ]
 },
 {
+"id": "sabotage",
+"name": "Sabotage",
+"text": "**Requirements** You have a free hand.\nYou subtly damage others' equipment. Choose one item that a creature within your reach wields or carries. The item must have moving parts that you could possibly sabotage (a shortbow could be sabotaged, but a longsword could not). Attempt a Thievery check against the Reflex DC of the creature. Damage dealt by Sabotage can't take the item below its Broken Threshold.\n**Critical Success** You deal damage equal to 4 x your Thievery proficiency bonus.\n**Success** You deal damage equal to double your Thievery proficiency bonus.\n**Critical Failure** The item is temporarily immune to your Sabotage for 1 day.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"incapacitation",
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+],
+"change": "On a success, a gun also jams"
+},
+{
+"id": "scalpels-point",
+"name": "Scalpel's Point",
+"text": "Your stratagems benefit from your precise knowledge of anatomy. When you critically hit with an attack on which you substituted your attack roll due to Devising a Strategem, if your attack dealt piercing or slashing damage, you also deal 1d6 bleed damage to your target.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"forensic medicine methodology"
+],
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
 "id": "scars-of-steel",
 "name": "Scars of Steel",
 "text": "**Frequency** once per day\n**Trigger** An opponent critically hits you with an attack that deals physical damage.\nWhen you are struck with the mightiest of blows, you can flex your muscles to turn aside some of the damage. You gain resistance to the triggering attack equal to your Constitution modifier plus half your level.",
@@ -6191,6 +7119,22 @@
 "change": "You also don’t take the Wound"
 },
 {
+"id": "scoundrels-surprise",
+"name": "Scoundrel's Surprise",
+"text": "You drop your disguise at the right moment and surprise your target. After you Impersonate someone else using a disguise kit, you can remove your disguise with a dramatic gesture. Any creatures that previously failed to see through your disguise are Off-Guard against the next attack you make before the end of your turn.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "1",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "scouts-warning",
 "name": "Scout's Warning",
 "text": "**Trigger** You are about to roll a Perception, Stealth, or Survival check for initiative.\nYou visually or audibly warn your allies of danger, granting them each a +1 circumstance bonus to their initiative rolls, or a +2 circumstance bonus if you're using the Scout exploration activity. Depending on whether you use gestures or call out, this action gains either the visual or the auditory trait, respectively.",
@@ -6204,7 +7148,8 @@
 ],
 "kind": "class",
 "cls": [
-"ranger"
+"ranger",
+"rogue"
 ]
 },
 {
@@ -6304,6 +7249,63 @@
 ]
 },
 {
+"id": "strategic-assessment",
+"name": "Strategic Assessment",
+"text": "You learn your foes' strengths and weaknesses by watching them move. When you hit a creature with a Strike on which you substituted your attack roll due to Devising a Stratagem, the GM chooses one of the following pieces of information about the enemy to tell you.\n• Which of the enemy's weaknesses is highest\n• Which of the enemy's resistances is highest\n• Which of the enemy's saving throws is lowest\n• One immunity the enemy has\nThe GM can choose deliberately or at random, but they can't choose information that doesn't apply (such as choosing an immunity for an enemy that has no immunities). This applies only the first time you hit a given creature.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
+"id": "strategic-repose",
+"name": "Strategic Repose",
+"text": "You've trained extensively in fighting the undead and have learned to infuse a small amount of vitality energy into your weapon. When you deal precision damage with strategic strike, you may choose for that damage to be vitality damage instead.",
+"src": "Wake the Dead #4",
+"lic": "OGL",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"trained in Religion"
+],
+"traits": [
+"investigator",
+"vitality"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
+"id": "sun-in-his-eyes",
+"name": "Sun in His Eyes",
+"text": "You make use of your cloak, the light reflecting from your weapon, a handful of flower petals, or some other physical distraction as part of your feint, leaving your opponent unable to see for a moment. When you successfully Feint a creature, it becomes Dazzled until the end of your turn. If you critically succeed, the creature is dazzled until the start of your next turn. The creature can use an Interaction to remove the dazzled condition. As normal, you can dazzle only creatures that use vision or a similar sense, as determined by the GM.",
+"src": "Lost Omens Firebrands",
+"lic": "OGL",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"trained in Deception"
+],
+"traits": [
+"rogue",
+"swashbuckler"
+],
+"kind": "class",
+"cls": [
+"rogue"
+],
+"official": "Devrin's Dazzling Diversion"
+},
+{
 "id": "supernatural-senses",
 "name": "Supernatural Senses",
 "text": "Your scent is preternaturally sharp, and you can always rely on your sense of smell to help guide you when your vision is compromised. When you target a Concealed or Hidden opponent while you are raging, you reduce the DC of the flat check to 3 for a concealed target or to 9 for a hidden one.",
@@ -6354,6 +7356,42 @@
 ],
 "src": "Three Red Moons",
 "suits": "Ironclad"
+},
+{
+"id": "the-harder-they-fall-rogue",
+"name": "The Harder They Fall",
+"text": "You make your foes fall painfully when you trip them. When you successfully Trip an Off-Guard foe, your target takes 1d6 bludgeoning damage. On a critical success, the target takes 1d6 bludgeoning damage plus your sneak attack damage.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+],
+"official": "The Harder They Fall"
+},
+{
+"id": "twin-distraction",
+"name": "Twin Distraction",
+"text": "**Requirements** You are wielding two melee weapons, each in a different hand.\nYour movements with two weapons are so swift and disorienting that they befuddle your opponent. When using Twin Feint, if both your Strikes deal damage to a targeted creature, the target must succeed at a Will save saving throw against your class DC or become Stupefied 1 until the end of your next turn.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"Twin Feint"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "twin-parry",
@@ -7152,6 +8190,25 @@
 ]
 },
 {
+"id": "analyze-weakness",
+"name": "Analyze Weakness",
+"text": "**Requirements** You have identified a creature with Recall Knowledge.\nYour knowledge of a creature's physiology helps you attack with pinpoint accuracy. You carefully study a creature that you've identified to scope out particularly weak points in its positioning or physical form. The next time you deal sneak attack damage to the chosen creature with a Strike before the end of your turn, add an additional 2d6 precision damage.\nAt 11th level, the additional damage becomes 3d6, and at 17th level it becomes 4d6.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "1",
+"prereq": [
+"sneak attack 2d6"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "animal-skin",
 "name": "Animal Skin",
 "text": "Your proficiency in unarmored defense increases to expert. When you are raging and unarmored, your skin transforms into a thick hide. You gain a +2 item bonus to AC (+3 if you have the Greater Juggernaut class feature). The thickness of your hide gives you a Dexterity modifier cap to your AC of +3. This item bonus to AC is cumulative with Armor Potency runes on your explorer's clothing, Mystic Armor, and Bands of Force.",
@@ -7170,6 +8227,26 @@
 "kind": "class",
 "cls": [
 "barbarian"
+]
+},
+{
+"id": "anticipate-ambush",
+"name": "Anticipate Ambush",
+"text": "You keep watch for any Hidden creatures or dangerous sites, moving at half your travel Speed. If you're Anticipating an Ambush at the start of an encounter, you roll a Perception check for initiative, and all enemies rolling Stealth for initiative take a –2 circumstance penalty to their Stealth checks.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"prereq": [
+"expert in Stealth"
+],
+"traits": [
+"exploration",
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -7331,6 +8408,25 @@
 "suits": "Officer"
 },
 {
+"id": "connect-the-dots",
+"name": "Connect the Dots",
+"text": "Ephemeral connections between people, places, and concepts are invisible to most, but seeing them is your stock and trade. Choose an ally and a non-allied creature. You must be able to see both of them. You briefly study the way they both move and attempt a Perception check against the higher of the non-allied creature's Deception DC or Will DC. Both targets are then temporarily immune to Connect the Dots for 10 minutes.\n**Critical Success** You spot a way for your ally to take advantage of the other target's flaws and let them know about it. Your ally gains your Pursue a Lead investigation bonus as a circumstance bonus to all its Strikes or skill checks against the creature until the start of your next turn.\n**Success** As critical success, but your ally gains the bonus only for their next Strike or skill check against the creature.\n**Failure** You fail to make a connection.\n**Critical Failure** You misconstrue a vital piece of information, which temporarily disconcerts you. You are Stupefied 1 until the end of your next turn.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "2",
+"traits": [
+"auditory",
+"concentrate",
+"investigator",
+"linguistic"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
 "id": "crossfire",
 "name": "Crossfire",
 "level": 6,
@@ -7447,6 +8543,48 @@
 }
 },
 {
+"id": "far-throw",
+"name": "Far Throw",
+"text": "When you Strike with a thrown weapon, you take only a –1 penalty for each additional range increment between you and the target, rather than a –2 penalty.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
+"id": "flip-the-table",
+"name": "Flip the Table",
+"level": 6,
+"act": "1",
+"text": "Kick over a table, a bed or something as big next to you. You have standard cover behind it until you leave the spot. One enemy on the other side must succeed at a Reflex save against your class DC or fall prone.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Card Sharp"
+},
+{
+"id": "front-page",
+"name": "Front Page",
+"level": 6,
+"act": "1 hour, once per week",
+"text": "Send a story about one person to the papers. In every town you reach over the next month, people have read it. Your group gains a +2 circumstance bonus to social checks there that the story would help.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Reporter"
+},
+{
 "id": "furious-focus",
 "name": "Furious Focus",
 "text": "You've learned to maintain your balance even when swinging furiously. When you make a Vicious Swing with a melee weapon you're wielding in two hands, it counts as one attack toward your multiple attack penalty instead of two.",
@@ -7463,6 +8601,22 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "gang-up",
+"name": "Gang Up",
+"text": "You and your allies harry an opponent in concert. You can flank an enemy if it's within reach of both of you and an ally—you and your ally don't have to be on opposite sides. This benefits your allies as well as you, but only if they're flanking with you, not each other. The other requirements for flanking must still be met.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -7573,6 +8727,22 @@
 "gunslinger"
 ],
 "official": "Nightwave Springing Reload"
+},
+{
+"id": "light-step",
+"name": "Light Step",
+"text": "You aren't bothered by tricky footing. When you Stride or Step, you can ignore difficult terrain.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "mature-animal-companion",
@@ -7728,6 +8898,19 @@
 ]
 },
 {
+"id": "piano-wire",
+"name": "Piano Wire",
+"level": 6,
+"act": "2",
+"text": "Attempt to Grapple an adjacent living enemy that’s off-guard. On a success, it also can’t make a sound, and takes bludgeoning damage equal to your sneak attack dice plus your Strength modifier.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Gangster"
+},
+{
 "id": "pistoleros-challenge",
 "name": "Pistolero's Challenge",
 "text": "With a stern call, carefully chosen barb, or some other challenging declaration, you demand your foe's attention in a duel. Choose an opponent within 30 feet who you can perceive and can hear you, and make your choice of a Deception check or Intimidation check against the target's Will DC. No matter the result of the check, the foe is temporarily immune to your Pistolero's Challenge until noon the next day.\n**Success** Both you and the opponent gain a +2 status bonus to damage rolls with Strikes made against each other. If you're a master in the skill you used for the check, the status bonus to damage rolls increases to +3, and if you're legendary, it increases to +4.\nYou can have only one challenge in effect at a time; challenging a new opponent ends this effect on any current target. Otherwise, the effect lasts until one of you is defeated, flees, or the encounter ends.\n**Critical Failure** You become Frightened 1 and can't use this ability again for 1 minute.",
@@ -7749,6 +8932,23 @@
 "cls": [
 "gunslinger"
 ]
+},
+{
+"id": "predictive-purchase-investigator",
+"name": "Predictive Purchase",
+"text": "You have just the thing for the situation. You gain the Prescient Planner and Prescient Consumable feats.\nWhen using Prescient Planner, you can pull out the item as a 2-action activity to remove your backpack (or a similar container) and draw the item, rather than taking 1 minute.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+],
+"official": "Predictive Purchase"
 },
 {
 "id": "pull-it-apart",
@@ -7804,6 +9004,22 @@
 "cls": [
 "barbarian",
 "commander"
+]
+},
+{
+"id": "read-the-dust",
+"name": "Read the Dust",
+"text": "**Trigger** an undead creature is reduced to zero Hit Points or a haunt is disabled within 60 feet of you\nYou watch the creature or hazard as it collapses, careful for any sign it may return. You immediately learn if the creature or hazard has an ability that will restore it, like rejuvenation or a haunt's reset.\nIf it can return, you also learn the time span before its return and how to prevent that return in broad terms, such as \"lay its body to rest\" or \"destroy its armor.\" If this requires any people or objects that aren't already present, you also learn the direction towards each missing piece from the dust's movement.",
+"src": "Wake the Dead #4",
+"lic": "OGL",
+"level": 6,
+"act": "Reaction",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
 ]
 },
 {
@@ -7948,6 +9164,38 @@
 ]
 },
 {
+"id": "shoot-the-hand",
+"name": "Shoot the Hand",
+"level": 6,
+"act": "Free",
+"text": "When a Strike from your stratagem hits, you can give up its strategic strike damage. If you do, the enemy must succeed at a Reflex save against your class DC or drop what it’s holding.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Detective"
+},
+{
+"id": "shove-down",
+"name": "Shove Down",
+"text": "**Requirements** Your last action was a successful Shove.\nYou leverage your weight to topple foes that you move. You attempt to Trip the target, even if the target is no longer in your reach.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "Free",
+"prereq": [
+"trained in Athletics"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "skirmish-strike",
 "name": "Skirmish Strike",
 "text": "Your feet and weapon move in tandem. Either Step and then Strike, or Strike and then Step.",
@@ -7962,7 +9210,42 @@
 ],
 "kind": "class",
 "cls": [
-"ranger"
+"ranger",
+"rogue"
+]
+},
+{
+"id": "slice-and-swipe",
+"name": "Slice and Swipe",
+"text": "**Access** Help either the Washboard Dogs or the Diobel Sweepers destroy their rival.\n**Requirements** You're wielding a melee weapon that deals slashing damage and you have a free hand.\nYou attempt a melee Strike with the required weapon. If you hit and deal damage and the result of your attack roll exceeds the target's Perception DC, you Steal a small object from the target (as if you had succeeded at that task using the Thievery skill). Depending on the object, the target might realize that it has been stolen, and onlookers might realize you have stolen the object if the attack roll doesn't exceed their Perception DCs.",
+"src": "#159: All or Nothing",
+"lic": "OGL",
+"level": 6,
+"act": "1",
+"traits": [
+"flourish",
+"manipulate",
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
+"id": "sly-disarm",
+"name": "Sly Disarm",
+"text": "You can Disarm a creature through sleight of hand rather than brute force. You can use Thievery instead of Athletics when you attempt a Disarm. When you use Thievery to attempt a Disarm and succeed, the target is Off-Guard against the next attack you make before the end of your turn.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -8052,6 +9335,27 @@
 "suits": "Snare Setter"
 },
 {
+"id": "stab-and-snag",
+"name": "Stab and Snag",
+"text": "**Requirements** You are wielding a piercing or slashing melee weapon.\nYou dart towards your opponent, seeking to stab them and slice their purse-strings with a single movement. Stride up to your Speed; this movement does not trigger reactions triggered by movement. At any point during this movement you can Strike an opponent within reach. If this Strike is successful, you can attempt a Thievery check to Steal from the target.",
+"src": "Lost Omens Society Guide",
+"lic": "OGL",
+"level": 6,
+"act": "2",
+"prereq": [
+"expert in Thievery"
+],
+"traits": [
+"rogue",
+"swashbuckler"
+],
+"kind": "class",
+"cls": [
+"rogue"
+],
+"official": "Stella's Stab and Snag"
+},
+{
 "id": "swift-tracker",
 "name": "Swift Tracker",
 "text": "Your keen eyes catch signs of passage even when you're moving. You can move at your full Speed while you Track. If you have master proficiency in Survival, you don't need to attempt a new Survival check every hour while Tracking. If you have legendary proficiency in Survival, you can use another exploration activity while Tracking.\nIf you roll Survival for initiative while tracking your hunted prey, when you start your first turn of the encounter, you can Stride toward your hunted prey as a free action.",
@@ -8070,6 +9374,48 @@
 "cls": [
 "ranger"
 ]
+},
+{
+"id": "their-captains-voice",
+"name": "Their Captain’s Voice",
+"level": 6,
+"act": "1",
+"text": "Shout a false order at one enemy within 60 feet that understands you, and attempt a Deception check against its Will DC. On a success, it spends its first action next turn moving where you say, if the place looks safe. You can try this on each enemy once per fight.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "War Spy"
+},
+{
+"id": "thorough-research",
+"name": "Thorough Research",
+"text": "You have comprehensive knowledge in your fields of interest. When you succeed at a Recall Knowledge check, you gain additional information or context. When you critically succeed at a check to Recall Knowledge, you get additional information or context or can ask an additional follow-up question (the GM chooses which).",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
+"id": "through-the-spine",
+"name": "Through the Spine",
+"level": 6,
+"act": "Passive",
+"text": "Strikes from your stratagem ignore the undead’s resistance to piercing.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Sawbones"
 },
 {
 "id": "throw-him",
@@ -8126,6 +9472,22 @@
 "change": "Bows only"
 },
 {
+"id": "twist-the-knife",
+"name": "Twist the Knife",
+"text": "**Requirements** Your last action was a melee Strike that dealt sneak attack damage to an Off-Guard target.\nAfter stabbing your opponent in a weak spot, you tear the wound open. You deal persistent bleed damage to the target equal to your number of sneak attack damage dice.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "1",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "walk-away",
 "name": "Walk Away",
 "level": 6,
@@ -8136,6 +9498,28 @@
 "fighter"
 ],
 "src": "Three Red Moons"
+},
+{
+"id": "watch-your-back",
+"name": "Watch Your Back",
+"text": "You menace the target, stoking their fears and drawing their attention. Attempt an Intimidation check against the Will DC of a target within 30 feet. If you succeed, for 1 minute, that target gains a +2 status bonus to Perception checks against you, but it takes a –2 status penalty to Will saves against fear effects.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "1",
+"prereq": [
+"trained in Intimidation"
+],
+"traits": [
+"emotion",
+"fear",
+"mental",
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "advanced-first-aid",
@@ -8711,6 +10095,25 @@
 "kind": "skill"
 },
 {
+"id": "ambushing-knockdown",
+"name": "Ambushing Knockdown",
+"text": "**Access** Side with the Washboard Dogs in the gang conflict.\n**Requirements** You're wielding a melee weapon that deals bludgeoning damage and you're Hidden from or Undetected by an enemy.\nYou emerge from hiding and deliver a blow that can knock an enemy sprawling to the ground. You Stride up to half your Speed, but you must end your movement next to a foe you're hidden from or undetected by. You then Strike that enemy with the required weapon; if you hit, the target is knocked Prone.",
+"src": "#159: All or Nothing",
+"lic": "OGL",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"Ruffian Rogue"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "animal-rage",
 "name": "Animal Rage",
 "text": "You transform into your animal. You gain the effects of the 3rd-rank Animal Form spell except you use your own statistics, temporary Hit Points, and unarmed attacks instead of those granted by animal form. You also retain the constant abilities of your gear. If your animal is a frog, your tongue's reach increases to 15 feet. Dismissing the transformation gains the rage trait.",
@@ -8776,7 +10179,9 @@
 "kind": "class",
 "cls": [
 "fighter",
-"ranger"
+"investigator",
+"ranger",
+"rogue"
 ]
 },
 {
@@ -8794,6 +10199,22 @@
 "kind": "class",
 "cls": [
 "gunslinger"
+]
+},
+{
+"id": "bullseye",
+"name": "Bullseye",
+"text": "You carefully take aim to avoid your foe's concealment and cover. On your next Strike with a thrown weapon before the end of your turn, you gain a +1 circumstance bonus to your attack roll and ignore your target's Concealed condition, as well as the target's lesser cover or standard cover; if the target had greater cover, they instead have only standard cover against the Strike.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -8818,6 +10239,22 @@
 ]
 },
 {
+"id": "clue-them-all-in",
+"name": "Clue Them All In",
+"text": "You can clue in all your allies at once. When you use the Clue In reaction, any of your allies who are attempting the same check to investigate one of your active investigations receive the circumstance bonus from Clue In. If you use this ability during an encounter, they must attempt their check within 1 round of when you Clued them In.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
 "id": "deadly-aim",
 "name": "Deadly Aim",
 "text": "You aim for your prey's weak spots, making your shot more challenging but dealing more damage if you hit. Make a ranged Strike against your hunted prey at a –2 penalty. You gain a +4 circumstance bonus to damage on that Strike. This bonus increases to +6 at 11th level and +8 at 15th level.",
@@ -8838,6 +10275,22 @@
 ]
 },
 {
+"id": "defensive-stratagem",
+"name": "Defensive Stratagem",
+"text": "By scrutinizing a foe, you learn how to better avoid its attacks. When you use Devise a Stratagem, you can choose a defensive stratagem instead of an attack or skill stratagem after you roll a d20.\n**Defensive Stratagem** You can't attempt to Strike the target until the start of your next turn. You gain a +1 circumstance bonus to all your defenses against effects caused by the target until the start of your next turn.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
 "id": "defiant-banner",
 "name": "Defiant Banner",
 "text": "You vigorously wave your banner to remind yourself and your allies that you can and must endure. You and all allies within the aura of your commander's banner when you use this action gain resistance to bludgeoning, piercing, and slashing damage equal to your Intelligence modifier until the start of your next turn.",
@@ -8855,6 +10308,22 @@
 "kind": "class",
 "cls": [
 "commander"
+]
+},
+{
+"id": "delay-trap",
+"name": "Delay Trap",
+"text": "**Trigger** A trap within your reach is triggered.\nYou try to jam the workings of a trap to delay its effects. Attempt a Thievery check to Disable a Device on the trap with the following results instead of the normal ones for the action.\n**Critical Success** You either prevent the trap from being triggered or delay the activation until the start or end of your next turn.\n**Success** As above, but the GM chooses whichever is worse for you.\n**Failure** No effect.\n**Critical Failure** You're Off-Guard until the start of your next turn.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "Reaction",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -8973,6 +10442,19 @@
 "cls": [
 "ranger"
 ]
+},
+{
+"id": "everyone-in-the-parlor",
+"name": "Everyone in the Parlor",
+"level": 8,
+"act": "10 minutes, once per day",
+"text": "Gather the people tied to your lead and lay out what you know. If the guilty one is there, they must succeed at a Will save against your class DC or give themselves away.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Detective"
 },
 {
 "id": "felling-strike",
@@ -9155,6 +10637,25 @@
 ]
 },
 {
+"id": "improved-poison-weapon",
+"name": "Improved Poison Weapon",
+"text": "You deliver poisons in ways that maximize their harmful effects. When you apply a simple poison with Poison Weapon, the poison deals 2d4 poison damage instead of 1d4 poison damage. You don't waste a poison you apply with Poison Weapon on a critically failed attack roll.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"Poison Weapon"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "incredible-aim",
 "name": "Incredible Aim",
 "text": "By spending a moment to focus, you can ensure your attack strikes true. Make a ranged weapon Strike. On this Strike, you gain a +2 circumstance bonus to the attack roll and ignore the target's Concealed condition.",
@@ -9169,6 +10670,22 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "inspired-stratagem",
+"name": "Inspired Stratagem",
+"text": "During your daily preparations, you can review stratagems for the day's adventures with up to five allies. Later, you can quickly advise them on your schemes using the Inspired Stratagem reaction.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -9220,6 +10737,19 @@
 "suits": "Haunted"
 },
 {
+"id": "keep-him-down",
+"name": "Keep Him Down",
+"level": 8,
+"act": "1",
+"text": "Make a melee Strike against a prone enemy. If it hits, standing up costs it two actions until the end of its next turn.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Gangster"
+},
+{
 "id": "knights-retaliation",
 "name": "Knight's Retaliation",
 "text": "**Trigger** An undead creature within your reach critically fails a Strike against you.\nYou knock the enemy's blow aside and twist, unbalancing your foe. You attempt to Disarm, Shove, or Trip the triggering creature.",
@@ -9255,6 +10785,7 @@
 "kind": "class",
 "cls": [
 "gunslinger",
+"investigator",
 "ranger"
 ],
 "official": "Greenwatch Veteran"
@@ -9292,6 +10823,19 @@
 "suits": "Gentle Giant"
 },
 {
+"id": "man-on-the-inside",
+"name": "Man on the Inside",
+"level": 8,
+"act": "Passive",
+"text": "In any fort, town or camp where you’ve spent a day, somebody works for you. They’ll do one thing for you there: open a door, lose a paper or answer a question.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "War Spy"
+},
+{
 "id": "mobile-shot-stance",
 "name": "Mobile Shot Stance",
 "text": "Your shots become nimble and deadly. While you're in this stance, your ranged Strikes don't trigger Reactive Strike or other reactions that are triggered by a ranged attack.\n**Special** If you have Reactive Strike, you can use it with a loaded ranged weapon you're wielding. The triggering creature must be within 5 feet of you for you to do so.",
@@ -9322,6 +10866,25 @@
 "suits": "Bounty Hunter"
 },
 {
+"id": "nimble-roll",
+"name": "Nimble Roll",
+"text": "You throw yourself into a roll to escape imminent danger. You can use Nimble Dodge before attempting a Reflex save in addition to its original trigger. If you do, the circumstance bonus applies to your Reflex save against the triggering effect.\nWhen you use Nimble Dodge and the triggering attack fails or critically fails, or when you succeed or critically succeed at the saving throw, you can also Stride up to 10 feet as part of the reaction. If you do, the reaction gains the move trait. You can use Nimble Roll while Flying or Swimming instead of Striding if you have the corresponding movement type.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"Nimble Dodge"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "not-again",
 "name": "Not Again",
 "level": 8,
@@ -9333,6 +10896,19 @@
 ],
 "src": "Three Red Moons",
 "suits": "Officer"
+},
+{
+"id": "not-on-my-table",
+"name": "Not on My Table",
+"level": 8,
+"act": "Reaction, once per day",
+"text": "When damage would bring an ally next to you to 0 Hit Points, they’re left with 1 instead.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Sawbones"
 },
 {
 "id": "nothing-wasted",
@@ -9378,6 +10954,22 @@
 ],
 "src": "Three Red Moons",
 "suits": "Brawler"
+},
+{
+"id": "opportune-backstab",
+"name": "Opportune Backstab",
+"text": "**Trigger** A creature within your melee reach is hit by a melee attack from one of your allies.\nWhen your enemy is hit by your ally, you capitalize upon the distraction. Make a Strike against the triggering creature.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "Reaction",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "out-of-your-share",
@@ -9430,6 +11022,22 @@
 ]
 },
 {
+"id": "predictive-purchase",
+"name": "Predictive Purchase",
+"text": "You somehow manage to have just the thing for the situation. You gain the Prescient Planner and Prescient Consumable feats. When using Prescient Planner, you can draw the item from your backpack (or a similar container) as a 2-action activity, instead of taking 1 minute to do so.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "quick-shield-block",
 "name": "Quick Shield Block",
 "text": "You can bring your shield into place with hardly a thought. At the start of each of your turns, you gain an additional reaction that you can use only to Shield Block.",
@@ -9471,6 +11079,19 @@
 ]
 },
 {
+"id": "read-it-aloud",
+"name": "Read It Aloud",
+"level": 8,
+"act": "2, once per fight",
+"text": "Say something true and damning about an enemy’s leader. Each of the leader’s followers within 60 feet that understands you attempts a Will save against your class DC. On a failure, it’s frightened 1. On a critical failure, it walks away from the fight.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Reporter"
+},
+{
 "id": "renewed-vigor",
 "name": "Renewed Vigor",
 "text": "Through the haze of battle, you quickly recover your raging vigor. You gain temporary Hit Points equal to half your level plus your Constitution modifier. If you made an attack action this turn, increase the number of temporary Hit Points to your level plus your Constitution modifier. These temporary Hit Points last until the end of your rage.",
@@ -9508,6 +11129,24 @@
 ]
 },
 {
+"id": "ricochet-stance-rogue",
+"name": "Ricochet Stance",
+"text": "You adopt a stance to rebound your thrown weapons toward you. While you are in this stance, any thrown weapons you use as part of a ranged Strike to deal bludgeoning or slashing damage immediately return to your hand, enabling you to use them for additional Strikes. You must be within the weapon's listed range increment and have a hand free to catch the weapon. If you make a ranged Strike with a thrown weapon outside of its listed range increment, it instead flies back toward you a number of feet equal to its listed range increment and then falls to the ground.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"traits": [
+"rogue",
+"stance"
+],
+"kind": "class",
+"cls": [
+"rogue"
+],
+"official": "Ricochet Stance"
+},
+{
 "id": "share-rage",
 "name": "Share Rage",
 "text": "**Requirements** You haven't used this ability since you last Raged.\nYou stoke an ally's fury. While you are raging, one willing creature within 30 feet gains the effects of the Rage action, except it can still use concentrate actions. It doesn't get any added benefits from your instinct, feats, or the like.",
@@ -9524,6 +11163,41 @@
 "kind": "class",
 "cls": [
 "barbarian"
+]
+},
+{
+"id": "sidestep",
+"name": "Sidestep",
+"text": "**Trigger** The attack roll for a Strike targeting you fails or critically fails.\nYou deftly step aside and gently redirect an attack. You redirect the triggering attack to a creature of your choice that is adjacent to you and within the attack's reach or maximum range. The attacker rerolls the Strike's attack roll against the new target.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "Reaction",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
+"id": "sly-striker",
+"name": "Sly Striker",
+"text": "Your attacks deal more damage, even against creatures that aren't Off-Guard. When you succeed or critically succeed at a Strike against a creature that isn't off-guard, you also deal 1d6 precision damage. This applies only if you're using a weapon or unarmed attack you could deal sneak attack damage with.\nAt 14th level, if you would normally deal 3d6 or more sneak attack damage to off-guard creatures, you deal 2d6 precision damage to creatures that aren't off-guard.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"sneak attack"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -9561,6 +11235,19 @@
 "change": "Work with any gun that has a bayonet, and with the Elgin cutlass pistol"
 },
 {
+"id": "stacked-deck",
+"name": "Stacked Deck",
+"level": 8,
+"act": "Free, once per day",
+"text": "Each morning, roll a d20 and write down the number. Before you roll an attack, a save or a check that day, you can use that number instead.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Card Sharp"
+},
+{
 "id": "still-walking",
 "name": "Still Walking",
 "level": 8,
@@ -9572,6 +11259,23 @@
 ],
 "src": "Three Red Moons",
 "suits": "Ironclad"
+},
+{
+"id": "subtle-shank",
+"name": "Subtle Shank",
+"text": "**Access** Help either the Washboard Dogs or the Diobel Sweepers destroy their rival.\n**Requirements** You have a melee weapon of light bulk Concealed on your person via the Stealth skill, and the target isn't aware of it.\nYou draw a concealed weapon, attack with it, and then hide it away again in one smooth motion. Interact to draw the weapon, Strike with that weapon, and then Conceal it with a Stealth check. The target is Off-Guard for this attack.",
+"src": "#159: All or Nothing",
+"lic": "OGL",
+"level": 8,
+"act": "2",
+"traits": [
+"flourish",
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "sudden-leap",
@@ -9589,6 +11293,41 @@
 "cls": [
 "barbarian",
 "fighter"
+]
+},
+{
+"id": "swipe-souvenir",
+"name": "Swipe Souvenir",
+"text": "**Requirements** You're Grabbed or Restrained by a creature.\nWhen you wriggle free from an enemy's grasp, you take something of theirs with you. You attempt to Escape from being grabbed or restrained by a creature. If you succeed, you can also attempt to Steal from the creature, even if the creature is in combat.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "2",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
+"id": "tactical-entry",
+"name": "Tactical Entry",
+"text": "**Requirements** You rolled Stealth for initiative in this encounter, and neither you nor any enemies have acted yet.\nYou Stride. This movement doesn't trigger any reactions.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "Free",
+"prereq": [
+"master in Stealth"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -9719,6 +11458,22 @@
 "kind": "class",
 "cls": [
 "ranger"
+]
+},
+{
+"id": "whodunnit",
+"name": "Whodunnit?",
+"text": "**Frequency** once per day\nYou carefully consider your case and narrow down some of the details. When you Pursue a Lead and learn there's a larger mystery, you can ask two questions related to your investigation when you open it. The GM must answer truthfully with \"yes\" or \"no,\" though if the answer would be misleading or have no practical application to your investigation, the GM can answer \"immaterial.\" You can't use Whodunnit? more than once for the same lead, even across different days. Your questions must come from the following list, applying to the detail that spurred your investigation.\n• Was this clue left by a [creature trait]? (Choose a creature trait such as humanoid, undead, or dwarf; this trait must be accurate as of the time the clue was left.)\n• Was this clue left within the last hour?\n• Was this clue left within the last day?\n• Was the creature that left this clue in a heightened emotional state when it left the clue?\n• Did anyone attempt to conceal this clue?",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
 ]
 },
 {
@@ -10558,7 +12313,8 @@
 "kind": "class",
 "cls": [
 "fighter",
-"ranger"
+"ranger",
+"rogue"
 ]
 },
 {
@@ -10639,6 +12395,22 @@
 "gunslinger"
 ],
 "change": "Can’t be used against Dead to Rights, which hits without a roll"
+},
+{
+"id": "deny-support",
+"name": "Deny Support",
+"text": "**Access** Help either the Washboard Dogs or the Diobel Sweepers destroy their rival.\nWhen you succeed or critically succeed at a Deception check to Feint an opponent, that target can't flank with their allies until the beginning of your next turn.",
+"src": "#159: All or Nothing",
+"lic": "OGL",
+"level": 10,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
 },
 {
 "id": "determined-dash",
@@ -10855,7 +12627,8 @@
 "kind": "class",
 "cls": [
 "fighter",
-"ranger"
+"ranger",
+"rogue"
 ]
 },
 {
@@ -10905,6 +12678,36 @@
 "cls": [
 "ranger"
 ]
+},
+{
+"id": "just-one-more-thing",
+"name": "Just One More Thing",
+"text": "**Requirements** Your most recent action was to Feint, Request, or Demoralize, and you failed but didn't critically fail.\nAfter your attempt to influence someone goes poorly, you add another bit of information or ask a pointed question, possibly salvaging your previous attempt. Reroll the failed check and use the new result. If the target of the failed check is involved with one of your active investigations, double your investigation bonus from Pursue a Lead on the rerolled check. That creature is temporarily immune to Just One More Thing for 1 day.\nYou can also use this action if you failed, but didn't critically fail, at a check to Lie, Gather Information, Make an Impression, or Coerce. In this case, rather than spending 1 action, adding Just One More Thing takes you half the amount of time you initially spent on the check, to a minimum of 1 more round.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "1",
+"traits": [
+"fortune",
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
+"id": "knew-youd-try-that",
+"name": "Knew You’d Try That",
+"level": 10,
+"act": "Reaction, once per fight",
+"text": "When an enemy is about to roll a Strike, make it use the number from your last Devise a Stratagem against it instead of rolling. You can’t have used that number yourself, and it must be from your most recent turn.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Detective"
 },
 {
 "id": "knockback",
@@ -10970,6 +12773,26 @@
 ]
 },
 {
+"id": "methodical-debilitations",
+"name": "Methodical Debilitations",
+"text": "You strategically craft your debilitations to lessen or negate an enemy's tactical advantages. Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n• **Debilitation** The target can't flank or contribute to allies' flanking.\n• **Debilitation** The target doesn't gain a circumstance bonus to AC from Raising a Shield, lesser cover, or standard cover; it gains a +2 circumstance bonus to AC only from greater cover or Taking Cover.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"mastermind racket",
+"Debilitating Strike"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "mirror-shield",
 "name": "Mirror Shield",
 "text": "**Trigger** An opponent casting a spell that targets you critically fails a spell attack roll against your AC.\n**Requirements** You have a shield raised.\nYou reflect the spell back against its caster. Make a ranged attack against the attacker using your highest proficiency with a ranged weapon. If you can cast spells, you can choose to make a spell attack roll instead. If you succeed, your opponent takes the effects of a successful spell attack roll for their own spell (or the effects of a critical success if your attack roll was a critical success).",
@@ -10983,6 +12806,22 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "nimble-strike",
+"name": "Nimble Strike",
+"text": "You're cunning enough to find an opening in an opponent's attack. When you use your Nimble Dodge reaction, you can make a melee Strike against the triggering creature. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike. If you use the Nimble Roll feat, you can make this Strike at any point during your roll.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -11010,6 +12849,38 @@
 ],
 "src": "Three Red Moons",
 "suits": "Desperado"
+},
+{
+"id": "ongoing-strategy",
+"name": "Ongoing Strategy",
+"text": "You're constantly studying small aspects of everyone's movements, even if you don't have a stratagem in place ahead of time.\nOn any Strike for which you didn't Devise a Strategem, you still deal precision damage equal to your number of strategic strike damage dice so long as the weapon or unarmed attack you used is one that would have let you use your Intelligence modifier had you Devised a Stratagem.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"strategic strike"
+],
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
+"id": "open-them-up",
+"name": "Open Them Up",
+"level": 10,
+"act": "1 hour, once per day",
+"text": "Operate on a Wound you’re about to treat. If your check succeeds, it heals in half the time, rounded up. If it fails, it heals at the usual pace for a failure.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Sawbones"
 },
 {
 "id": "overpowering-charge",
@@ -11062,6 +12933,26 @@
 "kind": "class",
 "cls": [
 "ranger"
+]
+},
+{
+"id": "precise-debilitations",
+"name": "Precise Debilitations",
+"text": "You attack with great precision. Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n• **Debilitation** The target takes an additional 2d6 precision damage from your attacks.\n• **Debilitation** The target becomes Off-Guard.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"thief racket",
+"Debilitating Strike"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -11128,6 +13019,19 @@
 ]
 },
 {
+"id": "second-life",
+"name": "Second Life",
+"level": 10,
+"act": "1 week",
+"text": "Build a false identity, with papers and people who’ll swear to it. Nobody sees through it unless they know you or catch you in a mistake. You can keep two at a time.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "War Spy"
+},
+{
 "id": "silencing-strike",
 "name": "Silencing Strike",
 "text": "A quick strike to the face or mouth silences your opponent. Make a melee Strike against an enemy. If it hits, the enemy must succeed at a Fortitude save against your class DC.\n**Success** The target is unaffected.\n**Failure** The target is dazed and can barely vocalize. It's Stunned 1 and its speech is raspy and hard to understand. It must succeed at a DC 11 Flat check to use linguistic actions or Cast a Spell, unless the spell has the subtle trait.\n**Critical Failure** As failure, but the creature is Stunned 3 instead of stunned 1.",
@@ -11143,6 +13047,25 @@
 "kind": "class",
 "cls": [
 "barbarian"
+]
+},
+{
+"id": "sneak-adept",
+"name": "Sneak Adept",
+"text": "It's almost impossible to spot you. When you roll a failure on a Sneak action, you get a success instead. You can still critically fail.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"master in Stealth"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
 ]
 },
 {
@@ -11197,6 +13120,45 @@
 "suits": "Soldier"
 },
 {
+"id": "suspect-of-opportunity",
+"name": "Suspect of Opportunity",
+"text": "**Trigger** A creature who isn't, to your knowledge, tied to any of your active investigations takes a hostile action against you in combat.\nSometimes something intrudes upon your case unexpectedly, such as an ambush sent to bring your investigation to a close. You use Person of Interest against the triggering creature. This doesn't allow you to use Person of Interest more frequently than normal.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "Reaction",
+"prereq": [
+"Person of Interest"
+],
+"traits": [
+"investigator"
+],
+"kind": "class",
+"cls": [
+"investigator"
+]
+},
+{
+"id": "tactical-debilitations",
+"name": "Tactical Debilitations",
+"text": "You learn new debilitations that grant you tactical advantages against your foes. Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n• **Debilitation** The target can't use reactions.\n• **Debilitation** The target can't flank or contribute to allies' flanking.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"scoundrel racket",
+"Debilitating Strike"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "tactical-reflexes",
 "name": "Tactical Reflexes",
 "text": "You are particularly swift at punishing foes who leave you openings. At the start of each of your turns when you regain your actions, you gain an additional reaction that can be used only to make a Reactive Strike.",
@@ -11211,6 +13173,19 @@
 "cls": [
 "fighter"
 ]
+},
+{
+"id": "take-his-knee",
+"name": "Take His Knee",
+"level": 10,
+"act": "2, once per fight",
+"text": "Strike an off-guard enemy. If you hit, its Speed is halved until the fight ends.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Gangster"
 },
 {
 "id": "tangle-of-battle",
@@ -11293,6 +13268,19 @@
 "suits": "Brawler"
 },
 {
+"id": "too-well-known",
+"name": "Too Well Known",
+"level": 10,
+"act": "Passive",
+"text": "While bystanders are watching, people can’t name you for Dead to Rights.",
+"kind": "class",
+"cls": [
+"investigator"
+],
+"src": "Three Red Moons",
+"suits": "Reporter"
+},
+{
 "id": "trick-shot",
 "name": "Trick Shot",
 "text": "**Requirements** You're wielding a loaded crossbow or firearm.\nYou shoot not at your foe but at an object nearby. Make a Strike with your firearm against an AC equal to an easy DC for your level. On a success, instead of hitting your foe, your attack hits an object behind or to the side of your target, creating one of the following effects. The GM might determine that a different AC is appropriate or that a particular effect isn't a valid option, such as using the explosive barrel option when there's no such object on the battlefield. The GM should inform you if a Trick Shot is feasible before you spend your actions, since your trained eye can easily recognize loose or volatile objects.\n• **Dislodge Object** Your attack knocks an unattended object of no more than 2 Bulk out of position, moving it up to 10 feet in a direction of your choice. For example, the weapon could knock a wizard's crystal ball off a table.\n• **Explosive Barrel** Your attack strikes a barrel of expensive rum, a vial of volatile alchemical fluids, a demonic pustule erupting from the earth, or some other explosive object. The object explodes in a 20-foot burst, and creatures in the area take 6d6 damage with a basic Reflex save against your class DC. The damage type is chosen by the GM, based on the exploding object. Increase the damage by 1d6 for every 2 levels you have above 10th.",
@@ -11344,6 +13332,26 @@
 ]
 },
 {
+"id": "vicious-debilitations",
+"name": "Vicious Debilitations",
+"text": "The debilitations you dish out seriously impair your foes. Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n• **Debilitation** The target gains weakness 5 to your choice of bludgeoning, piercing, or slashing damage.\n• **Debilitation** The target becomes Clumsy 1.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"ruffian racket",
+"Debilitating Strike"
+],
+"traits": [
+"rogue"
+],
+"kind": "class",
+"cls": [
+"rogue"
+]
+},
+{
 "id": "wardens-step",
 "name": "Warden's Step",
 "text": "You can guide your allies to move quietly through the wilderness. When you Avoid Notice during exploration in natural terrain, you can designate any number of your allies to gain the benefits as if they were using that activity during that exploration. This requires no action on their part.",
@@ -11374,5 +13382,18 @@
 ],
 "src": "Three Red Moons",
 "suits": "Snare Setter"
+},
+{
+"id": "wrong-man",
+"name": "Wrong Man",
+"level": 10,
+"act": "Reaction, once per fight",
+"text": "When an enemy that can see you names you for Dead to Rights, attempt a Deception check against its Perception DC. On a success, the attack goes to another enemy within 10 feet of you instead.",
+"kind": "class",
+"cls": [
+"rogue"
+],
+"src": "Three Red Moons",
+"suits": "Card Sharp"
 }
 ]

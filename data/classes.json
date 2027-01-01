@@ -2125,5 +2125,670 @@
    }
   ],
   "builds": []
+ },
+ {
+  "id": "rogue",
+  "name": "Rogue",
+  "hp": 8,
+  "key": [
+   "dex"
+  ],
+  "train": 7,
+  "skills": [
+   "stealth"
+  ],
+  "skillFeats": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "increases": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "bonus": {
+   "name": "sneak",
+   "dice": [
+    [
+     1,
+     1
+    ],
+    [
+     5,
+     2
+    ]
+   ]
+  },
+  "best": "Hurting someone who isn’t ready for it, and knowing how to do everything else.",
+  "fears": "A fair fight.",
+  "saves": {
+   "fortitude": [
+    [
+     1,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "reflex": [
+    [
+     1,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "will": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "perception": [
+   [
+    1,
+    2
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "dc": [
+   [
+    1,
+    1
+   ]
+  ],
+  "armor": {
+   "unarmored": 1,
+   "light": 1,
+   "medium": 0,
+   "heavy": 0
+  },
+  "weapons": {
+   "firearm": {
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "other": {
+    "unarmed": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "features": [
+   {
+    "level": 1,
+    "name": "Sneak Attack",
+    "text": "When you Strike an off-guard creature, you deal 1d6 extra precision damage, or 2d6 from 5th level. It works with guns and other ranged attacks, and with agile or finesse melee weapons and unarmed attacks."
+   },
+   {
+    "level": 1,
+    "name": "Surprise Attack",
+    "text": "If you roll Deception or Stealth for initiative, creatures that haven’t acted yet are off-guard to you in the first round."
+   },
+   {
+    "level": 1,
+    "name": "Skilled",
+    "text": "You gain a skill feat at every level, and a skill increase at every level from 2nd."
+   },
+   {
+    "level": 3,
+    "name": "Deny advantage",
+    "text": "You aren’t off-guard to hidden, undetected or flanking creatures of your level or lower, or to their surprise attacks. They can still help their allies flank you."
+   },
+   {
+    "level": 5,
+    "name": "Weapon tricks",
+    "text": "You are an expert with simple and martial weapons, guns included, and with unarmed attacks. Against off-guard creatures, you gain the critical specialization effects of agile and finesse weapons and unarmed attacks."
+   },
+   {
+    "level": 7,
+    "name": "Evasive reflexes",
+    "text": "You are a master in Reflex saves. A success on one counts as a critical success."
+   },
+   {
+    "level": 7,
+    "name": "Perception mastery",
+    "text": "You are a master in Perception."
+   },
+   {
+    "level": 7,
+    "name": "Weapon specialization",
+    "text": "You deal 2 extra damage with weapons you are an expert with, or 3 if you are a master."
+   },
+   {
+    "level": 9,
+    "name": "Rogue resilience",
+    "text": "You are an expert in Fortitude saves. A success on one counts as a critical success."
+   },
+   {
+    "level": 9,
+    "name": "Debilitating Strike",
+    "act": "Free",
+    "text": "**Trigger** Your Strike hits an off-guard creature and deals damage\nYou apply one of the following debilitations, which lasts until the end of your next turn:\n• **Debilitation** The target takes a –10-foot status penalty to its Speeds.\n• **Debilitation** The target becomes Enfeebled 1."
+   }
+  ],
+  "wayName": "Rogue Subclass",
+  "wayText": "Your subclass is how you make a living. It gives you skills, a way to catch people off guard and something to start with.",
+  "ways": [
+   {
+    "id": "card-sharp",
+    "name": "Card Sharp",
+    "official": "Scoundrel racket",
+    "text": "The one who deals, and picks your pocket while you look at your hand.",
+    "key": [
+     "dex",
+     "cha"
+    ],
+    "skills": [
+     "deception",
+     "diplomacy"
+    ],
+    "skill": [],
+    "feats": [
+     "pickpocket"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Scoundrel",
+      "text": "When you Feint successfully, the target is off-guard against your melee attacks until the end of your next turn. On a critical success, it’s off-guard against everyone’s melee attacks. If you’re wielding an agile or finesse melee weapon, you can Step right after the Feint for free."
+     },
+     {
+      "level": 1,
+      "name": "Light Fingers",
+      "text": "You start with the Pickpocket feat.",
+      "src": "Three Red Moons"
+     }
+    ]
+   },
+   {
+    "id": "war-spy",
+    "name": "War Spy",
+    "official": "Mastermind racket",
+    "text": "The one who ate with both armies.",
+    "key": [
+     "dex",
+     "int"
+    ],
+    "skills": [
+     "society"
+    ],
+    "skill": [
+     "arcana",
+     "nature",
+     "occultism",
+     "religion"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Mastermind",
+      "text": "When you Recall Knowledge to identify a creature and succeed, it’s off-guard against your attacks until the start of your next turn, or for one minute on a critical success."
+     },
+     {
+      "level": 1,
+      "name": "False Name",
+      "text": "You start with a false name, and papers to match.",
+      "src": "Three Red Moons"
+     }
+    ]
+   },
+   {
+    "id": "gangster",
+    "name": "Gangster",
+    "official": "Ruffian racket",
+    "text": "The one the boss sends when the money’s late.",
+    "key": [
+     "dex",
+     "str"
+    ],
+    "skills": [
+     "intimidation"
+    ],
+    "skill": [],
+    "feats": [
+     "group-coercion"
+    ],
+    "fx": {
+     "armor": {
+      "medium": 1
+     },
+     "ruffian": true
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Ruffian",
+      "text": "Your sneak attack works with any weapon, unless it’s a simple weapon with a die larger than d8 or another weapon with a die larger than d6. Against off-guard targets, you gain these weapons’ critical specialization effects. You’re trained in medium armor."
+     },
+     {
+      "level": 1,
+      "name": "Collector",
+      "text": "You start with the Group Coercion feat.",
+      "src": "Three Red Moons"
+     }
+    ]
+   },
+   {
+    "id": "thief",
+    "name": "Thief",
+    "official": "Thief racket",
+    "text": "The burglar or safecracker.",
+    "skills": [
+     "thievery"
+    ],
+    "skill": [],
+    "fx": {
+     "dexDamage": true
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Thief",
+      "text": "With finesse weapons and finesse unarmed attacks, you can add Dexterity to melee damage instead of Strength."
+     }
+    ]
+   }
+  ],
+  "builds": []
+ },
+ {
+  "id": "investigator",
+  "name": "Investigator",
+  "hp": 8,
+  "key": [
+   "int"
+  ],
+  "train": 4,
+  "skills": [
+   "society"
+  ],
+  "skillFeats": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "increases": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "lessons": true,
+  "bonus": {
+   "name": "strategic",
+   "dice": [
+    [
+     1,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "stratagem": true
+  },
+  "best": "Knowing whether a shot will hit before taking it, and what happened in a room before anyone else does.",
+  "fears": "Having no time to think.",
+  "saves": {
+   "fortitude": [
+    [
+     1,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "reflex": [
+    [
+     1,
+     2
+    ]
+   ],
+   "will": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "perception": [
+   [
+    1,
+    2
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "dc": [
+   [
+    1,
+    1
+   ],
+   [
+    9,
+    2
+   ]
+  ],
+  "armor": {
+   "unarmored": 1,
+   "light": 1,
+   "medium": 0,
+   "heavy": 0
+  },
+  "weapons": {
+   "firearm": {
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "other": {
+    "unarmed": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "features": [
+   {
+    "level": 1,
+    "name": "Pursue a Lead",
+    "text": "Once every 10 minutes, spend a minute on a detail that could be part of something larger. The GM tells you if it is. If so, you can open an investigation by asking a question, such as who killed the priest.\nYou gain a +1 circumstance bonus to Perception and skill checks that bring you closer to the answer, or +2 from 9th level. You can have two investigations open. If you drop one, you can’t take it up again until the next day."
+   },
+   {
+    "level": 1,
+    "name": "Clue In",
+    "text": "Once every 10 minutes, when someone else attempts a check that could help answer one of your investigations, share what you know. They gain your bonus from Pursue a Lead.",
+    "act": "Reaction"
+   },
+   {
+    "level": 1,
+    "name": "Devise a Stratagem",
+    "act": "1",
+    "text": "**Frequency** once per round\nChoose a creature you can see and roll a d20, then decide how to use the result. This is a free action if the creature could help answer one of your investigations.\n**Attack** Your first Strike against it before your next turn must use that d20 instead of rolling, and can add Intelligence instead of Strength or Dexterity. Melee and thrown weapons need the agile or finesse trait.\n**Skill** You can’t Strike it until your next turn. You gain a +1 circumstance bonus to your next Perception, Intelligence, Wisdom or Charisma check involving it, or 1 more than your Pursue a Lead bonus if that applies."
+   },
+   {
+    "level": 1,
+    "name": "Strategic Strike",
+    "text": "When a Strike uses Intelligence because you Devised a Stratagem, it deals 1d6 extra precision damage. This becomes 2d6 at 5th level and 3d6 at 9th."
+   },
+   {
+    "level": 3,
+    "name": "Keen recollection",
+    "text": "You don’t take the –2 penalty for being untrained when you Recall Knowledge."
+   },
+   {
+    "level": 3,
+    "name": "Skillful lessons",
+    "text": "You gain a skill feat at every odd level too. It must be for a skill that uses Intelligence, Wisdom or Charisma, or for your subclass’s skill. You also gain a skill increase at every level from 2nd."
+   },
+   {
+    "level": 5,
+    "name": "Weapon expertise",
+    "text": "You are an expert with simple and martial weapons, guns included, and with unarmed attacks."
+   },
+   {
+    "level": 7,
+    "name": "Vigilant senses",
+    "text": "You are a master in Perception."
+   },
+   {
+    "level": 7,
+    "name": "Weapon specialization",
+    "text": "You deal 2 extra damage with weapons you are an expert with, or 3 if you are a master."
+   },
+   {
+    "level": 9,
+    "name": "Fortitude expertise",
+    "text": "You are an expert in Fortitude saves."
+   },
+   {
+    "level": 9,
+    "name": "Investigator expertise",
+    "text": "Your bonus from Pursue a Lead becomes +2. You are an expert in your investigator class DC."
+   }
+  ],
+  "wayName": "Investigator Subclass",
+  "wayText": "Your subclass is who you ask questions for. It gives you a skill, a method and something to start with.",
+  "ways": [
+   {
+    "id": "detective",
+    "name": "Detective",
+    "official": "Empiricism methodology",
+    "text": "The one hired to find out who did it.",
+    "skill": [
+     "arcana",
+     "crafting",
+     "occultism"
+    ],
+    "feats": [
+     "thats-odd"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "A Badge",
+      "text": "You start with the That’s Odd feat, and a badge that may or may not be real.",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 1,
+      "name": "Expeditious Inspection",
+      "act": "Free",
+      "text": "**Frequency** once per 10 minutes\nYou observe and assess your surroundings with great speed. You Recall Knowledge, Seek, or Sense Motive."
+     }
+    ]
+   },
+   {
+    "id": "reporter",
+    "name": "Reporter",
+    "official": "Interrogation methodology",
+    "text": "The one who prints it.",
+    "skill": [
+     "diplomacy"
+    ],
+    "feats": [
+     "no-cause-for-alarm"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Press Card",
+      "text": "You start with the No Cause for Alarm feat, a camera and a press card. You can Pursue a Lead while you Make an Impression, if you ask about the person or the subject you’re discussing.",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 1,
+      "name": "Pointed Question",
+      "act": "1",
+      "text": "Ask a question of someone you can see who isn’t an ally, and attempt a Diplomacy check against their Will DC. They’re then immune for 1 hour.\n**Critical Success** They must answer, truthfully or not. You gain a +4 circumstance bonus to your Perception DC if they Lie, and they’re off-guard to your Strike with Devise a Stratagem this turn.\n**Success** As critical success, but the bonus is +2.\n**Failure** They can refuse to answer.\n**Critical Failure** They can refuse, and their attitude toward you drops by one step."
+     }
+    ]
+   },
+   {
+    "id": "sawbones",
+    "name": "Sawbones",
+    "official": "Forensic medicine methodology",
+    "text": "The frontier doctor, or the coroner.",
+    "skill": [
+     "medicine"
+    ],
+    "feats": [
+     "forensic-acumen",
+     "battle-medicine"
+    ],
+    "kit": [
+     "gear:healers-toolkit"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Doctor’s Bag",
+      "text": "You start with healer’s tools, and the Forensic Acumen and Battle Medicine feats. Treating a Wound takes you ten minutes, not an hour.",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 1,
+      "name": "Forensic medicine",
+      "text": "When you succeed with Battle Medicine, the patient regains extra Hit Points equal to your level, and you can use it on them again after an hour instead of a day."
+     }
+    ]
+   }
+  ],
+  "builds": []
  }
 ]

@@ -1,6 +1,6 @@
 {
- "version": 7,
- "date": "2027-01-01",
+ "version": 8,
+ "date": "2027-01-02",
  "changes": [
   {
    "version": 1,
@@ -112,6 +112,12 @@
    "version": 7,
    "date": "2027-01-01",
    "note": "The Barbarian and the Ranger are in.",
+   "ids": []
+  },
+  {
+   "version": 8,
+   "date": "2027-01-02",
+   "note": "The Rogue and the Investigator are in.",
    "ids": []
   }
  ]
