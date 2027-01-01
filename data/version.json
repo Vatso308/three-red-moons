@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "date": "2027-01-01",
  "changes": [
   {
@@ -98,6 +98,15 @@
    "date": "2027-01-01",
    "note": "The Commander joins the Fighter and the Gunslinger.",
    "ids": []
+  },
+  {
+   "version": 6,
+   "date": "2027-01-01",
+   "note": "The armory has three improvised shields, and the shield feats are in. Fighters and commanders have Shield Block.",
+   "ids": [
+    "fighter",
+    "commander"
+   ]
   }
  ]
 }

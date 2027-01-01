@@ -1,8 +1,8 @@
 // Where a number comes from, in the side panel.
-import * as E from './engine.js?v=1798824194';
-import { h, drawer } from './dom.js?v=1798824194';
-import { glyph } from './icons.js?v=1798824194';
-import { featText } from './builder.js?v=1798824194';
+import * as E from './engine.js?v=1798824347';
+import { h, drawer } from './dom.js?v=1798824347';
+import { glyph } from './icons.js?v=1798824347';
+import { featText } from './builder.js?v=1798824347';
 export const rankBadge = (r) => h('span', { class: 'rank r' + (r || 0), title: E.RANKS[r || 0] }, E.RANKS[r || 0][0]);
 export function statDrawer(ctx, c, kind, id) {
   const { R } = ctx, save = () => { ctx.store.save(c); ctx.draw(); };
@@ -13,7 +13,7 @@ export function statDrawer(ctx, c, kind, id) {
   const d = E.derive(R, c);
   if (kind === 'hp') { const race = R.race.get(c.race), k = R.cls.get(c.cls); return drawer('Hit Points', () => parts(d.hp, [[race ? race.name : 'Ancestry', race ? race.hp : 0], [`${k ? k.name : 'Class'}, ${k ? k.hp : 0} a level`, k ? k.hp * c.level : 0], [`Constitution, ${E.signed(d.a.con)} a level`, d.a.con * c.level]]).flat(Infinity)); }
   if (kind === 'dc') return drawer('Class DC', () => parts(d.classDc, [['Base', 10], d.key ? ab(d.key, d.a[d.key]) : ['Key attribute', 0], rank(d.dcRank)]), rankBadge(d.dcRank));
-  if (kind === 'ac') { const ar = d.armor; return drawer('Armor Class', () => parts(d.ac, [['Base', 10], [ar && ar.dex < d.a.dex ? `Dexterity, capped by ${ar.name}` : 'Dexterity modifier', Math.min(d.a.dex, ar ? ar.dex : 5)], rank(d.armorRank), ...(ar ? [[ar.name, ar.ac]] : [])]), rankBadge(d.armorRank)); }
+  if (kind === 'ac') { const ar = d.armor; return drawer('Armor Class', () => parts(d.ac, [['Base', 10], [ar && ar.dex < d.a.dex ? `Dexterity, capped by ${ar.name}` : 'Dexterity modifier', Math.min(d.a.dex, ar ? ar.dex : 5)], rank(d.armorRank), ...(ar ? [[ar.name, ar.ac]] : []), ...(d.shield && d.shield.up ? [[`${d.shield.name}, raised`, d.shield.ac]] : [])]), rankBadge(d.armorRank)); }
   if (kind === 'perception') return drawer('Perception', () => parts(d.perception.total, [ab('wis', d.a.wis), rank(d.perception.rank), ['Automatic bonus', c.level >= 7 ? 1 : 0]]), rankBadge(d.perception.rank));
   if (kind === 'save') { const a = { fortitude: 'con', reflex: 'dex', will: 'wis' }[id]; return drawer(E.cap(id), () => parts(d.saves[id].total, [ab(a, d.a[a]), rank(d.saves[id].rank)]), rankBadge(d.saves[id].rank)); }
   const s = d.skills.find((x) => x.id === id), acts = R.actions.filter((a) => a.group === id);

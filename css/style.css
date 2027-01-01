@@ -101,3 +101,4 @@ dialog{border:1px solid #2a1f185a;padding:0;color:var(--ink);background:var(--so
 @media print{@page{margin:11mm}html,body{background:#fff}.noprint,#toast{display:none!important}main{padding:0;width:auto;display:block}.sheet{padding:0;font-size:10.5px;border:0}.sheet h2{font-size:13px}.sheet h1{font-size:23px}.sheet small{font-size:9px}.b b{font-size:16px}}
 .facts .bang{margin-right:7px}
 .round.blue,.pagehead .round.blue{background:#a32c22;border-color:#a32c22;color:#f6e8c6}.pagehead .round.blue:hover{background:#c23a2d}
+.panels>.shield{order:9;grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}.shield .row{gap:10px 16px}

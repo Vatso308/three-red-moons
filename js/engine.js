@@ -34,9 +34,9 @@ export function indexRules(raw) {
   return {
     ...raw, version: raw.version.version, changes: raw.version.changes,
     race: by(raw.races.races), heritage: by(raw.races.heritages), illness: by(raw.races.illnesses), background: by(raw.backgrounds), cls: by(raw.classes), feat: by(raw.feats),
-    item: new Map([...[['gun', a.guns], ['melee', a.melee], ['bow', a.bows], ['armor', a.armor], ['round', a.rounds], ['explosive', a.explosives], ['gear', a.gear]]
+    item: new Map([...[['gun', a.guns], ['melee', a.melee], ['bow', a.bows], ['armor', a.armor], ['shield', a.shields], ['round', a.rounds], ['explosive', a.explosives], ['gear', a.gear]]
       .flatMap(([t, l]) => l.map((x) => [t + ':' + x.id, { ...x, t }]))]),
-    mod: by(a.mods), fitting: by(a.fittings), work: by(a.workmanship), rune: by(a.runes), wound: by(raw.rules.wounds), scar: by(raw.rules.scars),
+    mod: by(a.mods), fitting: by(a.fittings), plate: by(a.plates), work: by(a.workmanship), rune: by(a.runes), wound: by(raw.rules.wounds), scar: by(raw.rules.scars),
   };
 }
 
@@ -89,6 +89,9 @@ export function sanitize(R, x) {
     if (i.fit) o.fit = list(i.fit, 10).map((m) => str(m, 60));
     if (i.work) o.work = str(i.work, 40);
     if (i.rune) o.rune = str(i.rune, 40);
+    if (i.plate) o.plate = str(i.plate, 40);
+    if (i.up === true) o.up = true;
+    if (Number.isFinite(i.hp)) o.hp = num(i.hp, 0, 999);
     if (i.found === true) o.found = true;
     if (i.worn === true) o.worn = true;
     if (i.jam === true) o.jam = true;
@@ -253,6 +256,7 @@ export function itemPrice(R, it) {
   for (const m of it.mods || []) extra += (R.mod.get(m) || {}).price || 0;
   for (const f of it.fit || []) extra += (R.fitting.get(f) || {}).price || 0;
   if (it.work) { extra += (R.work.get('fitted') || {}).price || 0; if (it.work === 'masterwork') extra += (R.work.get('masterwork') || {}).price || 0; }
+  if (it.plate) extra += (R.plate.get(it.plate) || {}).price || 0;
   if (it.found) return { each: extra, unpriced: false };
   const listed = b && b.price != null ? b.price : null;
   const p = it.price != null ? it.price : listed;
@@ -300,6 +304,12 @@ export function modProblem(R, it, id) {
 const wayFx = (R, c) => { const k = R.cls.get(c.cls), w = k && (k.ways || []).find((x) => x.id === c.way); return (w && w.fx) || {}; };
 const has = (R, c, id) => heldFeats(R, c).some((f) => f.id === id);
 export const atLevel = (steps, level) => steps.reduce((r, [l, v]) => (l <= level ? v : r), 0);
+/** The shield in hand, with its upgrade counted: {it, name, ac, hard, hp, max, broken, up}. */
+export function heldShield(R, c) {
+  const it = c.items.find((i) => i.worn && i.qty && (baseItem(R, i) || {}).t === 'shield'); if (!it) return null;
+  const b = baseItem(R, it), p = R.plate.get(it.plate) || { hard: 0, hp: 0 }, max = b.hp + p.hp, hp = Math.min(it.hp ?? max, max), broken = hp <= (p.hp ? Math.floor(max / 2) : b.broken);
+  return { it, name: itemName(R, it), ac: b.ac, hard: b.hard + p.hard, hp, max, broken, up: !!it.up && !broken, speed: b.speed };
+}
 const wornArmor = (R, c) => c.items.find((i) => i.worn && (baseItem(R, i) || {}).t === 'armor');
 export const potencyBonus = (level) => (level >= 10 ? 2 : level >= 2 ? 1 : 0);
 export const damageDice = (level) => (level >= 4 ? 2 : 1);
@@ -327,12 +337,13 @@ export function derive(R, c) {
   const armorUps = held.filter((f) => f.id === 'armor-proficiency').length;
   const armorRanks = { unarmored: 1, light: 0, medium: 0, heavy: 0, ...(k ? k.armor : {}) };
   for (let i = 0; i < armorUps; i++) { const n = ['light', 'medium', 'heavy'].find((x) => !armorRanks[x]); if (n) armorRanks[n] = 1; }
-  const clothes = c.items.find((i) => i.worn && i.work && (baseItem(R, i) || {}).t !== 'armor');
+  const clothes = c.items.find((i) => i.worn && i.work && !['armor', 'shield'].includes((baseItem(R, i) || {}).t));
+  const shield = heldShield(R, c);
   const work = (aIt && aIt.work) || (clothes && clothes.work) || '';
   const arRank = armorRanks[ar ? ar.kind : 'unarmored'];
   const strong = !ar || a.str >= ar.str;
   const dex = ar ? Math.min(a.dex, ar.dex) : Math.min(a.dex, 5);
-  const ac = 10 + dex + profBonus(arRank) + (ar ? ar.ac : 0) + (work ? 1 : 0);
+  const ac = 10 + dex + profBonus(arRank) + (ar ? ar.ac : 0) + (work ? 1 : 0) + (shield && shield.up ? shield.ac : 0);
   const check = ar && !strong ? ar.check : 0;
   const noisy = ar && /^Noisy/.test(ar.text || '') ? ar.check : 0;
   const armorSpeed = ar ? Math.min(0, ar.speed + (strong ? 5 : 0) + (ar.kind === 'heavy' ? wayFx(R, c).heavySpeed || 0 : 0)) : 0;
@@ -343,7 +354,7 @@ export function derive(R, c) {
   const raceHp = ((h && h.fx && h.fx.ancestryHp) || (race && race.hp) || 0);
   const hp = Math.max(1, raceHp + L * ((k ? k.hp : 0) + a.con + perLevel));
   const baseSpeed = Math.max((race && race.speed) || 0, (h && h.fx && h.fx.speedSet) || 0);
-  const speed = Math.max(5, baseSpeed + fx.reduce((s, f) => s + (f.speed || 0), 0) + armorSpeed - 10 * W('bad-leg') - 5 * S('bad-leg'));
+  const speed = Math.max(5, baseSpeed + fx.reduce((s, f) => s + (f.speed || 0), 0) + armorSpeed + (shield ? shield.speed : 0) - 10 * W('bad-leg') - 5 * S('bad-leg'));
 
   // saves and perception
   const canny = held.filter((f) => f.id === 'canny-acumen').map((f) => f.note);
@@ -370,7 +381,7 @@ export function derive(R, c) {
   if (hv === 'dark') vi = 2; else if (hv === 'low') vi = h.id === 'dhampir' && vi === 1 ? 2 : Math.max(vi, 1); else if (hv === 'up') vi = Math.min(2, vi + 1);
 
   return {
-    a, hp, ac, armor: ar, armorRank: arRank, armorRanks, work, speed, saves, perception, skills, ranks, key,
+    a, hp, ac, armor: ar, shield, armorRank: arRank, armorRanks, work, speed, saves, perception, skills, ranks, key,
     classDc: 10 + (key ? a[key] : 0) + profBonus(dcRank), dcRank, vision: Object.keys(vis)[vi],
     size: h && h.id === 'compact-skeleton' ? 'Small' : race ? race.size : '', strikes: strikes(R, c, a, W('bad-arm')), wallet: wallet(R, c),
     breath: Math.floor(hp / (W('gut-wound') ? 4 : 2)), slowReload: !!W('torn-hand'),
@@ -396,8 +407,9 @@ function strikes(R, c, a, armPenalty) {
     };
   };
   for (const it of c.items) {
-    const b = baseItem(R, it); if (!b || !['gun', 'melee', 'bow'].includes(b.t) || !it.qty) continue;
+    const b = baseItem(R, it); if (!b || !['gun', 'melee', 'bow', 'shield'].includes(b.t) || !it.qty) continue;
     const nm = itemName(R, it);
+    if (b.t === 'shield') { if (it.worn) out.push(make({ t: 'melee', prof: 'martial', group: 'shield', die: 4, dt: 'B', traits: [] }, { uid: it.uid, name: nm + ', bash' })); continue; }
     if (b.t === 'gun') {
       const g = gunStats(R, it); out.push(make(g, { uid: it.uid, name: nm, mods: it.mods }));
       const sb = (g.traits || []).find((t) => traitKey(t) === 'shotgun barrel');
@@ -446,6 +458,7 @@ export function checkPrereq(R, c, text, level, heldIds) {
   if (low === 'darkvision') return derive(R, c).vision === 'Darkvision' ? 'ok' : 'fail';
   if (low === 'bravery') return c.cls === 'fighter' && level >= 3 ? 'ok' : 'fail';
   if (low === 'reactive strike') return c.cls === 'fighter' || heldIds.has('reactive-strike') ? 'ok' : 'fail';
+  if (low === 'shield block') return R.cls.get(c.cls)?.features.some((f) => f.name === 'Shield Block') || heldIds.has('shield-block') ? 'ok' : 'fail';
   if (low === 'drilled reactions') return c.cls === 'commander' ? 'ok' : 'fail';
   if (/spellcasting class feature|focus pool|cast 3rd rank/.test(low)) return 'fail';
   const names = [...R.heritage.values()].find((h) => h.name.toLowerCase() === low.replace(/ heritage$/, ''));
@@ -469,6 +482,7 @@ export function featProblems(R, c, f, slot) {
     else if (!f.cls.includes(c.cls)) add('illegal', `It belongs to another class (${f.cls.map(cap).join(', ')}).`);
   } else if (slot.kind === 'skill') { if (f.kind !== 'skill') add('illegal', 'This slot takes a skill feat.'); }
   else if (slot.kind === 'general' && f.kind !== 'general' && f.kind !== 'skill') add('illegal', 'This slot takes a general or skill feat.');
+  if (f.id === 'shield-block' && R.cls.get(c.cls)?.features.some((x) => x.name === 'Shield Block')) add('illegal', 'This character’s class already gives it.');
   const ids = new Set(heldFeats(R, c, at).filter((x) => !(x.slot && x.slot.key === slot.key)).map((x) => x.id));
   for (const p of f.prereq || []) {
     const r = checkPrereq(R, c, p, at, ids);
@@ -583,6 +597,7 @@ export function validate(R, c) {
   if (c.earned > 0) ask('gear', 'earned', c.earned, `${money(c.earned)} was added to the purse since the character was made.`);
   const worn = c.items.filter((i) => i.worn && (baseItem(R, i) || {}).t === 'armor');
   if (worn.length > 1) bad('gear', 'worn', worn.length, 'Wearing more than one suit of armor.');
+  if (c.items.filter((i) => i.worn && (baseItem(R, i) || {}).t === 'shield').length > 1) bad('gear', 'shields', 2, 'Holding more than one shield.');
   let named = 0;
   for (const it of c.items) {
     const b = baseItem(R, it), n = itemName(R, it), at = 'item-' + it.uid;
@@ -599,6 +614,7 @@ export function validate(R, c) {
     const fit = it.fit || []; if (fit.length > 2) bad('gear', at, 'fit' + fit.join(), `${n} has more than two fittings.`);
     for (const x of fit) { const fo = R.fitting.get(x); if (!fo) gone('gear', at, x); else if (fo.level > L) ask('gear', at, 'fitlevel' + x, `${n}: ${fo.name} is a level ${fo.level} fitting.`); }
     if (it.work) { const wo = R.work.get(it.work); if (!wo) gone('gear', at, it.work); else if (wo.level > L) ask('gear', at, 'work' + it.work, `${n}: ${wo.name} workmanship is level ${wo.level}.`); }
+    if (it.plate) { const pl = R.plate.get(it.plate); if (!pl) gone('gear', at, it.plate); else if (pl.level > L) ask('gear', at, 'plate' + it.plate, `${n}: ${pl.name} is a level ${pl.level} upgrade.`); }
     if (it.rune) ask('gear', at, 'rune' + it.rune, `${n} carries the ${(R.rune.get(it.rune) || { name: it.rune }).name} rune, which no shop sells.`);
     if (b.t === 'armor' && it.worn && k) { const d = derive(R, c); if (!d.armorRank) bad('gear', at, 'untrained', `${n}: a ${k.name.toLowerCase()} isn’t trained in ${b.kind} armor.`); }
     if (b.t === 'round' && b.id === 'named') named += it.qty;

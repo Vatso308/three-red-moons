@@ -1,13 +1,13 @@
 // The live character sheet. Laid out like Wanderer's Guide, which our players know.
-import * as E from './engine.js?v=1798824194';
-import { h, sure, toast, modal, closeModal, drawer } from './dom.js?v=1798824194';
-import { note, lines, brief } from './marks.js?v=1798824194';
-import { icon, glyph } from './icons.js?v=1798824194';
-import { search, badge } from './pick.js?v=1798824194';
-import { statDrawer, rankBadge } from './stats.js?v=1798824194';
-import { inventory, traitNotes } from './gear.js?v=1798824194';
-import { featText, portrait, field, peopleFields } from './builder.js?v=1798824194';
-import { describe } from './app.js?v=1798824194';
+import * as E from './engine.js?v=1798824347';
+import { h, sure, toast, modal, closeModal, drawer } from './dom.js?v=1798824347';
+import { note, lines, brief } from './marks.js?v=1798824347';
+import { icon, glyph } from './icons.js?v=1798824347';
+import { search, badge } from './pick.js?v=1798824347';
+import { statDrawer, rankBadge } from './stats.js?v=1798824347';
+import { inventory, traitNotes } from './gear.js?v=1798824347';
+import { featText, portrait, field, peopleFields } from './builder.js?v=1798824347';
+import { describe } from './app.js?v=1798824347';
 const SLOT = ['First', 'Second', 'Third'];
 let tab = 'actions', skillQ = '', actQ = '', actF = 'all', featQ = '';
 
@@ -92,6 +92,8 @@ export function card(ctx, c) {
         h('div', { class: 'meter' }, h('i', { style: `width:${(100 * hp) / d.hp}%` })),
         hp === 0 ? (full ? note({ sev: 'illegal', text: 'All three Wound slots are full. This character is dead.' }) : h('div', null, h('p', { class: 'small' }, `Bleed out at the end of your ${c.mark === 'heartbeats' ? 'fourth' : c.illness === 'thin-blood' ? 'second' : 'third'} turn, or fill a Wound slot and stay up.`), h('button', { type: 'button', class: 'btn sm', onclick: () => { c.play.hp = Math.floor(d.hp / 2); addWound(); } }, 'Stay up'))) : null),
       h('section', { class: 'paper pad1 defs' }, h('button', { type: 'button', class: 'ac', 'aria-label': `Armor Class ${d.ac}`, onclick: () => statDrawer(ctx, c, 'ac') }, h('b', null, d.ac), h('small', null, 'AC')), h('div', { class: 'statlist' }, ['fortitude', 'reflex', 'will'].map((s) => h('button', { type: 'button', class: 'stat', onclick: () => statDrawer(ctx, c, 'save', s) }, h('span', null, E.cap(s)), h('b', null, E.signed(d.saves[s].total)), rankBadge(d.saves[s].rank))))),
+      d.shield ? h('section', { class: 'paper pad1 shield' }, h('div', { class: 'row between tight' }, h('b', null, d.shield.name), h('button', { type: 'button', class: 'plain sm' + (d.shield.up ? ' on' : ''), 'aria-pressed': String(d.shield.up), disabled: d.shield.broken, onclick: () => { if (d.shield.up) delete d.shield.it.up; else d.shield.it.up = true; save(); } }, d.shield.broken ? 'Broken' : d.shield.up ? 'Raised' : `Raise (+${d.shield.ac} AC)`)),
+        h('div', { class: 'row between tight' }, h('span', null, `Hardness ${d.shield.hard}`), h('span', { class: 'row tight' }, [[-5, '–5'], [-1, '–1'], [1, '+1'], [5, '+5']].map(([n, t], i) => [i === 2 ? h('span', null, `${d.shield.hp} / ${d.shield.max} HP`) : null, h('button', { type: 'button', class: 'plain sm', 'aria-label': `Shield Hit Points ${t}`, onclick: () => { d.shield.it.hp = Math.max(0, Math.min(d.shield.max, d.shield.hp + n)); save(); } }, t)])))) : null,
       h('button', { type: 'button', class: 'paper pad1 attrs', onclick: () => statDrawer(ctx, c, 'attributes') }, E.ABILITIES.map((a) => h('span', null, h('small', null, E.cap(a)), h('b', null, E.signed(d.a[a]))))),
       h('section', { class: 'paper pad1' }, h('div', { class: 'row between tight' }, h('b', null, 'Wounds'), h('span', { class: 'row tight' }, h('button', { type: 'button', class: 'link', onclick: scars }, c.play.scars.length ? `Scars (${c.play.scars.length})` : 'Scars'), h('button', { type: 'button', class: 'round sm', 'aria-label': 'Take a Wound', title: 'Take a Wound', disabled: full, onclick: addWound }, icon('plus')))), h('div', { class: 'wounds' }, [0, 1, 2].map(woundPanel)),
         armorIt && shield ? h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: !!armorIt.spent, onchange: (e) => { if (e.target.checked) armorIt.spent = true; else delete armorIt.spent; save(); } }), h('span', null, shield)) : null),

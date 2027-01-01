@@ -130,6 +130,12 @@
    },
    {
     "level": 1,
+    "name": "Shield Block",
+    "text": "**Trigger** While you have your shield raised, you would take physical damage (bludgeoning, piercing, or slashing) from an attack.\nYou snap your shield in place to ward off a blow. Your shield prevents you from taking an amount of damage up to the shield's Hardness. You and the shield each take any remaining damage, possibly breaking or destroying the shield.\nIf the block stops all the damage, you don’t take the Wound.",
+    "act": "Reaction"
+   },
+   {
+    "level": 1,
     "name": "Into the Teeth",
     "text": "Stride, ending closer to an enemy than you started. You gain a +2 circumstance bonus to AC against ranged attacks until the start of your next turn.",
     "act": "1",
@@ -661,6 +667,12 @@
     "text": "Once per round when you use a tactic, give one ally who benefits from it an extra reaction. They can only spend it on that tactic."
    },
    {
+    "level": 1,
+    "name": "Shield Block",
+    "text": "**Trigger** While you have your shield raised, you would take physical damage (bludgeoning, piercing, or slashing) from an attack.\nYou snap your shield in place to ward off a blow. Your shield prevents you from taking an amount of damage up to the shield's Hardness. You and the shield each take any remaining damage, possibly breaking or destroying the shield.\nIf the block stops all the damage, you don’t take the Wound.",
+    "act": "Reaction"
+   },
+   {
     "level": 3,
     "name": "Warfare expertise",
     "text": "You are an expert in Warfare Lore. You can use it to Recall Knowledge about most creatures, to learn whether they can be reasoned with, their worst attacks, or a weak saving throw. If you can see an enemy when initiative is rolled, you can roll Warfare Lore for it."
@@ -916,6 +928,18 @@
     "act": "1",
     "kind": "offensive",
     "text": "Signal all squadmates. Each can reload as a reaction, as their own gun and class allow, so a gunslinger fills the whole gun.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "shields-up",
+    "name": "Shields Up!",
+    "act": "1",
+    "kind": "offensive",
+    "text": "You signal your allies to ready their defenses. Signal all squadmates within the aura of your commander's banner; each can immediately Raise a Shield as a reaction. Squadmates who are wielding a parry weapon can instead position that weapon defensively as a reaction.\n**Special** If one of your squadmates knows or has prepared the Shield cantrip, they can cast it as a reaction instead of taking the actions normally granted by this tactic.",
     "src": "Battlecry!",
     "traits": [
      "commander",

@@ -160,3 +160,10 @@ test('the Commander', () => {
   assert.equal(d.saves.will.rank, 2); assert.equal(d.saves.fortitude.rank, 1); assert.equal(E.weaponRank(R, c, { t: 'gun', prof: 'martial' }), 2); assert.equal(E.weaponRank(R, c, { t: 'gun', prof: 'advanced' }), 0);
   c.cls = 'fighter'; assert.equal(E.folio(R, c), null);
 });
+test('shields', () => {
+  const c = E.sanitize(R, { v: 1, level: 7, cls: 'fighter', items: [{ ref: 'shield:boiler-door', worn: true, up: true, plate: 'armored', hp: 50, junk: 1 }] });
+  const d = E.derive(R, c), s = d.shield; assert.deepEqual([s.hard, s.max, s.hp, s.broken, s.up], [10, 80, 50, false, true]); assert.equal(E.itemPrice(R, c.items[0]).each, 31000);
+  c.items[0].hp = 40; const b = E.derive(R, c); assert.ok(b.shield.broken); assert.equal(b.ac, d.ac - 2); assert.equal(strike(d, 'Boiler door, bash').rank, 2);
+  delete c.items[0].worn; assert.equal(E.derive(R, c).speed, d.speed); // no race, so Speed is at its floor
+  assert.equal(E.checkPrereq(R, c, 'shield block', 7, new Set()), 'ok'); c.cls = 'gunslinger'; assert.equal(E.checkPrereq(R, c, 'shield block', 7, new Set()), 'fail');
+});

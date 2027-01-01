@@ -1254,6 +1254,62 @@
    "ask": true
   }
  ],
+ "shields": [
+  {
+   "id": "stove-lid",
+   "name": "Stove lid",
+   "level": 0,
+   "price": 100,
+   "ac": 1,
+   "hard": 3,
+   "hp": 6,
+   "broken": 3,
+   "speed": 0,
+   "text": "Strapped to the forearm, so that hand can still hold something light or reload"
+  },
+  {
+   "id": "wagon-board",
+   "name": "Wagon board",
+   "level": 0,
+   "price": 100,
+   "ac": 2,
+   "hard": 3,
+   "hp": 12,
+   "broken": 6,
+   "speed": 0,
+   "text": "It burns"
+  },
+  {
+   "id": "boiler-door",
+   "name": "Boiler door",
+   "level": 0,
+   "price": 1000,
+   "ac": 2,
+   "hard": 5,
+   "hp": 20,
+   "broken": 10,
+   "speed": -5,
+   "text": "While it’s raised, you can Take Cover behind it for +4 AC. This stops Dead to Rights"
+  }
+ ],
+ "plates": [
+  {
+   "id": "reinforced",
+   "name": "Reinforced",
+   "level": 4,
+   "price": 7500,
+   "hard": 3,
+   "hp": 40
+  },
+  {
+   "id": "armored",
+   "name": "Armored",
+   "level": 7,
+   "price": 30000,
+   "hard": 5,
+   "hp": 60
+  }
+ ],
  "workmanship": [
   {
    "id": "fitted",

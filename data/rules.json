@@ -134,7 +134,7 @@
     ],
     [
      "Taking a Wound",
-     "An enemy’s critical hit deals normal damage instead of double, and fills a slot. So does an announced attack that lands."
+     "An enemy’s critical hit deals normal damage instead of double, and fills a slot. So does an announced attack that lands. If Shield Block stops all the damage, you don’t take the Wound."
     ],
     [
      "No pile-ons",
