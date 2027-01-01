@@ -151,3 +151,12 @@ test('money is shown in dollars and cents', () => {
   assert.deepEqual([0, 5, 50, 100, 1250, 123400, -7500, 1205].map(E.money), ['$0', '5¢', '50¢', '$1', '$12.50', '$1,234', '–$75', '$12.05']);
   assert.equal(E.sanitize(R, { ...fighter(), rv: 1 }).start.money, 7500);
 });
+test('the Commander', () => {
+  const c = E.sanitize(R, { v: 1, level: 7, cls: 'commander', way: 'officer', tactics: { 't1-0': 'strike-hard', 't1-1': 'strike-hard', 't1-2': 'reload', 't1-3': 'buckle-cut-blitz', 't7-0': 'demoralizing-charge', bogus: 'x' }, feats: { 'class-2': { id: 'tactical-expansion' }, 'class-6': { id: 'efficient-preparation' } }, play: { ready: ['strike-hard', 'strike-hard', 'nonsense'] } });
+  const t = E.validate(R, c).map((x) => x.text).join('\n'), d = E.derive(R, c), f = E.folio(R, c), { ranks } = E.skillRanks(R, c);
+  assert.match(t, /Strike Hard!: This tactic is already/); assert.match(t, /Reload!: Your subclass already/); assert.match(t, /Buckle-Cut Blitz: Expert tactics need level 7/); assert.doesNotMatch(t, /Demoralizing Charge/);
+  assert.equal(E.tacticSlots(R, c).length, 9); assert.equal(f.max, 5); assert.deepEqual(f.ready, ['strike-hard']); assert.equal(f.always.name, 'Reload!'); assert.equal(c.tactics.bogus, undefined);
+  assert.equal(ranks['lore:Warfare Lore'], 3); assert.equal(ranks.society, 1); assert.equal(ranks.medicine, 1); assert.equal(E.attributes(R, c).int, 1);
+  assert.equal(d.saves.will.rank, 2); assert.equal(d.saves.fortitude.rank, 1); assert.equal(E.weaponRank(R, c, { t: 'gun', prof: 'martial' }), 2); assert.equal(E.weaponRank(R, c, { t: 'gun', prof: 'advanced' }), 0);
+  c.cls = 'fighter'; assert.equal(E.folio(R, c), null);
+});

@@ -10,6 +10,7 @@ export const WEAPON_GROUPS = ['axe', 'bow', 'brawling', 'club', 'crossbow', 'dar
 const FEAT_LEVELS = { ancestry: [1, 5, 9], class: [1, 2, 4, 6, 8, 10], skill: [2, 4, 6, 8, 10], general: [3, 7] };
 export const INCREASE_LEVELS = [3, 5, 7, 9];
 export const MAX_LEVEL = 10;
+const TACTIC_KEYS = [...Array.from({ length: 5 }, (_, i) => `t1-${i}`), 't7-0', 't7-1', ...[1, 2, 4, 6, 8, 10].flatMap((l) => [`class-${l}-0`, `class-${l}-1`])];
 
 export const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
 export const signed = (n) => (n < 0 ? '–' + -n : '+' + n);
@@ -49,8 +50,8 @@ export function blankCharacter(R, { level = 3, gp = null } = {}) {
     level, start: { level, money: gp == null ? R.rules.money[level - 1] : Math.max(0, Math.round(gp * 100)) },
     race: '', heritage: '', mark: '', illness: '', brain: '', background: '', cls: '', way: '', classSkill: '', group: '', key: '',
     boosts: { race: [], bg: [], b1: [], b5: [], b10: [] }, altBoosts: false, adjust: {},
-    trained: [], increases: {}, potency: {}, feats: {}, extraFeats: [], items: [], earned: 0, grudge: '',
-    play: { hp: null, wounds: [], scars: [], hero: 1 },
+    trained: [], tactics: {}, increases: {}, potency: {}, feats: {}, extraFeats: [], items: [], earned: 0, grudge: '',
+    play: { hp: null, wounds: [], scars: [], hero: 1, ready: [] },
   };
 }
 
@@ -73,6 +74,7 @@ export function sanitize(R, x) {
   for (const k of Object.keys(c.boosts)) c.boosts[k] = ab(obj(x.boosts)[k], 12);
   c.altBoosts = x.altBoosts === true;
   c.adjust = pick(x.adjust, ABILITIES, (v) => num(v, -10, 10) || null);
+  c.tactics = pick(x.tactics, TACTIC_KEYS, (v) => str(v, 80));
   c.trained = list(x.trained, 60).map((s) => str(s, 80)).filter(Boolean);
   c.increases = pick(x.increases, INCREASE_LEVELS.map(String), (v) => str(v, 80));
   c.potency = pick(x.potency, ['3', '6', '9'], (v) => str(v, 80));
@@ -101,6 +103,7 @@ export function sanitize(R, x) {
     hp: Number.isFinite(p.hp) ? num(p.hp, 0, 999) : null, hero: num(p.hero, 0, 3, 1),
     wounds: list(p.wounds, 3).filter((w) => w && typeof w === 'object').map((w, i) => ({ slot: num(w.slot, 0, 2, i), id: str(w.id, 40), days: Number.isFinite(w.days) ? num(w.days, 0, 99) : null })),
     scars: list(p.scars, 20).map((s) => str(s, 40)),
+    ready: [...new Set(list(p.ready, 30).map((s) => str(s, 80)))],
   };
   return c;
 }
@@ -162,6 +165,32 @@ export function featTraits(R, c) {
 }
 function heldFeatsShallow(R, c) { return Object.values(c.feats).concat(c.extraFeats); }
 
+// ---------- tactics
+/** Every place in a commander's folio: {key, at, expert, from}. */
+export function tacticSlots(R, c) {
+  const k = R.cls.get(c.cls); if (!k || !k.tactics) return [];
+  const out = TACTIC_KEYS.slice(0, 5).map((key) => ({ key, at: 1, expert: false, from: 'Tactics' }));
+  if (c.level >= 7) out.push(...['t7-0', 't7-1'].map((key) => ({ key, at: 7, expert: true, from: 'Expert tactician' })));
+  for (const f of heldFeats(R, c)) if (f.slot && f.feat && f.feat.fx && f.feat.fx.tactics) for (const i of [0, 1]) if (TACTIC_KEYS.includes(`${f.slot.key}-${i}`)) out.push({ key: `${f.slot.key}-${i}`, at: f.at, expert: f.at >= 7, from: f.feat.name });
+  return out;
+}
+/** The tactics a commander knows, and how many can be prepared. The subclass's tactic is always ready and isn't counted. */
+export function folio(R, c) {
+  const k = R.cls.get(c.cls); if (!k || !k.tactics) return null;
+  const way = k.ways.find((w) => w.id === c.way), always = way && k.tactics.find((t) => t.name === way.features[0].name);
+  const known = [...new Set(tacticSlots(R, c).map((s) => c.tactics[s.key]))].map((id) => k.tactics.find((t) => t.id === id)).filter((t) => t && t !== always);
+  const extra = heldFeats(R, c).reduce((n, f) => n + ((f.feat && f.feat.fx && f.feat.fx.prepare) || 0), 0);
+  return { always, known, ready: known.filter((t) => c.play.ready.includes(t.id)).map((t) => t.id), max: (c.level >= 7 ? 4 : 3) + extra, squad: Math.max(0, 2 + attributes(R, c).int) };
+}
+/** What is wrong with a tactic in this place. */
+export function tacticProblems(R, c, t, slot) {
+  const out = [], bad = (text) => out.push({ sev: 'illegal', text }), f = folio(R, c);
+  if (t.kind === 'expert' && !slot.expert) bad('Expert tactics need level 7.');
+  if (f.always === t) bad('Your subclass already gives you this tactic.');
+  if (tacticSlots(R, c).some((s) => s.key !== slot.key && c.tactics[s.key] === t.id)) bad('This tactic is already in the folio.');
+  return out;
+}
+
 // ---------- skills
 function autoSkills(R, c, level) {
   const out = []; // [skill, source]
@@ -172,6 +201,7 @@ function autoSkills(R, c, level) {
     const opts = k.skillPick || (way && way.skill);
     if (opts) { const s = opts.length === 1 ? opts[0] : c.classSkill; if (s) out.push([s, way && !k.skillPick ? way.name : k.name]); }
   }
+  if (k && k.skills) k.skills.forEach((s) => out.push([s, k.name]));
   const h = R.heritage.get(c.heritage);
   if (h && h.fx && h.fx.skills) h.fx.skills.forEach((s) => out.push([s, h.name]));
   for (const f of heldFeats(R, c, level)) {
@@ -203,6 +233,7 @@ export function skillRanks(R, c, level = c.level) {
   for (const f of heldFeats(R, c, level)) if (f.feat && f.feat.id === 'additional-lore' && f.note) {
     const s = loreId(f.note); r[s] = Math.max(r[s] || 0, level >= 7 ? 3 : level >= 3 ? 2 : 1);
   }
+  for (const [s, steps] of Object.entries((R.cls.get(c.cls) || {}).skillUps || {})) r[s] = Math.max(r[s] || 0, atLevel(steps, level));
   return { ranks: r, auto };
 }
 function skillPotency(c, level) {
@@ -414,7 +445,8 @@ export function checkPrereq(R, c, text, level, heldIds) {
   if (low === 'low-light vision') return derive(R, c).vision !== 'Normal' ? 'ok' : 'fail';
   if (low === 'darkvision') return derive(R, c).vision === 'Darkvision' ? 'ok' : 'fail';
   if (low === 'bravery') return c.cls === 'fighter' && level >= 3 ? 'ok' : 'fail';
-  if (low === 'reactive strike') return c.cls === 'fighter' ? 'ok' : 'fail';
+  if (low === 'reactive strike') return c.cls === 'fighter' || heldIds.has('reactive-strike') ? 'ok' : 'fail';
+  if (low === 'drilled reactions') return c.cls === 'commander' ? 'ok' : 'fail';
   if (/spellcasting class feature|focus pool|cast 3rd rank/.test(low)) return 'fail';
   const names = [...R.heritage.values()].find((h) => h.name.toLowerCase() === low.replace(/ heritage$/, ''));
   if (names) return c.heritage === names.id ? 'ok' : 'fail';
@@ -537,6 +569,13 @@ export function validate(R, c) {
   for (const f of c.extraFeats) { const n = f.name || (R.feat.get(f.id) || {}).name || f.id; bad('feats', 'extra', n + f.note, `${n}: an extra feat, outside the normal slots.`); }
   const valid = new Set(slots.map((s) => s.key));
   for (const key of Object.keys(c.feats)) if (!valid.has(key) && !futureSlot(key, L)) bad('feats', key, 'lost', `${(R.feat.get(c.feats[key].id) || {}).name || c.feats[key].id}: this character no longer has the slot it was in.`);
+
+  for (const s of tacticSlots(R, c)) {
+    const id = c.tactics[s.key], t = id && k.tactics.find((x) => x.id === id), at = 'tactic-' + s.key;
+    if (!id) bad('feats', at, '', `${s.from}: a tactic hasn’t been chosen.`); else if (!t) gone('feats', at, id);
+    else for (const x of tacticProblems(R, c, t, s)) bad('feats', at, id + x.text, `${t.name}: ${x.text}`);
+  }
+  const fo = folio(R, c); if (fo && fo.ready.length > fo.max) bad('feats', 'ready', fo.ready.join(), `${fo.ready.length} tactics prepared, and the rules give ${fo.max}.`);
 
   // 7 gear
   const w = wallet(R, c);

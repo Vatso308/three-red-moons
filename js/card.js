@@ -1,13 +1,13 @@
 // The live character sheet. Laid out like Wanderer's Guide, which our players know.
-import * as E from './engine.js?v=1798823660';
-import { h, sure, toast, modal, closeModal, drawer } from './dom.js?v=1798823660';
-import { note, lines, brief } from './marks.js?v=1798823660';
-import { icon, glyph } from './icons.js?v=1798823660';
-import { search, badge } from './pick.js?v=1798823660';
-import { statDrawer, rankBadge } from './stats.js?v=1798823660';
-import { inventory, traitNotes } from './gear.js?v=1798823660';
-import { featText, portrait, field, peopleFields } from './builder.js?v=1798823660';
-import { describe } from './app.js?v=1798823660';
+import * as E from './engine.js?v=1798824194';
+import { h, sure, toast, modal, closeModal, drawer } from './dom.js?v=1798824194';
+import { note, lines, brief } from './marks.js?v=1798824194';
+import { icon, glyph } from './icons.js?v=1798824194';
+import { search, badge } from './pick.js?v=1798824194';
+import { statDrawer, rankBadge } from './stats.js?v=1798824194';
+import { inventory, traitNotes } from './gear.js?v=1798824194';
+import { featText, portrait, field, peopleFields } from './builder.js?v=1798824194';
+import { describe } from './app.js?v=1798824194';
 const SLOT = ['First', 'Second', 'Third'];
 let tab = 'actions', skillQ = '', actQ = '', actF = 'all', featQ = '';
 
@@ -49,11 +49,15 @@ export function card(ctx, c) {
 
   // ---------- feats and features
   const held = E.heldFeats(R, c).map((f) => ({ name: f.name || (f.feat || {}).name || f.id, lv: f.slot ? f.slot.at || f.slot.level : f.feat ? f.feat.level : null, act: f.feat && f.feat.act, kind: f.slot ? f.slot.kind : f.feat ? f.feat.kind : 'other', extra: !f.slot, feat: f.feat, body: () => [f.feat && f.note ? h('p', null, h('b', null, 'Chosen: '), E.cap(f.note)) : null, f.feat ? featText(f.feat) : h('p', null, f.note || 'Nothing written down.')] }));
-  const features = [...((k && k.features) || []), ...((way && way.features) || [])].filter((f) => f.level <= c.level).sort((a, b) => a.level - b.level).map((f) => ({ name: f.name, lv: f.level, act: f.act, body: () => lines(f.text) }));
+  const features = [...((k && k.features) || []), ...((way && way.features) || [])].filter((f) => f.level <= c.level).sort((a, b) => a.level - b.level).map((f) => ({ name: f.name, lv: f.level, act: f.act, tactic: f.tactic, body: () => lines(f.text) }));
   const born = [he && { name: he.name, body: () => [brief(he, he.id), he.marks && c.mark ? h('p', null, h('b', null, 'Mark: '), (he.marks.find((m) => m.id === c.mark) || {}).text) : null] }, ill && { name: ill.name, body: () => [h('p', null, ill.text ? ill.text + '.' : 'No effect.'), c.illness === 'unformed-brain' && c.brain ? h('p', null, h('b', null, 'Can’t: '), c.brain) : null] }].filter(Boolean);
   const raceF = race ? race.features.map((f) => ({ name: f.name, act: f.act, body: () => brief(f, f.name) })) : [];
   const row = (x) => h('li', null, h('button', { type: 'button', class: 'pick-row', onclick: () => drawer([x.name, ' ', glyph(x.act)], x.body) }, h('span', { class: 'pick-name' }, x.lv != null ? h('small', { class: 'lv' }, x.lv + '.') : null, h('span', null, x.name), glyph(x.act)), x.side || null));
   const group = (key, label, rows, open) => rows.length ? h('details', { class: 'item', 'data-k': 'g-' + key, open }, h('summary', null, h('span', null, label), h('small', { class: 'dim end' }, rows.length)), h('ul', { class: 'picks' }, rows)) : null;
+
+  const folio = E.folio(R, c), squad = (n) => `Drill each morning with up to ${n} ${n === 1 ? 'ally' : 'allies'}.`;
+  const tactic = (t, always) => { const on = always || folio.ready.includes(t.id); return row({ name: t.name, act: t.act, body: () => featText(t), side: always ? badge('Always ready') : h('button', { type: 'button', class: 'plain sm' + (on ? ' on' : ''), 'aria-pressed': String(on), 'aria-label': `${t.name}: prepared`, onclick: (e) => { e.stopPropagation(); c.play.ready = on ? c.play.ready.filter((x) => x !== t.id) : [...folio.ready, t.id]; save(); } }, on ? 'Prepared' : 'Prepare') }); };
+  const tacticRows = (ok) => [folio.always && ok(folio.always) ? tactic(folio.always, true) : null, ...folio.known.filter(ok).map((t) => tactic(t))].filter(Boolean);
 
   // ---------- tabs
   function actionsTab() {
@@ -63,7 +67,7 @@ export function card(ctx, c) {
     const strike = (s) => h('li', null, h('button', { type: 'button', class: 'pick-row strike', onclick: () => drawer(s.name, () => [h('div', { class: 'tags left' }, s.traits.map((t) => badge(t))), h('dl', { class: 'facts one' }, [['First Strike', E.signed(s.attack)], ['Second Strike', E.signed(s.attack - s.map[0])], ['Third Strike', E.signed(s.attack - s.map[1])], ['Damage', s.damage], ['Range', s.range ? s.range + ' feet' : 'Melee'], ['Proficiency', E.RANKS[s.rank]]].map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b)))), traitNotes(R, s.traits)]) },
       h('span', { class: 'pick-name' }, h('span', null, s.name), rankBadge(s.rank)), h('span', { class: 'hits' }, h('b', null, `${E.signed(s.attack)} / ${E.signed(s.attack - s.map[0])} / ${E.signed(s.attack - s.map[1])}`), h('span', null, s.damage), h('small', null, s.range ? s.range + ' ft' : 'Melee'))));
     const acts = () => { const st = ['all', '1'].includes(actF) ? d.strikes.filter((s) => s.name.toLowerCase().includes(actQ.toLowerCase())) : [], opened = new Set([...box.querySelectorAll('details[open]')].map((x) => x.dataset.k)), look = !!actQ || actF !== 'all', A = (g) => R.actions.filter((a) => (g === 'basic' ? a.group === 'basic' : a.group !== 'basic') && ok(a)).map((a) => row({ name: a.name, act: a.act, body: () => featText(a), side: g === 'basic' ? null : h('span', { class: 'tags' }, badge(E.cap(a.group))) }));
-      box.replaceChildren(...[group('strikes', 'Weapon Attacks', [...st.map(strike), ...(st.length && guns.length && !look ? [h('li', null, guns.map(gunRow))] : [])], look || opened.has('g-strikes') || !box.children.length), group('fa', 'Feats and Features with Actions', [...held, ...features, ...raceF].filter((x) => x.act && !/^passive/i.test(x.act) && ok(x)).map(row), look || opened.has('g-fa')), group('ba', 'Basic Actions', A('basic'), look || opened.has('g-ba')), group('sa', 'Skill Actions', A('skill'), look || opened.has('g-sa'))].filter(Boolean)); if (!box.children.length) box.append(h('p', { class: 'dim' }, 'Nothing matches.')); };
+      box.replaceChildren(...[group('strikes', 'Weapon Attacks', [...st.map(strike), ...(st.length && guns.length && !look ? [h('li', null, guns.map(gunRow))] : [])], look || opened.has('g-strikes') || !box.children.length), folio ? group('tac', [folio.ready.length > folio.max ? h('b', { class: 'bang' }, '!') : null, `Tactics, ${folio.ready.length} of ${folio.max} prepared`], [...(look ? [] : [h('li', { class: 'dim pad0' }, squad(folio.squad))]), ...tacticRows(ok)], look || opened.has('g-tac')) : null, group('fa', 'Feats and Features with Actions', [...held, ...features, ...raceF].filter((x) => x.act && !x.tactic && !/^passive/i.test(x.act) && ok(x)).map(row), look || opened.has('g-fa')), group('ba', 'Basic Actions', A('basic'), look || opened.has('g-ba')), group('sa', 'Skill Actions', A('skill'), look || opened.has('g-sa'))].filter(Boolean)); if (!box.children.length) box.append(h('p', { class: 'dim' }, 'Nothing matches.')); };
     skills(); acts();
     const chips = h('div', { class: 'filters', role: 'group', 'aria-label': 'Filter by actions' }, FILTER.map(([id, n]) => h('button', { type: 'button', 'aria-label': n, title: n, 'aria-pressed': String(actF === id), onclick: (e) => { actF = id; [...chips.children].forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); acts(); } }, id === 'all' ? 'All' : glyph(n))));
     return h('div', { class: 'two-pane' }, h('div', null, search('Search skills', () => skillQ, (v) => { skillQ = v; skills(); }), sl), h('div', null, h('div', { class: 'toolbar' }, search('Search actions & activities', () => actQ, (v) => { actQ = v; acts(); }), chips), box));

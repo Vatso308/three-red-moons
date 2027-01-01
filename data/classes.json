@@ -495,5 +495,508 @@
    }
   ],
   "builds": []
+ },
+ {
+  "id": "commander",
+  "name": "Commander",
+  "hp": 8,
+  "key": [
+   "int"
+  ],
+  "train": 2,
+  "skills": [
+   "society",
+   "lore:Warfare Lore"
+  ],
+  "skillUps": {
+   "lore:Warfare Lore": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ]
+  },
+  "best": "Giving orders. Allies move, reload and shoot on your signal, outside their own turns.",
+  "fears": "Being left alone.",
+  "saves": {
+   "fortitude": [
+    [
+     1,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "reflex": [
+    [
+     1,
+     2
+    ]
+   ],
+   "will": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "perception": [
+   [
+    1,
+    2
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "dc": [
+   [
+    1,
+    1
+   ],
+   [
+    7,
+    2
+   ]
+  ],
+  "armor": {
+   "unarmored": 1,
+   "light": 1,
+   "medium": 1,
+   "heavy": 1
+  },
+  "weapons": {
+   "firearm": {
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "other": {
+    "unarmed": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "features": [
+   {
+    "level": 1,
+    "name": "Commander’s Banner",
+    "text": "You start with a flag, a cavalry guidon or a bugle, and use it to signal your orders. Allies have to hear a bugle instead of seeing it, and so does everyone else within half a mile.\nWhile it’s in your possession and can be seen or heard, you and allies within 30 feet gain a +1 status bonus to Will saves and DCs against fear. This area is your banner’s aura. If the banner is destroyed or stolen, allies who had the bonus become frightened 1."
+   },
+   {
+    "level": 1,
+    "name": "Tactics",
+    "text": "Your folio holds five tactics, chosen from the mobility and offensive ones. Each morning, prepare three of them and drill with up to 2 + your Intelligence modifier allies. They are your squadmates until the next morning, and you count as one too. Ten minutes of drilling changes the tactics you prepared and who your squadmates are.\nAnyone can ignore an order. An order that moves the target of Dead to Rights behind cover or out of sight stops the attack."
+   },
+   {
+    "level": 1,
+    "name": "Drilled Reactions",
+    "text": "Once per round when you use a tactic, give one ally who benefits from it an extra reaction. They can only spend it on that tactic."
+   },
+   {
+    "level": 3,
+    "name": "Warfare expertise",
+    "text": "You are an expert in Warfare Lore. You can use it to Recall Knowledge about most creatures, to learn whether they can be reasoned with, their worst attacks, or a weak saving throw. If you can see an enemy when initiative is rolled, you can roll Warfare Lore for it."
+   },
+   {
+    "level": 5,
+    "name": "Military expertise",
+    "text": "You are an expert with simple and martial weapons, guns included, and with unarmed attacks. You gain the critical specialization effects of weapons you are an expert with."
+   },
+   {
+    "level": 7,
+    "name": "Expert tactician",
+    "text": "Add two tactics to your folio, which can be expert ones. You can have four prepared. You are an expert in your commander class DC and a master in Warfare Lore."
+   },
+   {
+    "level": 7,
+    "name": "Perception mastery",
+    "text": "You are a master in Perception."
+   },
+   {
+    "level": 7,
+    "name": "Weapon specialization",
+    "text": "You deal 2 extra damage with weapons you are an expert with, or 3 if you are a master."
+   },
+   {
+    "level": 9,
+    "name": "Fortitude expertise",
+    "text": "You are an expert in Fortitude saves."
+   }
+  ],
+  "wayName": "Commander Subclass",
+  "wayText": "Your subclass is the kind of leader you are. It gives you a skill and a tactic that is always prepared.",
+  "ways": [
+   {
+    "id": "officer",
+    "name": "Officer",
+    "text": "The cavalry officer who lost his whole company.",
+    "skill": [
+     "medicine"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "tactic": true,
+      "name": "Reload!",
+      "act": "1",
+      "text": "Signal all squadmates. Each can reload as a reaction, as their own gun and class allow, so a gunslinger fills the whole gun."
+     }
+    ]
+   },
+   {
+    "id": "gang-boss",
+    "name": "Gang Boss",
+    "text": "The head of an outlaw gang.",
+    "skill": [
+     "intimidation"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "tactic": true,
+      "name": "Strike Hard!",
+      "act": "2",
+      "text": "You command an ally to attack. Signal a squadmate within the aura of your commander's banner. That ally immediately attempts a Strike as a reaction."
+     }
+    ]
+   },
+   {
+    "id": "wagon-master",
+    "name": "Wagon Master",
+    "text": "The one who has to get everyone across.",
+    "skill": [
+     "survival"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "tactic": true,
+      "name": "Defensive Retreat",
+      "act": "2",
+      "text": "You call for a careful retreat. Signal all squadmates within the aura of your banner; each can immediately Step up to three times as a free action. Each Step must take them farther away from at least one hostile creature they are observing and can only take them closer to a hostile creature if doing so is the only way for them to move toward safety (such as if they're surrounded)."
+     }
+    ]
+   }
+  ],
+  "tactics": [
+   {
+    "id": "alley-oop",
+    "name": "Alley-Oop",
+    "act": "1",
+    "kind": "expert",
+    "text": "Your team excels at sharing resources and delivering them exactly where they need to be. Signal a squadmate within the aura of your banner who is holding or wearing a consumable that can be activated as a single action. That squadmate can toss their consumable to any other squadmate within the aura of your banner as a free action, and the receiving squadmate can catch and activate the consumable as a reaction. If the receiving squadmate chooses not to catch the consumable or if they don't have a free hand to catch it with, it lands on the ground in their space.\n**Special** If the consumable is a piece of activated ammunition and the receiving squadmate is wielding a compatible weapon that takes 1 or fewer actions to reload, they can load the ammunition into their weapon as part of the reaction used to catch and activate it. The ammunition remains activated until the end of their next turn.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "buckle-cut-blitz",
+    "name": "Buckle-Cut Blitz",
+    "act": "2",
+    "kind": "expert",
+    "text": "Your squad dashes past enemies, slicing their boot laces and breaking their belt buckles. Signal up to two squadmates within the aura of your commander's banner; these squadmates can Stride up to their Speed as a reaction. Each enemy they are adjacent to at any point during this movement must attempt a Reflex save against your class DC or become Clumsy 1 for 1 round (Clumsy 2 on a critical failure).",
+    "src": "Battlecry!",
+    "traits": [
+     "brandish",
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "coordinating-maneuvers",
+    "name": "Coordinating Maneuvers",
+    "act": "1",
+    "kind": "mobility",
+    "text": "Your team works to slip enemies into a disadvantageous position. Signal one squadmate within the aura of your banner; that squadmate can immediately Step as a free action. If they end this movement next to an opponent, they can attempt to Reposition that target as a reaction.",
+    "src": "Battlecry!",
+    "traits": [
+     "brandish",
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "defensive-retreat",
+    "name": "Defensive Retreat",
+    "act": "2",
+    "kind": "mobility",
+    "text": "You call for a careful retreat. Signal all squadmates within the aura of your banner; each can immediately Step up to three times as a free action. Each Step must take them farther away from at least one hostile creature they are observing and can only take them closer to a hostile creature if doing so is the only way for them to move toward safety (such as if they're surrounded).",
+    "src": "Battlecry!",
+    "traits": [
+     "brandish",
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "demoralizing-charge",
+    "name": "Demoralizing Charge",
+    "act": "2",
+    "kind": "expert",
+    "text": "Your team's coordinated assault strikes fear into your enemies' hearts. Signal up to two squadmates within the aura of your commander's banner; as a free action, those squadmates can immediately Stride toward an enemy they are observing.\nIf they end this movement adjacent to an enemy, they can attempt to Strike that enemy as a reaction. For each of these Strikes that are successful, the target enemy must succeed at a Will save against your class DC or become Frightened 1 (Frightened 2 on a critical failure); this is an emotion, fear, and mental effect.\nIf both Strikes target the same enemy, that enemy attempts the save only once after the final attack and takes a –1 circumstance penalty to their Will save to resist this effect (this penalty increases to –2 if both Strikes are successful or to –3 if both Strikes are successful and either is a critical hit.)",
+    "src": "Battlecry!",
+    "traits": [
+     "brandish",
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "double-team",
+    "name": "Double Team",
+    "act": "2",
+    "kind": "offensive",
+    "text": "Your team works together to set an enemy up for a vicious attack. Signal one squadmate who has an opponent within their reach. That ally can Shove or Reposition an opponent as a free action. If their maneuver is successful and the target ends their movement adjacent to a different squadmate, the second squadmate can attempt a melee Strike against that target as a reaction.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "end-it",
+    "name": "End It!",
+    "act": "2",
+    "kind": "offensive",
+    "text": "**Requirements** You and your allies currently outnumber enemies on the battlefield, and you or a squadmate have reduced an enemy to 0 Hit Points since the start of your last turn.\nAt your proclamation that victory is already at hand, your allies march forward with an authoritative stomp, scattering your enemies in terror. Signal all squadmates within the aura of your banner; you and each ally can Step as a free action directly toward a hostile creature. Any hostile creatures within 10 feet of a squadmate after this movement must attempt a Will save against your class DC; on a failure they become Fleeing for 1 round, and on a critical failure they become fleeing for 1 round and Frightened 2. This is an emotion, fear, and mental effect.",
+    "src": "Battlecry!",
+    "traits": [
+     "brandish",
+     "commander",
+     "incapacitation",
+     "tactic"
+    ]
+   },
+   {
+    "id": "gather-to-me",
+    "name": "Gather to Me!",
+    "act": "1",
+    "kind": "mobility",
+    "text": "You signal your team to move into position together. Signal all squadmates; each can immediately Stride as a reaction, though each must end their movement inside your banner's aura, or as close to your banner's aura as their movement Speed allows.\nSquadmates can use Gather to Me! while Burrowing, Climbing, Flying, or Swimming instead of Striding if they have the corresponding movement type.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "mountaineering-training",
+    "name": "Mountaineering Training",
+    "act": "1",
+    "kind": "mobility",
+    "text": "Your instructions make it easier for you and your allies to scale dangerous surfaces. Signal all squadmates; until the end of your next turn, you and each ally gain a climb Speed of 20 feet.\n**Special** If you have this tactic prepared, you can use Warfare Lore in place of Athletics for checks you make to Climb.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "naval-training",
+    "name": "Naval Training",
+    "act": "1",
+    "kind": "mobility",
+    "text": "Your instructions make it easier for you and your allies to swim through dangerous waters. Signal all squadmates; until the end of your next turn, you and each ally gain a swim Speed of 20 feet.\n**Special** If you have this tactic prepared, you can use Warfare Lore in place of Athletics for checks you make to Swim.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "passage-of-lines",
+    "name": "Passage of Lines",
+    "act": "1",
+    "kind": "mobility",
+    "text": "You command your allies to regroup, allowing endangered units to fall back while rested units press the advantage. Signal all squadmates within the aura of your commander's banner; each can swap positions with another willing ally adjacent to them. An ally can't swap into a space it can't fit into, and if one of the allies occupies more squares than the other, the smaller ally can move into any part of the larger ally's space as long as the two remain adjacent after the swap.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "pincer-attack",
+    "name": "Pincer Attack",
+    "act": "1",
+    "kind": "offensive",
+    "text": "You call for an aggressive formation designed for exploiting enemies' vulnerabilities. Signal all squadmates; each can Step as a reaction. If any of your allies ends this movement adjacent to an opponent, that opponent is Off-Guard to melee attacks from you and all other squadmates who responded to Pincer Attack until the start of your next turn.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "protective-screen",
+    "name": "Protective Screen",
+    "act": "1",
+    "kind": "mobility",
+    "text": "You've trained your allies in a technique designed to protect war mages. Signal one squadmate; as a reaction, that squadmate Strides directly toward any other squadmate who is within the aura of your banner. If the first squadmate ends their movement adjacent to another squadmate, the second squadmate does not trigger reactions when casting spells or making ranged attacks until the end of their next turn or until they are no longer adjacent to the first squadmate, whichever comes first. If the first squadmate ends their movement adjacent to more than one other squadmate, the first squadmate must choose which of the adjacent squadmates gains this benefit.",
+    "src": "Battlecry!",
+    "traits": [
+     "brandish",
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "reload",
+    "name": "Reload!",
+    "act": "1",
+    "kind": "offensive",
+    "text": "Signal all squadmates. Each can reload as a reaction, as their own gun and class allow, so a gunslinger fills the whole gun.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "slip-and-sizzle",
+    "name": "Slip and Sizzle",
+    "act": "2",
+    "kind": "expert",
+    "text": "Your team executes a brutal technique designed to knock down an opponent and blast them with magical devastation. Signal up to two squadmates within the aura of your commander's banner; one of these squadmates must be adjacent to an opponent and the other must be capable of casting a spell that deals damage. The first squadmate can attempt to Trip the adjacent opponent as a reaction. If this Trip is successful, the second squadmate can cast a ranged spell that deals damage and takes 2 or fewer actions to cast. This spell is cast as a reaction and must either target the tripped opponent or include the tripped opponent in the spell's area.\nIf the second squadmate cast a spell using slots or Focus Points as part of this tactic, they are Slowed 1 until the end of their next turn and do not gain a reaction when they regain actions at the start of their next turn.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "strike-hard",
+    "name": "Strike Hard!",
+    "act": "2",
+    "kind": "offensive",
+    "text": "You command an ally to attack. Signal a squadmate within the aura of your commander's banner. That ally immediately attempts a Strike as a reaction.",
+    "src": "Battlecry!",
+    "traits": [
+     "brandish",
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "stupefying-raid",
+    "name": "Stupefying Raid",
+    "act": "2",
+    "kind": "expert",
+    "text": "Your team dashes about in a series of maneuvers that leave the enemy befuddled. Signal up to two squadmates within the aura of your commander's banner; these squadmates can Stride up to their Speed as a reaction. Each enemy they are adjacent to at any point during this movement must attempt a Will save against your class DC or become Stupefied 1 for 1 round (Stupefied 2 on a critical failure); this is a mental effect.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "tactical-takedown",
+    "name": "Tactical Takedown",
+    "act": "2",
+    "kind": "offensive",
+    "text": "You direct a coordinated maneuver that sends an enemy tumbling down. Signal up to two squadmates within the aura of your commander's banner. Each of those allies can Stride up to half their Speed as a reaction. If they both end this movement adjacent to an enemy, that enemy must succeed at a Reflex save against your class DC or fall Prone.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "take-the-high-ground",
+    "name": "Take the High Ground",
+    "act": "1",
+    "kind": "expert",
+    "text": "Your ally leaps to secure the high ground with a little help from the squad. Signal a squadmate within the aura of your commander's banner; as a free action, that squadmate can Stride directly toward any other squadmate you are both observing. If the first squadmate ends this movement adjacent to another squadmate, the first squadmate can immediately Leap up to 25 feet horizontally or 15 feet vertically as a reaction, boosted by the other squadmate. This distance increases to 40 feet horizontally or 25 feet vertically if you have legendary proficiency in Warfare Lore.",
+    "src": "Battlecry!",
+    "traits": [
+     "commander",
+     "tactic"
+    ]
+   },
+   {
+    "id": "the-bigger-they-are",
+    "name": "The Bigger They Are",
+    "act": "1",
+    "kind": "expert",
+    "text": "Regardless of your individual strengths, collectively your squad has the power to move mountains and topple giants. Signal a squadmate within the aura of your commander's banner. That squadmate can attempt to Reposition, Shove, or Trip a target within their reach. Each other squadmate who is adjacent to the original squadmate or the target can attempt to assist with the maneuver as a reaction\nFor each squadmate who assists in this way, the original squadmate increases the maximum size of creature they can target (for example, if a total of two squadmates participated in this maneuver, the initial squadmate could target a creature up to two sizes larger than them.) The original squadmate gains a circumstance bonus on their check to Reposition, Shove, or Trip equal to the number of additional squadmates who assisted in the maneuver (maximum +4).",
+    "src": "Battlecry!",
+    "traits": [
+     "brandish",
+     "commander",
+     "tactic"
+    ]
+   }
+  ],
+  "builds": []
  }
 ]

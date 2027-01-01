@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "date": "2027-01-01",
  "changes": [
   {
@@ -91,6 +91,12 @@
    "version": 4,
    "date": "2027-01-01",
    "note": "The Two-Gun is called the Drifter again.",
+   "ids": []
+  },
+  {
+   "version": 5,
+   "date": "2027-01-01",
+   "note": "The Commander joins the Fighter and the Gunslinger.",
    "ids": []
   }
  ]

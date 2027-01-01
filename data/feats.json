@@ -217,6 +217,22 @@
 }
 },
 {
+"id": "armored-regiment-training",
+"name": "Armored Regiment Training",
+"text": "You've trained for grueling marches in full battle kit. You treat heavy armor as being 1 Bulk lighter than it actually is, and you can rest normally while wearing armor of any type. In exploration mode, you and your allies use your normal Speeds without including your armors' Speed penalties to determine your travel Speed.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
+},
+{
 "id": "as-in-life-so-in-death",
 "name": "As in Life, So in Death",
 "text": "Specific memories of your old life are hard to hold onto, but you know things without remembering why. You gain the Adopted Ancestry feat. You can choose any ancestry, but it is likely to be one that matches both your skeleton heritage and who you were in life. As long as your body is completely covered by armor or clothing, you do not have to attempt Deception checks against a creature's Perception DC to successfully Impersonate yourself as a member of that ancestry. This is a non-magical disguise that doesn't protect against divination. This disguise doesn't provide any benefit against a creature actively attempting a Perception check against you.",
@@ -439,6 +455,19 @@
 "kind": "ancestry"
 },
 {
+"id": "call-the-range",
+"name": "Call the Range",
+"level": 1,
+"act": "1",
+"text": "Choose an enemy you can see. Until your next turn, you and your squadmates ignore the penalty for shooting at it in the second range increment.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Officer"
+},
+{
 "id": "canny-acumen",
 "name": "Canny Acumen",
 "text": "Your avoidance or observation is beyond the ken of most in your profession. Choose Fortitude saves, Reflex saves, Will saves, or Perception. You become an expert in your choice. At 17th level, you become a master in your choice.",
@@ -546,6 +575,7 @@
 ],
 "kind": "class",
 "cls": [
+"commander",
 "fighter"
 ]
 },
@@ -565,6 +595,22 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "commanders-companion",
+"name": "Commander's Companion",
+"text": "You gain the service of a young animal companion. You can affix your banner to your companion's saddle, barding, or a simple harness, determining the effects of your commander's banner and other abilities that use your banner from your companion's space, even if you are not currently riding your companion. A companion granted by this feat always counts as one of your squadmates and does not count against your maximum number of squadmates.\n**Special** When you use Command an Animal to command the companion granted by this feat, it gains a reaction it can only use in response to your tactics. This reaction is lost if it is not used by the end of your turn.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
 },
 {
 "id": "concealing-legerdemain",
@@ -660,6 +706,22 @@
 "kind": "class",
 "cls": [
 "gunslinger"
+]
+},
+{
+"id": "deceptive-tactics",
+"name": "Deceptive Tactics",
+"text": "**Requirements** You can prepare at least three tactics.\nYour training has taught you that the art of war is the art of deception. You can use your Warfare Lore modifier in place of your Deception modifier for Deception checks to Create A Diversion Skill=Warfare Lore or Feint Skill=Warfare Lore, and can use your proficiency rank in Warfare Lore instead of your proficiency rank in Deception to meet the prerequisites of feats that modify the Create a Diversion or Feint actions (such as Lengthy Diversion). You gain the Lengthy Diversion feat.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
 ]
 },
 {
@@ -967,7 +1029,7 @@
 {
 "id": "experienced-smuggler",
 "name": "Experienced Smuggler",
-"text": "You often smuggle things past the authorities. When the GM rolls your Stealth check to see if a passive observer notices a small item you've concealed, the GM uses the number rolled or 10—whichever is higher—as the result of your die roll, adding it to your Stealth modifier to determine your Stealth check result. If you're a master in Stealth, the GM uses the number rolled or 15, and if you're legendary in Stealth, you automatically succeed at hiding a small concealed item from passive observers. This provides no benefits when a creature attempts a Perception check while actively searching you for hidden items.\n**PFS Note** This feat allows you to Earn Income with Underworld Lore with tasks of your level -1 (instead of the normal level -2).",
+"text": "You often smuggle things past the authorities. When the GM rolls your Stealth check to see if a passive observer notices a small item you've concealed, the GM uses the number rolled or 10—whichever is higher—as the result of your die roll, adding it to your Stealth modifier to determine your Stealth check result. If you're a master in Stealth, the GM uses the number rolled or 15, and if you're legendary in Stealth, you automatically succeed at hiding a small concealed item from passive observers. This provides no benefits when a creature attempts a Perception check while actively searching you for hidden items.",
 "src": "Player Core",
 "lic": "ORC",
 "level": 1,
@@ -1268,6 +1330,19 @@
 "fx": {
 "slot": "general"
 }
+},
+{
+"id": "get-up-or-get-left",
+"name": "Get Up or Get Left",
+"level": 1,
+"act": "1",
+"text": "One squadmate can use a reaction to Stand without triggering reactions, or to lower their frightened value by 1.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Gang Boss"
 },
 {
 "id": "glean-contents",
@@ -1774,6 +1849,19 @@
 "kind": "ancestry"
 },
 {
+"id": "mind-your-step",
+"name": "Mind Your Step",
+"level": 1,
+"act": "Passive",
+"text": "When your squad crosses trapped ground at full Speed, you can attempt one check for everyone, with a +2 circumstance bonus. If you fail, you’re the one who steps in something.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Wagon Master"
+},
+{
 "id": "monstrous-peacemaker",
 "name": "Monstrous Peacemaker",
 "text": "Your dual human and orc nature has given you a unique perspective, allowing you to bridge the gap between humans and the many intelligent creatures in the world that humans consider monsters. You gain a +1 circumstance bonus to Diplomacy checks against non-humanoid intelligent creatures and against humanoids that are marginalized in human society (at the GM's discretion, but typically at least including giants, goblins, kobolds, and orcs). You also gain this bonus on Perception checks to Sense the Motives of such creatures.",
@@ -1942,6 +2030,27 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "officers-medical-training",
+"name": "Officer's Medical Training",
+"text": "**Requirements** You can prepare at least three tactics.\nYou received formal training in battlefield triage and wound treatment. You are trained in Medicine and can use your Intelligence modifier in place of your Wisdom modifier for Medicine checks. If you are already trained in Medicine, you instead become trained in another skill of your choosing. You gain the Battle Medicine feat.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"commander"
+],
+"fx": {
+"skills": [
+"medicine"
+]
+},
+"kind": "class",
+"cls": [
+"commander"
+]
 },
 {
 "id": "one-each",
@@ -2145,6 +2254,24 @@
 ],
 "src": "Three Red Moons",
 "suits": "Brawler"
+},
+{
+"id": "plant-banner",
+"name": "Plant Banner",
+"text": "You plant your banner to inspire your allies to hold the line. Plant your banner in a corner of your square. Each ally within a 30-foot burst centered on your banner immediately gains 4 temporary Hit Points, plus an additional 4 temporary Hit Points at 4th level and every 4 levels thereafter. These temporary Hit Points last for 1 round; each time an ally starts their turn within the burst, their temporary Hit Points are renewed for another round.\nWhile your banner is planted, you must signal your tactics abilities using only auditory signals. If your banner is attached to a weapon, you cannot wield that weapon while your banner is planted. While your banner is planted, any effects that normally happen in an emanation around your banner instead happen in a burst that is 10 feet larger (so a 30-foot emanation becomes a 40-foot burst). The weapon or pole your banner is attached to gains an amount of additional Hardness equal to your level + your Intelligence modifier.\nYou can use this action again while adjacent to your banner to retrieve it. An enemy adjacent to the square you planted your banner in can remove your banner as an Interact action, ending this effect and preventing you and your allies from gaining any of your banner's other benefits until you have successfully retrieved it.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 1,
+"act": "1",
+"traits": [
+"commander",
+"manipulate"
+],
+"kind": "class",
+"cls": [
+"commander"
+],
+"change": "Needs a flag or guidon, not a bugle"
 },
 {
 "id": "play-dead",
@@ -3276,6 +3403,22 @@
 }
 },
 {
+"id": "adaptive-stratagem",
+"name": "Adaptive Stratagem",
+"text": "**Trigger** You roll initiative.\nYour constant training and strong bond with your allies allow you to change tactics on the fly. Replace one of your prepared expert, mobility, or offensive tactics with another tactic in your folio.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 2,
+"act": "Free",
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
+},
+{
 "id": "armored-stealth",
 "name": "Armored Stealth",
 "text": "You have learned techniques to adjust and modify your armor and movements to reduce the noise you make.\nWhen you wear non-noisy armor with which you are trained, your penalty to Stealth checks is reduced by 1 (to a minimum penalty of 0). If you're a master in Stealth, reduce the penalty by 2, and if you're legendary, reduce the penalty by 3.\nIf your armor has the noisy trait, instead of reducing the penalty to Stealth checks, you ignore the effects of the noisy trait, enabling you to remove the penalty with a sufficient Strength score as normal.",
@@ -3528,6 +3671,23 @@
 ]
 },
 {
+"id": "defensive-swap",
+"name": "Defensive Swap",
+"text": "**Trigger** You or an adjacent willing ally are the target of an attack.\nYou and your allies work together selflessly to protect each other from harm. You and the required ally immediately swap positions with each other, and whichever of you was not the target of the triggering attack becomes the target instead.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 2,
+"act": "Reaction",
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+],
+"change": "Also works when Dead to Rights is about to hit. Whoever steps in takes the damage and the Wound"
+},
+{
 "id": "discreet-inquiry",
 "name": "Discreet Inquiry",
 "text": "You are subtle in your efforts to learn the things you need to know.\nWhen Gather Information, you can hide the true subject of your inquiry among other topics of little interest to you without increasing the difficulty of the check or taking more time to Gather Information.\nAnyone trying to Gather Information to determine if someone else was asking around about the topic in question must exceed your Deception DC or the normal DC to Gather Information about your inquiries, whichever is higher, or else they don't learn of your efforts.",
@@ -3681,6 +3841,19 @@
 ]
 },
 {
+"id": "fire-by-turns",
+"name": "Fire by Turns",
+"level": 2,
+"act": "1",
+"text": "One squadmate can use a reaction to Take Cover. Another can use a reaction to reload or clear a jam.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Officer"
+},
+{
 "id": "glad-hand",
 "name": "Glad-Hand",
 "text": "First impressions are your strong suit. When you meet someone in a casual or social situation, you can immediately attempt a Diplomacy check to Make an Impression on that creature rather than needing to converse for 1 minute. If you fail, you can engage in 1 minute of conversation and attempt a new check at the end of that time rather than accepting the failure or critical failure result.",
@@ -3696,6 +3869,23 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "guiding-shot",
+"name": "Guiding Shot",
+"text": "**Requirements** You are wielding a ranged weapon.\nYour ranged attack helps guide your allies into striking your enemy's weak point. Attempt a Strike with the required weapon. If the Strike hits, the next creature other than you to attack the same target before the start of your next turn gains a +1 circumstance bonus to their roll, or a +2 circumstance bonus if your Strike was a critical hit.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"traits": [
+"commander",
+"flourish"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
 },
 {
 "id": "intimidating-prowess",
@@ -3882,6 +4072,19 @@
 "suits": "Ironclad"
 },
 {
+"id": "make-an-example",
+"name": "Make an Example",
+"level": 2,
+"act": "Reaction",
+"text": "When you or a squadmate drops an enemy, attempt to Demoralize another enemy within 30 feet that saw it.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Gang Boss"
+},
+{
 "id": "muzzle-flash",
 "name": "Muzzle Flash",
 "level": 2,
@@ -4018,6 +4221,22 @@
 "kind": "skill"
 },
 {
+"id": "rapid-assessment",
+"name": "Rapid Assessment",
+"text": "**Trigger** You roll initiative.\nYou quickly evaluate your enemies. Attempt a check to Recall Knowledge against one creature you are observing.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 2,
+"act": "Free",
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
+},
+{
 "id": "rapid-mantel",
 "name": "Rapid Mantel",
 "text": "You easily pull yourself onto ledges. When you Grab an Edge, you can pull yourself onto that surface and stand. You can use Athletics instead of a Reflex save to Grab an Edge. If you Climb or Leap to within 5 feet beneath the top of an edge, you can pull yourself onto the surface and stand as part of that action.",
@@ -4116,6 +4335,36 @@
 "suits": "Brawler"
 },
 {
+"id": "scatter",
+"name": "Scatter!",
+"level": 2,
+"act": "Reaction, once per fight",
+"text": "When an enemy names a squadmate for Dead to Rights or lights an explosive, one squadmate can Stride up to half their Speed.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Wagon Master"
+},
+{
+"id": "set-up-strike",
+"name": "Set-Up Strike",
+"text": "Your attack makes it difficult for your enemy to defend themselves against your allies' attacks. Attempt a Strike against an enemy. If the Strike is successful, the target is Off-Guard against the next attack that one of your allies attempts against it before the start of your next turn.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"traits": [
+"commander",
+"flourish"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
+},
+{
 "id": "shadow-mark",
 "name": "Shadow Mark",
 "text": "You have learned special tricks that help you follow individuals without them noticing you.\nWhen you attempt a Stealth check to Avoid Notice while following a specific target, the target takes a -2 circumstance penalty to their Perception DC. If you have master proficiency in Stealth, the penalty is -3 or -4 if you're legendary.\nIf you start an encounter with the target while shadowing them, the target takes this penalty to their initiative roll and to their Perception DC to determine if they notice you, as normal for Sneak.",
@@ -4165,6 +4414,25 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "tactical-expansion",
+"name": "Tactical Expansion",
+"text": "Your folio is filled with tactics and techniques you've devised based on study and experience. Add two additional tactics you qualify for to your folio.\n**Special** You can take this feat multiple times, adding two new tactics to your folio each time.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+],
+"fx": {
+"tactics": 2
+}
 },
 {
 "id": "tattoo-artist",
@@ -4514,6 +4782,46 @@
 ]
 },
 {
+"id": "banner-twirl",
+"name": "Banner Twirl",
+"text": "You spin your banner in an elaborate pattern that your enemies find inscrutable. You and any ally adjacent to you have Concealment from ranged attacks until the start of your next turn.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 4,
+"act": "1",
+"traits": [
+"brandish",
+"commander",
+"manipulate"
+],
+"kind": "class",
+"cls": [
+"commander"
+],
+"change": "Needs a flag or guidon, not a bugle"
+},
+{
+"id": "banners-inspiration",
+"name": "Banner's Inspiration",
+"text": "You wave your banner, inspiring allies to throw off the shackles of fear. Each ally currently benefiting from your commander's banner reduces their Frightened condition by 1 and can immediately attempt a new saving throw against any one mental effect currently affecting them. Regardless of the result, any ally that attempts this save is temporarily immune to Banner's Inspiration for 10 minutes.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 4,
+"act": "1",
+"traits": [
+"brandish",
+"commander",
+"emotion",
+"flourish",
+"mental",
+"visual"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
+},
+{
 "id": "barreling-charge",
 "name": "Barreling Charge",
 "text": "You rush forward, moving enemies aside to reach your foe. You Stride, attempting to move through your enemies' spaces. Roll an Athletics check and compare the result to the Fortitude DC of each creature whose space you attempt to move through during your Stride, moving through its space on a success but ending your movement before entering its space on a failure. You can then Strike, regardless of how your Stride ended. You can use Barreling Charge to Burrow, Climb, Fly, or Swim instead of Stride if you have the corresponding movement type.",
@@ -4576,6 +4884,32 @@
 "src": "Three Red Moons"
 },
 {
+"id": "cover-the-retreat",
+"name": "Cover the Retreat",
+"level": 4,
+"act": "1",
+"text": "Choose a squadmate with a loaded gun. Until your next turn, they can use a reaction to Strike the first enemy who moves closer to any of you.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Officer"
+},
+{
+"id": "distract-him",
+"name": "Distract Him",
+"level": 4,
+"act": "1",
+"text": "Attempt to Feint against an enemy within 30 feet. If you succeed, it’s off-guard against the next attack a squadmate makes before your next turn, and not against yours.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Gang Boss"
+},
+{
 "id": "double-shot",
 "name": "Double Shot",
 "text": "**Requirements** You are wielding a ranged weapon with reload 0.\nYou shoot twice in blindingly fast succession. Make two Strikes, each against a separate target and with a –2 penalty. Both attacks count toward your multiple attack penalty, but the penalty doesn't increase until after you've made both of them.",
@@ -4622,6 +4956,19 @@
 ],
 "src": "Three Red Moons",
 "suits": "Desperado"
+},
+{
+"id": "get-him-out",
+"name": "Get Him Out",
+"level": 4,
+"act": "1",
+"text": "A squadmate next to a downed or trapped ally can use a reaction to stop the bleeding, or to free them from the trap.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Wagon Master"
 },
 {
 "id": "haft-striker-stance",
@@ -4720,6 +5067,25 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "observational-analysis",
+"name": "Observational Analysis",
+"text": "You are able to rapidly discern relevant details about your opponents in the heat of combat. When you use Combat Assessment against a target that you or an ally has targeted with a Strike or spell since the start of your last turn, you get a +2 circumstance bonus to the Recall Knowledge check (+4 if the Strike from Combat Assessment is a critical hit.)",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"Combat Assessment"
+],
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
 ]
 },
 {
@@ -4916,6 +5282,23 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "unsteadying-strike",
+"name": "Unsteadying Strike",
+"text": "Your attack makes your opponent more susceptible to follow-up maneuvers from your allies. Make a melee Strike against an enemy within your reach. If the Strike is successful, the enemy takes a –2 circumstance penalty to their Fortitude DC to resist being Grappled, Repositioned, or Shoved and a –2 circumstance penalty to their Reflex DC to resist being Disarmed. Both penalties last until the start of your next turn.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 4,
+"act": "1",
+"traits": [
+"commander",
+"flourish"
+],
+"kind": "class",
+"cls": [
+"commander"
 ]
 },
 {
@@ -5629,6 +6012,25 @@
 ]
 },
 {
+"id": "battle-tested-companion",
+"name": "Battle-Tested Companion",
+"text": "Your companion is a tried and tested ally of unshakable reliability. The companion you gained with Commander's Companion is now a mature animal companion. While your banner is affixed to this companion, the banner's aura is 10 feet greater than it normally is (typically this means the banner's 30-foot aura becomes a 40-foot aura).",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"prereq": [
+"Commander's Companion"
+],
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
+},
+{
 "id": "beat-him-to-it",
 "name": "Beat Him to It",
 "level": 6,
@@ -5671,6 +6073,52 @@
 "gunslinger"
 ],
 "change": "Can also stop a downed ally from bleeding out, with no check"
+},
+{
+"id": "circle-the-wagons",
+"name": "Circle the Wagons",
+"level": 6,
+"act": "2",
+"text": "Each squadmate can use a reaction to Stride up to half their Speed. Until your next turn, anyone who ends up next to another squadmate has lesser cover and can’t be flanked. This cover doesn’t stop Dead to Rights.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Wagon Master"
+},
+{
+"id": "claim-the-field",
+"name": "Claim the Field",
+"text": "**Requirements** Your banner is attached to a thrown weapon.\nYou hurl your banner forward with precision, claiming the battlefield for yourself and your allies. You Plant the Banner, but you can place it at any corner within the required weapon's first range increment, rather than the corner of your square. The calculated confidence of this brash maneuver unnerves your enemies; any enemy who attempts to damage or remove your banner while it is planted in this way must succeed at a Will save against your class DC or the attempt fails. On a critical failure, the enemy is Fleeing for 1 round. This is an incapacitation and mental effect.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"prereq": [
+"Plant Banner"
+],
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+],
+"change": "Needs a flag or guidon, not a bugle"
+},
+{
+"id": "concentrate-fire",
+"name": "Concentrate Fire",
+"level": 6,
+"act": "1",
+"text": "Choose an enemy. Until your next turn, each squadmate who hits it after another squadmate already has deals 2 extra damage.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Officer"
 },
 {
 "id": "crossfire",
@@ -5757,6 +6205,25 @@
 "retired": true
 },
 {
+"id": "efficient-preparation",
+"name": "Efficient Preparation",
+"text": "You've developed techniques for drilling your allies on multiple tactics in a succinct and efficient manner. Increase the number of tactics you can have prepared by 1.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+],
+"fx": {
+"prepare": 1
+}
+},
+{
 "id": "furious-focus",
 "name": "Furious Focus",
 "text": "You've learned to maintain your balance even when swinging furiously. When you make a Vicious Swing with a melee weapon you're wielding in two hands, it counts as one attack toward your multiple attack penalty instead of two.",
@@ -5831,6 +6298,19 @@
 "change": "Four times per day, one action turns an ordinary round in your hand into any special round except a named one. Making bombs works as printed"
 },
 {
+"id": "nobody-leaves",
+"name": "Nobody Leaves",
+"level": 6,
+"act": "Reaction",
+"text": "When an enemy moves out of a squadmate’s reach, that squadmate can make a melee Strike against it without using a reaction of their own.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Gang Boss"
+},
+{
 "id": "one-good-shot",
 "name": "One Good Shot",
 "level": 6,
@@ -5901,6 +6381,28 @@
 "kind": "class",
 "cls": [
 "gunslinger"
+]
+},
+{
+"id": "reactive-strike",
+"name": "Reactive Strike",
+"text": "**Trigger** A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using.\nYou swat a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Reaction",
+"traits": [
+"barbarian",
+"champion",
+"commander",
+"exemplar",
+"guardian",
+"magus",
+"swashbuckler"
+],
+"kind": "class",
+"cls": [
+"commander"
 ]
 },
 {
@@ -6684,6 +7186,26 @@
 ]
 },
 {
+"id": "defiant-banner",
+"name": "Defiant Banner",
+"text": "You vigorously wave your banner to remind yourself and your allies that you can and must endure. You and all allies within the aura of your commander's banner when you use this action gain resistance to bludgeoning, piercing, and slashing damage equal to your Intelligence modifier until the start of your next turn.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"traits": [
+"brandish",
+"commander",
+"flourish",
+"manipulate",
+"visual"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
+},
+{
 "id": "disorienting-opening",
 "name": "Disorienting Opening",
 "text": "You use your foes' openings to expose even greater weaknesses. When you hit a creature as part of a Reactive Strike, that creature becomes Off-Guard until the start of your next turn.",
@@ -6720,6 +7242,19 @@
 "cls": [
 "fighter"
 ]
+},
+{
+"id": "easy-stages",
+"name": "Easy Stages",
+"level": 8,
+"act": "Passive",
+"text": "Each full week your group spends on the road takes one extra day off the healing time of every squadmate’s treated Wounds.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Wagon Master"
 },
 {
 "id": "felling-strike",
@@ -6883,6 +7418,38 @@
 ]
 },
 {
+"id": "not-again",
+"name": "Not Again",
+"level": 8,
+"act": "Reaction, once per day",
+"text": "When an enemy’s critical hit would give a squadmate a Wound, shout a warning. They take the damage but not the Wound.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Officer"
+},
+{
+"id": "officers-education",
+"name": "Officer's Education",
+"text": "You know that a broad knowledge base is critical for a competent commander. You become trained in two skills you are not already trained in, become an expert in one skill you are currently trained in, learn one common language you do not already know, and gain any one general feat that you meet the prerequisites for.\n**Special** You can take this feat twice, gaining its benefits each time.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+],
+"fx": {
+"train": 2
+}
+},
+{
 "id": "old-injuries",
 "name": "Old Injuries",
 "level": 8,
@@ -6894,6 +7461,19 @@
 ],
 "src": "Three Red Moons",
 "suits": "Brawler"
+},
+{
+"id": "out-of-your-share",
+"name": "Out of Your Share",
+"level": 8,
+"act": "Free, once per fight",
+"text": "When a squadmate misses with a Strike you ordered, they can lose Hit Points equal to their level and roll it again.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Gang Boss"
 },
 {
 "id": "positioning-assault",
@@ -6910,6 +7490,27 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "rallying-banner",
+"name": "Rallying Banner",
+"text": "**Frequency** once per 10 minutes\nYour banner waves high, reminding your allies that the fight can still be won. You restore 4d6 Hit Points to each ally within the aura of your commander's banner. This healing increases by an additional 1d6 at 10th level and every 2 levels thereafter.\nSince this healing relies on drawing from your allies' morale and adrenaline, the healing it grants is halved when used outside of combat.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"traits": [
+"brandish",
+"commander",
+"emotion",
+"healing",
+"mental",
+"visual"
+],
+"kind": "class",
+"cls": [
+"commander"
 ]
 },
 {
@@ -7020,6 +7621,25 @@
 ],
 "src": "Three Red Moons",
 "suits": "Sniper"
+},
+{
+"id": "unrivaled-analysis",
+"name": "Unrivaled Analysis",
+"text": "Your experience allows you to derive even more information about your opponents from a mere glance. When you use Rapid Assessment, you can attempt up to four checks to Recall Knowledge about creatures you are observing.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"Rapid Assessment"
+],
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
 },
 {
 "id": "walking-fire",
@@ -7726,6 +8346,25 @@
 ]
 },
 {
+"id": "battle-hardened-companion",
+"name": "Battle-Hardened Companion",
+"text": "Accompanying you across countless battlefields has allowed your companion to unleash its full potential. The companion you gained with Commander's Companion is now a nimble or savage animal companion.\nYour animal companion is more readily responsive to your will. During an encounter, even if you don't use the Command an Animal action, your animal companion can still use 1 action that round on your turn to Stride or Strike. If it does, it also gains a reaction it can use to respond to your tactics, but that's all the actions it gets that round—you can't Command it later.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"Battle-Tested Companion"
+],
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
+},
+{
 "id": "called-shot",
 "name": "Called Shot",
 "text": "You target a specific area of your foe's anatomy to debilitating effect. Declare a part of your foe's anatomy to target and make a ranged weapon Strike. If you hit and deal damage, the target takes one of the following effects, based on the body part you targeted. The GM should use the stated effects as a guideline when attacking creatures with stranger anatomy-for instance, applying the \"arms\" effect to a creature's tentacles if those are what the creature uses to attack.\n• **Arms** The target is Enfeebled 2 until the end of your next turn. On a critical hit, it's also Enfeebled 1 for 1 minute.\n• **Head** The target is Stupefied 2 until the end of your next turn. On a critical hit, it's also Stupefied 1 for 1 minute.\n• **Legs** The target takes a –10-foot status penalty to its Speeds until the end of your next turn. On a critical hit, it also takes a –5-foot penalty to its Speeds for 1 minute.\n• **Wings** If the target is flying using its wings, it immediately falls 20 feet, or 40 feet on a critical hit. The fall is gradual enough that if the target hits the ground, it takes no damage from the fall.",
@@ -7889,6 +8528,38 @@
 ]
 },
 {
+"id": "drilled-reflexes",
+"name": "Drilled Reflexes",
+"text": "You leave a lasting impression on your squadmates that makes them particularly adept at following your commands. When you use your Drilled Reactions ability, you can give an extra reaction to up to two allies instead of only one.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"drilled reactions"
+],
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
+]
+},
+{
+"id": "everyone-gets-across",
+"name": "Everyone Gets Across",
+"level": 10,
+"act": "3, once per day",
+"text": "Each squadmate who can hear you can Stride up to twice their Speed without triggering reactions, and take an adjacent downed ally with them.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Wagon Master"
+},
+{
 "id": "fearsome-brute",
 "name": "Fearsome Brute",
 "text": "Fear makes your foes weak and more vulnerable to your attacks. You gain a circumstance bonus to damage rolls for Strikes against Frightened creatures. The bonus is equal to double the target's frightened value.\nIf you're a master in Intimidation, increase the bonus to triple the target's frightened value.",
@@ -7941,6 +8612,19 @@
 "cls": [
 "fighter"
 ]
+},
+{
+"id": "last-order",
+"name": "Last Order",
+"level": 10,
+"act": "Reaction",
+"text": "When you reach 0 Hit Points, use one of your prepared tactics without spending actions.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Officer"
 },
 {
 "id": "nobody-moves",
@@ -8005,6 +8689,19 @@
 ]
 },
 {
+"id": "price-on-his-head",
+"name": "Price on His Head",
+"level": 10,
+"act": "1, once per day",
+"text": "Name one enemy. Until the fight ends, whichever squadmate drops it gains a Hero Point.",
+"kind": "class",
+"cls": [
+"commander"
+],
+"src": "Three Red Moons",
+"suits": "Gang Boss"
+},
+{
 "id": "rebounding-assault",
 "name": "Rebounding Assault",
 "text": "**Requirements** You're wielding a loaded firearm or loaded crossbow in one hand and a bludgeoning or slashing melee weapon in the other.\nYou hurl your melee weapon at an opponent, then fire a bullet into the weapon's hilt, making it bounce back to your grasp. Make a thrown ranged Strike with the melee weapon, then a ranged Strike with your firearm. This counts as two attacks for your multiple attack penalty, but you don't apply the penalty until after you've completed both attacks. If the melee weapon doesn't already have the thrown trait, it gains the thrown 10 feet trait during a Rebounding Assault.\nIf both attacks are successful, the bolt or bullet hits the thrown melee weapon instead of your target, adding its force into one attack. Combine the damage from both Strikes, using the thrown weapon's damage type, and add an additional 1d6 precision damage. The impact sends the melee weapon rebounding off the target and back to your hand.\nIn any circumstance other than both attacks hitting, carry out the individual Strikes normally. The thrown weapon doesn't rebound and remains in the target's space as normal for thrown weapons.",
@@ -8038,6 +8735,26 @@
 ]
 },
 {
+"id": "standard-bearers-sacrifice",
+"name": "Standard-Bearer's Sacrifice",
+"text": "**Trigger** An opponent targets an ally with a ranged attack, you are observing both of them, and you are also in range of the attack.\n**Requirements** You are holding or wielding your banner.\nSeeing an enemy take aim at your ally, you bravely flourish your banner to redirect their attention to you. The triggering opponent must attempt a Will save against your class DC.\n**Success** The opponent completes its attack against your ally.\n**Failure** The opponent targets you with the triggering attack instead.\n**Critical Failure** As failure, and you gain a +2 circumstance bonus to your AC against the triggering attack.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 10,
+"act": "Reaction",
+"traits": [
+"brandish",
+"commander",
+"manipulate",
+"visual"
+],
+"kind": "class",
+"cls": [
+"commander"
+],
+"change": "Also works when a shot from Dead to Rights is about to hit. If the enemy fails its save, you take the damage and the Wound"
+},
+{
 "id": "steady-fire",
 "name": "Steady Fire",
 "level": 10,
@@ -8064,6 +8781,25 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "targeting-strike",
+"name": "Targeting Strike",
+"text": "Your attack creates an opening in your target's defenses for your allies to capitalize on. When you successfully damage an opponent with either Guiding Shot or Set-Up Strike, the next creature other than you to attack the same target before the start of your next turn deals an amount of additional precision damage equal to your Intelligence modifier.",
+"src": "Battlecry!",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"Guiding Shot or Set-Up Strike"
+],
+"traits": [
+"commander"
+],
+"kind": "class",
+"cls": [
+"commander"
 ]
 },
 {
