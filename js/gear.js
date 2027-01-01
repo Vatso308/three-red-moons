@@ -1,9 +1,9 @@
 // The gear editor, the sheet's Inventory tab.
-import * as E from './engine.js?v=1798822455';
-import { h, modal, closeModal, drawer, closeDrawer, sure } from './dom.js?v=1798822455';
-import { icon } from './icons.js?v=1798822455';
-import { pick, search, badge } from './pick.js?v=1798822455';
-import { note } from './marks.js?v=1798822455';
+import * as E from './engine.js?v=1798822771';
+import { h, modal, closeModal, drawer, closeDrawer, sure } from './dom.js?v=1798822771';
+import { icon } from './icons.js?v=1798822771';
+import { pick, search, badge } from './pick.js?v=1798822771';
+import { note } from './marks.js?v=1798822771';
 
 const TYPES = [['gun', 'Guns'], ['round', 'Ammunition'], ['melee', 'Melee weapons'], ['bow', 'Bows'], ['explosive', 'Explosives'], ['armor', 'Armor'], ['gear', 'Other gear']];
 const KIND = { handgun: 'Handgun', rifle: 'Rifle', shotgun: 'Shotgun', special: 'Special' };
@@ -31,7 +31,7 @@ export function inventory(ctx, c, save) {
   const take = (ref, b) => { const same = c.items.find((i) => i.ref === ref && !i.mods && !i.fit && !i.work && !i.found && i.price == null); if (same && ['round', 'explosive', 'gear'].includes(b.t)) same.qty++; else c.items.push({ uid: E.newId(), ref, qty: 1, ...(b.t === 'gun' ? { loaded: b.shots } : {}), ...(b.t === 'armor' && !c.items.some((i) => i.worn) ? { worn: true } : {}) }); save(); };
   const addItem = () => pick({ title: 'Add Item', what: 'Item', rows: [...R.item.entries()].map(([ref, b]) => ({ id: ref, b, name: b.name, text: [b.kind, b.group, ...(b.traits || [])].join(' '), tags: [b.ask ? badge('Ask GM', 'uncommon') : null, priceText(b.price)].filter(Boolean), detail: () => itemText(R, b) })), tabs: TYPES.map(([t, n]) => [n, (r) => r.b.t === t]), onPick: (ref, r) => take(ref, r.b) });
   const addCustom = () => { const f = { name: '', gp: '', note: '' }; modal('Something else', () => [
-    h('label', null, 'What is it?', h('input', { type: 'text', maxlength: 120, oninput: (e) => { f.name = e.target.value; } })), h('label', null, 'Price in gp', h('input', { type: 'number', min: 0, step: '0.01', oninput: (e) => { f.gp = e.target.value; } })),
+    h('label', null, 'What is it?', h('input', { type: 'text', maxlength: 120, oninput: (e) => { f.name = e.target.value; } })), h('label', null, 'Price in dollars', h('input', { type: 'number', min: 0, step: '0.01', oninput: (e) => { f.gp = e.target.value; } })),
     h('label', null, 'What does it do?', h('textarea', { rows: 3, oninput: (e) => { f.note = e.target.value; } })), h('p', { class: 'small dim' }, 'Your GM sees a note about anything that isn’t in the rules.'),
     h('button', { type: 'button', class: 'btn', onclick: () => { if (!f.name.trim()) return; c.items.push({ uid: E.newId(), ref: '', name: f.name.trim(), qty: 1, price: Math.max(0, Math.round((+f.gp || 0) * 100)), ...(f.note ? { note: f.note } : {}) }); save(); closeModal(); } }, 'Add it')]); };
 
@@ -47,13 +47,13 @@ export function inventory(ctx, c, save) {
       armor || clothes ? [h('h3', null, 'Workmanship'), h('select', { 'aria-label': 'Workmanship', onchange: (e) => { if (e.target.value) it.work = e.target.value; else delete it.work; s(); } }, h('option', { value: '' }, 'Ordinary'), R.armory.workmanship.map((x) => h('option', { value: x.id, selected: it.work === x.id }, `${x.name}, level ${x.level}: ${x.text}`)))] : null,
       weapon ? [h('h3', null, 'Rune'), h('select', { 'aria-label': 'Rune', onchange: (e) => { if (e.target.value) it.rune = e.target.value; else delete it.rune; s(); } }, h('option', { value: '' }, 'None'), R.armory.runes.map((x) => h('option', { value: x.id, selected: it.rune === x.id }, `${x.name}: ${x.text}`)))] : null,
       h('h3', null, 'Record'), h('label', null, 'Name', h('input', { type: 'text', maxlength: 120, value: it.name || '', placeholder: E.itemName(R, it), onchange: (e) => { const v = e.target.value.trim(); if (v) it.name = v; else if (it.ref) delete it.name; s(); } })),
-      h('label', null, 'Price paid, in gp', h('input', { type: 'number', min: 0, step: '0.01', value: it.price != null ? it.price / 100 : '', placeholder: b && b.price != null ? String(b.price / 100) : 'not set', onchange: (e) => { if (e.target.value === '') delete it.price; else it.price = Math.max(0, Math.round(+e.target.value * 100)); s(); } })),
+      h('label', null, 'Price paid, in dollars', h('input', { type: 'number', min: 0, step: '0.01', value: it.price != null ? it.price / 100 : '', placeholder: b && b.price != null ? String(b.price / 100) : 'not set', onchange: (e) => { if (e.target.value === '') delete it.price; else it.price = Math.max(0, Math.round(+e.target.value * 100)); s(); } })),
       h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: !!it.found, onchange: (e) => { if (e.target.checked) it.found = true; else delete it.found; s(); } }), h('span', null, 'Found or given, so it cost nothing')),
       h('label', null, 'Notes', h('textarea', { rows: 2, onchange: (e) => { if (e.target.value) it.note = e.target.value; else delete it.note; s(); } }, it.note || '')), sure('Remove item', 'Press again to remove', () => { c.items = c.items.filter((i) => i !== it); closeDrawer(); save(); })]; });
   };
   const money = () => { let v = ''; const go = (sign) => { const n = Math.round(Math.abs(+v || 0) * 100); if (n) { c.earned += sign * n; save(); } closeModal(); };
     modal('Money', () => [h('dl', { class: 'facts one' }, [['Started with', c.start.money], ['Since then', c.earned], ['Spent on gear', -w.spent]].map(([a, n]) => h('div', null, h('dt', null, a), h('dd', null, (n < 0 ? '–' : '') + E.money(Math.abs(n))))), h('div', { class: 'sum' }, h('dt', null, 'Purse'), h('dd', null, (w.left < 0 ? '–' : '') + E.money(Math.abs(w.left))))),
-      h('label', null, 'Amount in gp', h('input', { type: 'number', min: 0, step: '0.01', oninput: (e) => { v = e.target.value; } })), h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => go(1) }, 'Add'), h('button', { type: 'button', class: 'plain', onclick: () => go(-1) }, 'Take'))]); };
+      h('label', null, 'Amount in dollars', h('input', { type: 'number', min: 0, step: '0.01', oninput: (e) => { v = e.target.value; } })), h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => go(1) }, 'Add'), h('button', { type: 'button', class: 'plain', onclick: () => go(-1) }, 'Take'))]); };
   const wear = (it, b) => { if (it.worn) delete it.worn; else { if (b.t === 'armor') c.items.forEach((i) => { if ((E.baseItem(R, i) || {}).t === 'armor') delete i.worn; }); it.worn = true; } save(); };
   const row = (it) => {
     const b = E.baseItem(R, it), p = E.itemPrice(R, it), mine = all.filter((x) => x.at === 'item-' + it.uid), bad = mine.some((x) => x.sev === 'illegal'), wearable = b && (b.t === 'armor' || it.ref.startsWith('gear:clothing')), nm = E.itemName(R, it);

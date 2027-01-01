@@ -1,13 +1,13 @@
-import * as E from './engine.js?v=1798822455';
-import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js?v=1798822455';
-import { makeStore } from './store.js?v=1798822455';
-import { icon } from './icons.js?v=1798822455';
-import { search } from './pick.js?v=1798822455';
-import { builder, STEPS, portrait } from './builder.js?v=1798822455';
-import { card } from './card.js?v=1798822455';
-import { sheet } from './sheet.js?v=1798822455';
-import { gmPage, addToParty } from './gm.js?v=1798822455';
-const BUILD = 1798822455;
+import * as E from './engine.js?v=1798822771';
+import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js?v=1798822771';
+import { makeStore } from './store.js?v=1798822771';
+import { icon } from './icons.js?v=1798822771';
+import { search } from './pick.js?v=1798822771';
+import { builder, STEPS, portrait } from './builder.js?v=1798822771';
+import { card } from './card.js?v=1798822771';
+import { sheet } from './sheet.js?v=1798822771';
+import { gmPage, addToParty } from './gm.js?v=1798822771';
+const BUILD = 1798822771;
 
 const FILES = ['version', 'races', 'backgrounds', 'classes', 'feats', 'armory', 'rules', 'actions'];
 const base = () => location.origin + location.pathname;
@@ -34,7 +34,7 @@ async function main() {
     const open = new Set([...document.querySelectorAll('details[data-k][open]')].map((d) => d.dataset.k));
     const focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
     let view;
-    if (page === 'new') { const c = E.blankCharacter(R, { level: +(q.get('level') || 3), gp: q.has('gp') && Number.isFinite(+q.get('gp')) ? +q.get('gp') : null }); store.save(c); location.replace('#/build/' + c.id + '/home'); return; }
+    if (page === 'new') { const cash = q.get('money') ?? q.get('gp'), c = E.blankCharacter(R, { level: +(q.get('level') || 3), gp: cash != null && Number.isFinite(+cash) ? +cash : null }); store.save(c); location.replace('#/build/' + c.id + '/home'); return; }
     if (['build', 'card', 'sheet'].includes(page)) {
       const c = store.get(id); if (!c) view = missing();
       else view = page === 'build' ? builder(ctx, c, STEPS.some((s) => s.id === sub) ? sub : 'levels') : page === 'card' ? card(ctx, c) : sheet(ctx, c, '#/card/' + c.id);

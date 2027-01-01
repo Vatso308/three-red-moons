@@ -146,3 +146,8 @@ test('the Two-Gun, and characters saved with the Drifter', () => {
   assert.match(t, /Two-Gun replaced the Drifter/); assert.match(t, /Pistol-Whip.*another class/); assert.match(t, /Juke.*no longer/); assert.doesNotMatch(t, /Count His Shots/);
   assert.deepEqual(E.rulesChanges(R, old).hit.sort(), ['count-his-shots', 'drifter', 'drifters-juke', 'pistol-whip']); assert.ok(E.derive(R, old).hp > 0);
 });
+
+test('money is shown in dollars and cents', () => {
+  assert.deepEqual([0, 5, 50, 100, 1250, 123400, -7500, 1205].map(E.money), ['$0', '5¢', '50¢', '$1', '$12.50', '$1,234', '–$75', '$12.05']);
+  assert.equal(E.sanitize(R, { ...fighter(), rv: 1 }).start.money, 7500);
+});

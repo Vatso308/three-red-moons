@@ -1,8 +1,8 @@
 // The printable sheet: plain, two sides at most, blank boxes for pencil.
-import * as E from './engine.js?v=1798822455';
-import { h } from './dom.js?v=1798822455';
-import { meta, actText } from './builder.js?v=1798822455';
-import { describe } from './app.js?v=1798822455';
+import * as E from './engine.js?v=1798822771';
+import { h } from './dom.js?v=1798822771';
+import { meta, actText } from './builder.js?v=1798822771';
+import { describe } from './app.js?v=1798822771';
 export function sheet(ctx, c, back) {
   const { R } = ctx, d = E.derive(R, c), k = R.cls.get(c.cls), way = k && (k.ways || []).find((w) => w.id === c.way), he = R.heritage.get(c.heritage), bg = R.background.get(c.background), ill = R.illness.get(c.illness), race = R.race.get(c.race);
   const box = (n, v, s) => h('div', { class: 'b' }, h('small', null, n), h('b', null, v), s ? h('small', null, s) : null);

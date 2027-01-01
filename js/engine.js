@@ -20,10 +20,10 @@ export const loreId = (name) => {
   return 'lore:' + n.split(' ').map(cap).join(' ');
 };
 export const profBonus = (rank) => (rank ? rank * 2 : -2); // proficiency without level
-export function money(cp) {
-  const neg = cp < 0; cp = Math.abs(Math.round(cp));
-  const out = [[Math.floor(cp / 100), 'gp'], [Math.floor(cp / 10) % 10, 'sp'], [cp % 10, 'cp']].filter((x) => x[0]).map(([n, u]) => n.toLocaleString('en-US') + ' ' + u).join(' ');
-  return (neg ? '–' : '') + (out || '0 gp');
+/** Money is stored in cents. */
+export function money(cents) {
+  const neg = cents < 0, n = Math.abs(Math.round(cents)), d = Math.floor(n / 100);
+  return (neg ? '–' : '') + (n && !d ? n + '¢' : '$' + d.toLocaleString('en-US') + (n % 100 ? '.' + String(n % 100).padStart(2, '0') : ''));
 }
 
 /** Turn the raw JSON files into lookup tables. */
