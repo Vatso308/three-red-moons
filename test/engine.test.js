@@ -139,11 +139,11 @@ test('Bayonet Drill frees the mod slot', () => {
   const over = () => ill(c).some((t) => /more mods/.test(t)); assert.ok(over()); c.feats['class-1'] = { id: 'bayonet-drill' };
   assert.ok(!over()); assert.match(strike(E.derive(R, c), 'Winchester 1873, .44-40, bayonet').damage, /^2d8/);
 });
-test('the Two-Gun, and characters saved with the Drifter', () => {
-  const c = slinger(); c.way = 'two-gun'; c.classSkill = 'performance'; assert.ok(!ill(c).some((t) => /class skill|kind of/.test(t)));
+test('the two-pistol Drifter, and characters saved with the older one', () => {
+  const c = slinger(); c.way = 'drifter'; c.classSkill = 'performance'; assert.ok(!ill(c).some((t) => /class skill|kind of/.test(t)));
   const old = E.sanitize(R, { ...slinger(), way: 'drifter', classSkill: '', rv: 1, feats: { 'class-1': { id: 'pistol-whip' }, 'class-6': { id: 'drifters-juke' }, 'class-4': { id: 'count-his-shots' } }, level: 6 });
   assert.equal(old.way, 'drifter'); const t = ill(old).join('\n');
-  assert.match(t, /Two-Gun replaced the Drifter/); assert.match(t, /Pistol-Whip.*another class/); assert.match(t, /Juke.*no longer/); assert.doesNotMatch(t, /Count His Shots/);
+  assert.equal(E.sanitize(R, { ...old, way: 'two-gun' }).way, 'drifter'); assert.match(t, /Choose Acrobatics or Performance/); assert.match(t, /Pistol-Whip.*another class/); assert.match(t, /Juke.*no longer/); assert.doesNotMatch(t, /Count His Shots/);
   assert.deepEqual(E.rulesChanges(R, old).hit.sort(), ['count-his-shots', 'drifter', 'drifters-juke', 'pistol-whip']); assert.ok(E.derive(R, old).hp > 0);
 });
 

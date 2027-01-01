@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "date": "2027-01-01",
  "changes": [
   {
@@ -11,7 +11,7 @@
   {
    "version": 2,
    "date": "2027-01-01",
-   "note": "Fighters choose a subclass: Ironclad, Soldier or Brawler. The Two-Gun replaces the Drifter. Pistol-Whip, Sand in the Eyes, Walk Away, Old Injuries and Too Close are now fighter feats, and any gunslinger can take Count His Shots.",
+   "note": "Fighters choose a subclass: Ironclad, Soldier or Brawler. The Drifter now carries a pistol in each hand. Pistol-Whip, Sand in the Eyes, Walk Away, Old Injuries and Too Close are now fighter feats, and any gunslinger can take Count His Shots.",
    "ids": [
     "fighter",
     "drifter",
@@ -86,6 +86,12 @@
     "hunting-bow",
     "war-bow"
    ]
+  },
+  {
+   "version": 4,
+   "date": "2027-01-01",
+   "note": "The Two-Gun is called the Drifter again.",
+   "ids": []
   }
  ]
 }

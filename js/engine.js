@@ -66,6 +66,7 @@ export function sanitize(R, x) {
   c.id = /^[a-z0-9]{6,40}$/.test(x.id) ? x.id : c.id;
   c.rv = num(x.rv, 1, 1e6, 1);
   for (const k of ['name', 'player', 'people', 'language', 'faith', 'home', 'race', 'heritage', 'mark', 'illness', 'background', 'cls', 'way', 'classSkill', 'group', 'key', 'grudge']) c[k] = str(x[k]);
+  if (c.way === 'two-gun') c.way = 'drifter'; // its name for a few hours
   c.brain = str(x.brain, 500); if (c.brain && !c.illness) c.illness = 'unformed-brain'; c.look = str(x.look, 4000); c.notes = str(x.notes, 20000);
   c.start = { level: num(obj(x.start).level, 1, MAX_LEVEL, c.level), money: num(obj(x.start).money, 0, 1e9, 0) };
   const ab = (l, n) => list(l, n).filter((a) => ABILITIES.includes(a));
@@ -480,7 +481,6 @@ export function validate(R, c) {
   else {
     const w0 = k.ways && k.ways.find((w) => w.id === c.way);
     if (k.ways && !w0) bad('class', 'way', c.way, `Choose what kind of ${k.name.toLowerCase()} this is.`);
-    else if (w0 && w0.retired) bad('class', 'way', c.way, w0.retired);
     if (k.key.length > 1 && !k.key.includes(c.key)) bad('class', 'key', c.key, `Choose ${k.key.map((x) => ABILITY_NAMES[x]).join(' or ')} as the key attribute.`);
     const way = (k.ways || []).find((w) => w.id === c.way), opts = k.skillPick || (way && way.skill) || [];
     if (opts.length > 1 && !opts.includes(c.classSkill)) bad('class', 'classSkill', c.classSkill, `Choose ${opts.map(cap).join(' or ')} as the class skill.`);

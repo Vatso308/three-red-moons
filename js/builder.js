@@ -1,10 +1,10 @@
 // The builder: Home, then the choices level by level. Laid out like Wanderer's Guide, which our players know.
-import * as E from './engine.js?v=1798823528';
-import { h, modal, closeModal, drawer, toast } from './dom.js?v=1798823528';
-import { note, lines, brief } from './marks.js?v=1798823528';
-import { icon, glyph } from './icons.js?v=1798823528';
-import { pick, slot, badge } from './pick.js?v=1798823528';
-import { statDrawer, rankBadge } from './stats.js?v=1798823528';
+import * as E from './engine.js?v=1798823660';
+import { h, modal, closeModal, drawer, toast } from './dom.js?v=1798823660';
+import { note, lines, brief } from './marks.js?v=1798823660';
+import { icon, glyph } from './icons.js?v=1798823660';
+import { pick, slot, badge } from './pick.js?v=1798823660';
+import { statDrawer, rankBadge } from './stats.js?v=1798823660';
 
 export const STEPS = [{ id: 'home', name: 'Home', icon: 'home' }, { id: 'levels', name: 'Builder', icon: 'hammer' }];
 export const nethys = (name) => 'https://2e.aonprd.com/Search.aspx?q=' + encodeURIComponent(name);
@@ -121,7 +121,7 @@ export function builder(ctx, c, step) {
     const skill = (key, title, said, map, rows) => { const v = map[key === 'inc' + n ? n : n], s = one(v, slot({ label: key.startsWith('inc') ? 'Select a Skill to Increase' : 'Select a Skill', value: v && E.skillName(v), bad: wrong((key.startsWith('inc') ? 'inc-' : 'pot-') + n), onPick: () => pick({ title, what: 'Skill', selected: v, rows: rows(), onPick: (x) => { map[n] = x; save(); } }), onClear: () => { delete map[n]; save(); } })); out.push(item(key, title, [s], [h('p', null, said), s.node], { at: [(key.startsWith('inc') ? 'inc-' : 'pot-') + n] })); };
     const gain = (key, title, said) => out.push(item(key, title, [], h('p', null, said)));
     if (n === 1) { out.push(heritageItem()); feat('ancestry'); boosts('b1', 'boost-1'); feat('class'); } else { feat('class'); }
-    if (n === 1 && cls && cls.ways) { const wn = cls.wayName ? 'Subclass' : 'Way', s = one(way, slot({ label: `Select a ${wn}`, value: way && way.name, bad: wrong('way'), onShow: way && (() => drawer(way.name, () => wayText(way))), onPick: () => pick({ title: `Select a ${wn}`, what: wn, selected: c.way, rows: cls.ways.filter((w) => !w.retired).map((w) => ({ id: w.id, name: w.name, tags: w.skill.map(E.cap), detail: () => wayText(w) })), onPick: (v) => { if (c.way !== v) { c.way = v; if (!cls.skillPick) c.classSkill = ''; save(); } } }), onClear: () => { c.way = ''; if (!cls.skillPick) c.classSkill = ''; save(); } })); out.push(item('way', cls.wayName || 'Gunslinger’s Way', [s], [h('p', null, cls.wayText || 'Your way gives you a reload, a deed and a skill.'), s.node, way ? h('p', null, way.text) : null], { at: ['way'] })); }
+    if (n === 1 && cls && cls.ways) { const wn = cls.wayName ? 'Subclass' : 'Way', s = one(way, slot({ label: `Select a ${wn}`, value: way && way.name, bad: wrong('way'), onShow: way && (() => drawer(way.name, () => wayText(way))), onPick: () => pick({ title: `Select a ${wn}`, what: wn, selected: c.way, rows: cls.ways.map((w) => ({ id: w.id, name: w.name, tags: w.skill.map(E.cap), detail: () => wayText(w) })), onPick: (v) => { if (c.way !== v) { c.way = v; if (!cls.skillPick) c.classSkill = ''; save(); } } }), onClear: () => { c.way = ''; if (!cls.skillPick) c.classSkill = ''; save(); } })); out.push(item('way', cls.wayName || 'Gunslinger’s Way', [s], [h('p', null, cls.wayText || 'Your way gives you a reload, a deed and a skill.'), s.node, way ? h('p', null, way.text) : null], { at: ['way'] })); }
     feat('skill'); feat('general');
     if (n > 1) { feat('ancestry'); if (n === 5) boosts('b5', 'boost-5'); if (n === 10) boosts('b10', 'boost-10'); }
     if (E.INCREASE_LEVELS.includes(n)) { const before = E.skillRanks(R, c, n - 1).ranks; skill('inc' + n, 'Skill Increase', n < 7 ? 'Raise one skill by a rank, up to expert.' : 'Raise one skill by a rank, up to master.', c.increases, () => skillRows((s) => ((before[s] || 0) >= (n < 7 ? 2 : 3) ? [{ sev: 'illegal', text: n < 7 ? 'Master needs level 7.' : 'Legendary needs level 15.' }] : []))); }
@@ -153,7 +153,7 @@ export function builder(ctx, c, step) {
   }
   function chooseFeat(s, replace) {
     const kinds = { ancestry: ['ancestry'], class: ['class'], skill: ['skill'], general: ['general', 'skill'] }, taken = new Set(E.heldFeats(R, c).filter((x) => !s || !x.slot || x.slot.key !== s.key).map((x) => x.id));
-    const suits = s && s.kind === 'class' && cls && (cls.ways || []).filter((w) => !w.retired).map((w) => w.name), mine = (r) => !s || kinds[s.kind].includes(r.f.kind);
+    const suits = s && s.kind === 'class' && cls && (cls.ways || []).map((w) => w.name), mine = (r) => !s || kinds[s.kind].includes(r.f.kind);
     const rows = R.feats.filter((f) => !f.retired).map((f) => ({ id: f.id, f, name: f.name, lv: f.level, act: f.act, text: (f.official || '') + ' ' + E.plain(f.text), tags: [f.suits ? badge(f.suits) : null, f.src === 'Three Red Moons' ? badge('New', 'new') : null].filter(Boolean), problems: [...(s ? E.featProblems(R, c, f, s) : []), ...(taken.has(f.id) ? [{ sev: 'illegal', text: 'This character already has it.' }] : [])], detail: () => featText(f) })).sort((a, b) => b.lv - a.lv || a.name.localeCompare(b.name));
     const tabs = !s ? [['All', () => true], ...['class', 'ancestry', 'general', 'skill'].map((k) => [E.cap(k), (r) => r.f.kind === k])] : suits ? [['Class Feats', mine], ...suits.map((x) => [x, (r) => mine(r) && r.f.suits === x]), ['All Feats', () => true]] : s.kind === 'general' ? [['All', mine], ['General', (r) => r.f.kind === 'general'], ['Skill', (r) => r.f.kind === 'skill'], ['All Feats', () => true]] : [[{ ancestry: 'Ancestry Feats', class: 'Class Feats', skill: 'Skill Feats' }[s.kind], mine], ['All Feats', () => true]];
     pick({ title: 'Select a Feat', what: 'Feat', rows, tabs, selected: s && (c.feats[s.key] || {}).id, onPick: (id) => { if (s) c.feats[s.key] = { id }; else if (replace != null) c.extraFeats[replace] = { id, name: '', note: '' }; else c.extraFeats.push({ id, name: '', note: '' }); save(); } });
