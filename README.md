@@ -6,6 +6,8 @@ A static website for building characters for Three Red Moons, an unofficial weir
 - `js/engine.js` works out every number and every warning. It has no browser code.
 - `test/` checks the engine against characters worked out by hand. Run `npm test` with Node 22 or later.
 
+Before publishing, run `npm run stamp`, so that browsers fetch the new files instead of their saved ones.
+
 To try it locally, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
 Characters stay in the visitor's browser. A shared link holds the character after the `#`, so it is never sent to the server.

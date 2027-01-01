@@ -1,10 +1,11 @@
-import * as E from './engine.js';
-import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js';
-import { makeStore } from './store.js';
-import { builder, STEPS } from './builder.js';
-import { card } from './card.js';
-import { sheet } from './sheet.js';
-import { gmPage, addToParty } from './gm.js';
+import * as E from './engine.js?v=1798820401';
+import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js?v=1798820401';
+import { makeStore } from './store.js?v=1798820401';
+import { builder, STEPS } from './builder.js?v=1798820401';
+import { card } from './card.js?v=1798820401';
+import { sheet } from './sheet.js?v=1798820401';
+import { gmPage, addToParty } from './gm.js?v=1798820401';
+const BUILD = 1798820401;
 
 const FILES = ['version', 'races', 'backgrounds', 'classes', 'feats', 'armory', 'rules'];
 const base = () => location.origin + location.pathname;
@@ -13,7 +14,7 @@ async function main() {
   const raw = {};
   try {
     const v = await (await fetch('data/version.json', { cache: 'no-cache' })).json(); raw.version = v;
-    await Promise.all(FILES.slice(1).map(async (f) => { const r = await fetch(`data/${f}.json?v=${v.version}`); if (!r.ok) throw new Error(f); raw[f] = await r.json(); }));
+    await Promise.all(FILES.slice(1).map(async (f) => { const r = await fetch(`data/${f}.json?v=${BUILD}`); if (!r.ok) throw new Error(f); raw[f] = await r.json(); }));
   } catch { $('#app').replaceChildren(h('p', { class: 'paper pad' }, 'The records didn’t load. Check your connection and reload the page.')); return; }
   const R = E.indexRules(raw);
   const store = makeStore(R, () => toast('This browser won’t save any more. Export the character as a .json file now.'));

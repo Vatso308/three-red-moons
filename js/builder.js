@@ -1,8 +1,8 @@
-import * as E from './engine.js';
-import { h, modal, closeModal } from './dom.js';
-import { note, lines, brief } from './marks.js';
-import { gearEditor } from './gear.js';
-import { describe } from './app.js';
+import * as E from './engine.js?v=1798820401';
+import { h, modal, closeModal } from './dom.js?v=1798820401';
+import { note, lines, brief } from './marks.js?v=1798820401';
+import { gearEditor } from './gear.js?v=1798820401';
+import { describe } from './app.js?v=1798820401';
 
 export const STEPS = [
   { id: 'race', name: 'Race and people' }, { id: 'background', name: 'Background' }, { id: 'class', name: 'Class' }, { id: 'attributes', name: 'Attributes' },

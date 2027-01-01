@@ -1,10 +1,10 @@
 // The live player card.
-import * as E from './engine.js';
-import { h, sure, toast } from './dom.js';
-import { note, lines, brief } from './marks.js';
-import { gearEditor, facts } from './gear.js';
-import { featBlock, actText } from './builder.js';
-import { describe } from './app.js';
+import * as E from './engine.js?v=1798820401';
+import { h, sure, toast } from './dom.js?v=1798820401';
+import { note, lines, brief } from './marks.js?v=1798820401';
+import { gearEditor, facts } from './gear.js?v=1798820401';
+import { featBlock, actText } from './builder.js?v=1798820401';
+import { describe } from './app.js?v=1798820401';
 const SLOT = ['First', 'Second', 'Third'];
 
 export function card(ctx, c) {
