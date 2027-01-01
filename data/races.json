@@ -996,7 +996,12 @@
    "id": "brittle-bones",
    "name": "Brittle bones",
    "text": "You take 1 extra damage per die from falls and bear traps"
+  },
+  {
+   "id": "unformed-brain",
+   "name": "Part of the brain never formed",
+   "text": "Agree with the GM on one thing your character can’t do, such as read, count or judge danger. You fail any check that depends on it, unless someone you trust is beside you and helping. Then you roll as normal",
+   "chosen": true
   }
- ],
- "brain": "Part of your brain never formed. Agree with the GM on one thing your character can’t do, such as read, count or judge danger. You fail any check that depends on it, unless someone you trust is beside you and helping. Then you roll as normal."
+ ]
 }

@@ -66,7 +66,7 @@ export function sanitize(R, x) {
   c.id = /^[a-z0-9]{6,40}$/.test(x.id) ? x.id : c.id;
   c.rv = num(x.rv, 1, 1e6, 1);
   for (const k of ['name', 'player', 'people', 'language', 'faith', 'home', 'race', 'heritage', 'mark', 'illness', 'background', 'cls', 'way', 'classSkill', 'group', 'key', 'grudge']) c[k] = str(x[k]);
-  c.brain = str(x.brain, 500); c.look = str(x.look, 4000); c.notes = str(x.notes, 20000);
+  c.brain = str(x.brain, 500); if (c.brain && !c.illness) c.illness = 'unformed-brain'; c.look = str(x.look, 4000); c.notes = str(x.notes, 20000);
   c.start = { level: num(obj(x.start).level, 1, MAX_LEVEL, c.level), money: num(obj(x.start).money, 0, 1e9, 0) };
   const ab = (l, n) => list(l, n).filter((a) => ABILITIES.includes(a));
   for (const k of Object.keys(c.boosts)) c.boosts[k] = ab(obj(x.boosts)[k], 12);
@@ -462,7 +462,8 @@ export function validate(R, c) {
     if (h.mixed && !R.illness.get(c.illness)) bad('race', 'illness', c.illness, 'Mixed characters roll or choose an illness from birth.');
   }
   if (c.illness && !(h && h.mixed)) bad('race', 'illness', c.illness + c.heritage, 'Only characters of mixed parentage have an illness from birth.');
-  if (c.brain) ask('race', 'brain', c.brain, `Part of the brain never formed. They can’t: ${c.brain}`);
+  if (c.illness === 'unformed-brain' && !c.brain) bad('race', 'brain', '', 'Write down what they can’t do.');
+  if (c.illness === 'unformed-brain' && c.brain) ask('race', 'brain', c.brain, `Part of the brain never formed. They can’t: ${c.brain}`);
 
   // 2 background
   if (!c.background) bad('background', 'background', '', 'No background chosen.'); else if (!bg) gone('background', 'background', c.background);

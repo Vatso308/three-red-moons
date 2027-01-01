@@ -114,3 +114,11 @@ test('data hangs together, and holds nothing meant for the GM', () => {
   // every feat can be checked in every kind of slot without an error
   const c = fighter(); for (const s of E.featSlots(R, c)) for (const f of R.feats) E.featProblems(R, c, f, s);
 });
+
+test('the unformed brain is an illness a mixed character chooses', () => {
+  const c = fighter(); c.heritage = 'dromaar'; c.illness = 'unformed-brain';
+  const about = () => E.validate(R, c).filter((w) => w.at === 'brain' || w.at === 'illness').map((w) => w.sev);
+  assert.deepEqual(about(), ['illegal']); c.brain = 'Read'; assert.deepEqual(about(), ['ask']);
+  c.illness = 'weak-lungs'; assert.deepEqual(about(), []);
+  assert.equal(E.sanitize(R, { ...fighter(), brain: 'Read' }).illness, 'unformed-brain');
+});
