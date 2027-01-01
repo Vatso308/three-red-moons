@@ -439,6 +439,8 @@ export function featProblems(R, c, f, slot) {
   }
   return out;
 }
+/** Rules text without its bold marks. */
+export const plain = (t) => t.replace(/\*\*/g, '');
 const REPEATABLE = /multiple times|select this feat (?:more than once|again)|more than once/i;
 
 // ---------- the full list of warnings

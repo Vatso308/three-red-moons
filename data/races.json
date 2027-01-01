@@ -40,6 +40,7 @@
    "features": [
     {
      "name": "Clan Dagger",
+     "short": "You start with a free clan dagger.",
      "text": "You get one Clan Dagger of your clan for free, as it was given to you at birth. Selling this dagger is a terrible taboo and earns you the disdain of other dwarves."
     }
    ]
@@ -128,6 +129,7 @@
    "features": [
     {
      "name": "Keen Eyes",
+     "short": "+2 circumstance bonus to Seek hidden or undetected creatures within 30 feet.\nThe flat check to target a concealed creature is DC 3, and DC 9 for a hidden one.",
      "text": "Your eyes are sharp, allowing you to make out small details about Concealed or even Invisible creatures that others might miss. You gain a +2 circumstance bonus when using the Seek action to find Hidden or Undetected creatures within 30 feet of you. When you target an opponent that is concealed from you or hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one."
     }
    ]
@@ -177,10 +179,12 @@
    "features": [
     {
      "name": "Aquatic Adaptation",
+     "short": "You gain the Breath Control feat.",
      "text": "Your reptilian biology allows you to hold your breath for a long time. You gain the Breath Control general feat as a bonus feat."
     },
     {
      "name": "Claws",
+     "short": "Claw attack: 1d4 slashing, agile, finesse.",
      "text": "Your sharp claws offer an alternative to the fists other humanoids bring to a fight. You have a claw unarmed attack that deals 1d4 slashing damage and has the agile and finesse traits."
     }
    ]
@@ -208,6 +212,7 @@
    "features": [
     {
      "name": "Sharp Teeth",
+     "short": "Jaws attack: 1d4 piercing, agile, finesse.",
      "text": "Your prominent incisors offer an alternative to the fists other humanoids bring to a fight. You have a jaws unarmed attack that deals 1d4 piercing damage, is in the brawling group, and has the agile and finesse traits."
     }
    ]
@@ -232,6 +237,7 @@
    "features": [
     {
      "name": "Sharp Beak",
+     "short": "Beak attack: 1d6 piercing, finesse.",
      "text": "With your sharp beak, you are never without a weapon. You have a beak unarmed attack that deals 1d6 piercing damage. Your beak is in the brawling weapon group and has the finesse and unarmed traits."
     }
    ]
@@ -259,7 +265,8 @@
    "features": [
     {
      "name": "Basic Undead Benefits",
-     "text": "Necril: You know the Necril language.\nUndead Vision: You gain low-light vision, or you gain darkvision if your ancestry already has low-light vision.\nVoid Healing: You are damaged by vitality damage and aren't healed by vitality healing effects. You don't take void damage and are healed by void effects that heal undead.\nVoid Survival: Unlike normal undead, you aren't destroyed when reduced to 0 Hit Points. Instead, powerful void energy attempts to keep you from being destroyed even in dire straits. You are knocked out and begin dying when reduced to 0 Hit Points. Because you're undead, many methods of bringing someone back from dying, such as Stabilize, don't benefit you. When you would die, you're destroyed rather than dead, just like other undead.\nImmunity to Death Effects: You're immune to death effects. This keeps you from being automatically killed or from having your dying value automatically increase, but it doesn't make you immune to other parts of the spell or effect. For example, you can still take mental damage and become frightened by a Phantasmal Killer, you just don't instantly die from it.\nDisease and Poison Protection: You gain a +1 circumstance bonus to saving throws (or any other defense) against disease and poison.\nUndead Hunger: While you don't eat or drink the same food as humanoids do, you usually have thirsts and hungers related to your undead state, such as a ghoul's hunger for humanoid flesh, a zombie's craving for brains, and a vampire's desire for blood. Additionally, while you don't sleep, you enter a state of quiescence for at least 4 hours a day to recuperate, which lets your undead flesh reknit and recover naturally. Many undead choose to rest when the sun is at its highest."
+     "short": "**Healing:** Void effects heal you. Vitality damage hurts you, and vitality healing does nothing.\n**At 0 Hit Points:** You go down like anyone else, but magic such as Stabilize can’t help you.\n**Death effects:** You are immune.\n**Disease and poison:** +1 circumstance bonus to saves and other defenses.\n**Vision:** Low-light vision.\n**Rest:** You don’t sleep, but lie still for 4 hours a day.\n**Language:** Necril.",
+     "text": "**Necril:** You know the Necril language.\n**Undead Vision:** You gain low-light vision, or you gain darkvision if your ancestry already has low-light vision.\n**Void Healing:** You are damaged by vitality damage and aren't healed by vitality healing effects. You don't take void damage and are healed by void effects that heal undead.\n**Void Survival:** Unlike normal undead, you aren't destroyed when reduced to 0 Hit Points. Instead, powerful void energy attempts to keep you from being destroyed even in dire straits. You are knocked out and begin dying when reduced to 0 Hit Points. Because you're undead, many methods of bringing someone back from dying, such as Stabilize, don't benefit you. When you would die, you're destroyed rather than dead, just like other undead.\n**Immunity to Death Effects:** You're immune to death effects. This keeps you from being automatically killed or from having your dying value automatically increase, but it doesn't make you immune to other parts of the spell or effect. For example, you can still take mental damage and become frightened by a Phantasmal Killer, you just don't instantly die from it.\n**Disease and Poison Protection:** You gain a +1 circumstance bonus to saving throws (or any other defense) against disease and poison.\n**Undead Hunger:** While you don't eat or drink the same food as humanoids do, you usually have thirsts and hungers related to your undead state, such as a ghoul's hunger for humanoid flesh, a zombie's craving for brains, and a vampire's desire for blood. Additionally, while you don't sleep, you enter a state of quiescence for at least 4 hours a day to recuperate, which lets your undead flesh reknit and recover naturally. Many undead choose to rest when the sun is at its highest."
     }
    ]
   },
@@ -283,10 +290,12 @@
    "features": [
     {
      "name": "Automaton Core",
+     "short": "You count as a living creature. Vitality healing works on you, and you go down at 0 Hit Points like anyone else.",
      "text": "Your body contains an automaton core infused with planar quintessence that grants you power to perform various tasks and houses your soul and life energy. This life energy flows through you much like the blood of humanoids. As a result, you are a living creature. You don't have the typical construct immunities, can be affected by effects that target a living creature, and can recover Hit Points normally via vitality energy. Additionally, you are not destroyed when reduced to 0 Hit Points. Instead, your life energy attempts to keep you active even in dire straits; you are knocked out and begin dying when reduced to 0 Hit Points."
     },
     {
      "name": "Constructed Body",
+     "short": "You don’t eat, drink or sleep. You spend 2 hours a day on standby, aware of what is around you, or become fatigued.",
      "text": "Your physiological needs are different than those of living creatures. You don't need to eat or drink. You don't need to sleep, but you still need a daily period of rest. During this period of rest, you must enter a recuperating standby state for 2 hours, which is similar to sleeping except you are aware of your surroundings and don't take penalties for being Unconscious. Much like with sleeping, if you go too long without entering your standby state, you become Fatigued and can't recover until you enter standby for 2 hours."
     }
    ]
@@ -312,7 +321,8 @@
     "aiuvarin"
    ],
    "vision": "low",
-   "alias": "half-elf"
+   "alias": "half-elf",
+   "short": "You gain the elf and aiuvarin traits and low-light vision. You can take elf and aiuvarin ancestry feats."
   },
   {
    "id": "ancient-elf",
@@ -320,7 +330,8 @@
    "text": "In your long life, you've dabbled in many paths and many styles. A typical ancient elf is at least 100 years old, though you might be younger at the GM's discretion. Choose a class other than your own. You gain the multiclass dedication feat for that class, even though you don't meet its level prerequisite. You must still meet its other prerequisites to gain the feat.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "elf"
+   "race": "elf",
+   "short": "You gain the multiclass dedication feat of another class. You must meet its prerequisites, but not its level."
   },
   {
    "id": "ancient-blooded-dwarf",
@@ -328,7 +339,8 @@
    "text": "Dwarven heroes of old could shrug off their enemies' magic, and some of that resistance manifests in you. You gain the Call on Ancient Blood reaction.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "dwarf"
+   "race": "dwarf",
+   "short": "You gain the Call on Ancient Blood reaction, which helps you resist magic."
   },
   {
    "id": "arctic-elf",
@@ -336,7 +348,8 @@
    "text": "You dwell deep in the frozen north and have gained incredible resilience against cold environments, granting you cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "elf"
+   "race": "elf",
+   "short": "Cold resistance equal to half your level (minimum 1).\nEnvironmental cold is one step less extreme for you."
   },
   {
    "id": "badlands-orc",
@@ -344,7 +357,8 @@
    "text": "You come from sun-scorched badlands, where long legs and an ability to withstand the elements helped you thrive. You can Hustle twice as long while exploring before you have to stop, and you treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme heat becomes severe, and so on).",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "orc"
+   "race": "orc",
+   "short": "You can Hustle twice as long.\nEnvironmental heat is one step less extreme for you."
   },
   {
    "id": "battle-ready-orc",
@@ -357,7 +371,8 @@
      "intimidation"
     ]
    },
-   "race": "orc"
+   "race": "orc",
+   "short": "You become trained in Intimidation and gain the Intimidating Glare feat."
   },
   {
    "id": "cavern-elf",
@@ -368,7 +383,8 @@
    "race": "elf",
    "fx": {
     "vision": "dark"
-   }
+   },
+   "short": "You gain darkvision."
   },
   {
    "id": "chameleon-gnome",
@@ -376,7 +392,8 @@
    "text": "You can slowly change the vibrancy and the exact color, and the coloration can be different across your body, allowing you to create patterns or other colorful designs. It takes a single action for minor localized shifts and up to an hour for dramatic shifts throughout your body. While you're asleep, the colors shift on their own in tune with your dreams, giving you an unusual coloration each morning. When you're in an area where your coloration is roughly similar to the environment (for instance, forest green in a forest), you can use the single action to make minor localized shifts designed to help you blend into your surroundings. This grants you a +2 circumstance bonus to Stealth checks until your surroundings shift in coloration or pattern.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "gnome"
+   "race": "gnome",
+   "short": "You can change the color of your skin and hair.\nWhen you roughly match your surroundings, spend 1 action to gain a +2 circumstance bonus to Stealth until they change."
   },
   {
    "id": "charhide-goblin",
@@ -384,7 +401,8 @@
    "text": "Your ancestors have always had a connection to fire and a thicker skin, which allows you to resist burning. You gain fire resistance equal to half your level (minimum 1). You can also recover from being on fire more easily. Your flat check to remove persistent fire damage is DC 10 instead of DC 15, which is reduced to DC 5 Flat check if another creature uses a particularly appropriate action to help.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "goblin"
+   "race": "goblin",
+   "short": "Fire resistance equal to half your level (minimum 1).\nYour flat check to stop burning is DC 10, or DC 5 with fitting help."
   },
   {
    "id": "cliffscale-lizardfolk",
@@ -392,7 +410,8 @@
    "text": "Your toes are adapted for gripping and climbing. You gain the Combat Climber feat as a bonus feat, and as long as you aren't wearing footwear, you can use the sticky pads on your feet to climb, leaving your hands free. Additionally, if you roll a success on an Athletics check to climb, you get a critical success instead.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "lizardfolk"
+   "race": "lizardfolk",
+   "short": "You gain the Combat Climber feat.\nBarefoot, you climb with your hands free.\nA success to Climb becomes a critical success."
   },
   {
    "id": "cloudleaper-lizardfolk",
@@ -400,7 +419,8 @@
    "text": "Your body is light with flaps of skin along your limbs that catch the air that passes beneath you. As long as you can act and have enough room, you can open the flaps to slow any fall just enough to avoid taking damage (whether you have the room to do so depends on the GM's discretion).",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "lizardfolk"
+   "race": "lizardfolk",
+   "short": "You take no damage from a fall if you can act and have room to open your skin flaps."
   },
   {
    "id": "compact-skeleton",
@@ -408,7 +428,8 @@
    "text": "For tasks that require a lighter touch, gnome, goblin, and halfling remains are more suitable than a larger creature's. These smaller, nimbler skeletons fit well in a traveling chest, can be forced through tight spaces, and more easily avoid detection. Your size is Small instead of Medium. You gain the Quick Squeeze feat, even if you aren't trained in Acrobatics. Tight spaces not tight enough to require the Squeeze activity aren't difficult terrain for you.",
    "src": "Book of the Dead",
    "lic": "OGL",
-   "race": "skeleton"
+   "race": "skeleton",
+   "short": "You are Small.\nYou gain the Quick Squeeze feat.\nTight spaces aren’t difficult terrain unless you have to Squeeze."
   },
   {
    "id": "death-warden-dwarf",
@@ -416,7 +437,8 @@
    "text": "Your ancestors were tomb guardians, and their power to ward off death passed on to you. If you roll a success on a saving throw against an effect that has the void trait or was created by an undead creature, you get a critical success instead.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "dwarf"
+   "race": "dwarf",
+   "short": "A successful save against a void effect, or an effect made by an undead creature, becomes a critical success."
   },
   {
    "id": "deep-orc",
@@ -424,7 +446,8 @@
    "text": "Your calloused hands and red eyes speak to a life spent in the deep darkness of mountain caverns, where you learned to battle on rocky cliffs and survive with minimal resources. You gain the Terrain Expertise skill feat for underground terrain and the Combat Climber skill feat.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "orc"
+   "race": "orc",
+   "short": "You gain the Combat Climber feat, and Terrain Expertise for underground terrain."
   },
   {
    "id": "deep-rat",
@@ -435,7 +458,8 @@
    "race": "ratfolk",
    "fx": {
     "vision": "dark"
-   }
+   },
+   "short": "You gain darkvision."
   },
   {
    "id": "desert-rat",
@@ -443,7 +467,8 @@
    "text": "You are native to arid plains and likely grew up traveling the roads. If you have both hands free, you can increase your Speed to 30 feet as you run on all fours. In addition, environmental heat effects are one step less extreme for you, and you can go 10 times longer than normal before you are affected by starvation or thirst. However, unless you wear protective gear or take shelter, environmental cold effects are one step more extreme for you.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "ratfolk"
+   "race": "ratfolk",
+   "short": "With both hands free, your Speed is 30 feet.\nEnvironmental heat is one step less extreme for you. Cold is one step more extreme unless you have shelter or protective gear.\nYou last 10 times longer without food or water."
   },
   {
    "id": "dhampir",
@@ -456,7 +481,8 @@
    ],
    "rarity": "uncommon",
    "any": true,
-   "vision": "low"
+   "vision": "low",
+   "short": "You gain low-light vision, or darkvision if you already had low-light vision.\nVoid effects heal you, and vitality damage hurts you.\nYou can take dhampir ancestry feats."
   },
   {
    "id": "dogtooth-tengu",
@@ -464,7 +490,8 @@
    "text": "In addition to a beak, your mouth also features a number of vicious, pointed teeth. Some legends claim your powerful jaws can even bite through steel. While you aren't that strong yet, your fangs can still leave terrible wounds. Your beak unarmed attack gains the deadly d8 trait.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "tengu"
+   "race": "tengu",
+   "short": "Your beak attack gains the deadly d8 trait."
   },
   {
    "id": "dromaar",
@@ -485,7 +512,8 @@
     "dromaar"
    ],
    "vision": "low",
-   "alias": "half-orc"
+   "alias": "half-orc",
+   "short": "You gain the orc and dromaar traits and low-light vision. You can take orc and dromaar ancestry feats."
   },
   {
    "id": "fey-touched-gnome",
@@ -493,7 +521,8 @@
    "text": "The blood of the fey flows through your veins, saturating you with their magic and making you truly one of them. You gain the fey trait, in addition to the gnome and humanoid traits. Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "gnome"
+   "race": "gnome",
+   "short": "You gain the fey trait and one primal cantrip you can cast at will. It is heightened to half your level, rounded up."
   },
   {
    "id": "fodder-skeleton",
@@ -504,7 +533,8 @@
    "race": "skeleton",
    "fx": {
     "speedSet": 30
-   }
+   },
+   "short": "Your Speed is 30 feet instead of 25."
   },
   {
    "id": "forge-dwarf",
@@ -512,7 +542,8 @@
    "text": "You have a remarkable adaptation to hot environments. This grants you fire resistance equal to half your level (minimum 1), and you treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme heat becomes severe, and so on).",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "dwarf"
+   "race": "dwarf",
+   "short": "Fire resistance equal to half your level (minimum 1).\nEnvironmental heat is one step less extreme for you."
   },
   {
    "id": "frilled-lizardfolk",
@@ -520,7 +551,8 @@
    "text": "You can flare your neck frill and flex your dorsal spines, Demoralizing your foes. When you do, Demoralize loses the auditory trait and gains the visual trait, and you don't take a penalty when you attempt to Demoralize a creature that doesn't understand your language. You also gain the Threatening Approach action.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "lizardfolk"
+   "race": "lizardfolk",
+   "short": "You Demoralize by sight, with your neck frill, so you take no penalty for not sharing a language.\nYou gain the Threatening Approach action."
   },
   {
    "id": "grave-orc",
@@ -528,7 +560,8 @@
    "text": "You were exposed to powerful necromantic energies that should have killed you—but you survived. Your skin is cold, clammy, and gray. You gain resistance to void damage equal to half your level (minimum 1). You also gain a +1 circumstance bonus to saving throws against effects with the death or void trait.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "orc"
+   "race": "orc",
+   "short": "Void resistance equal to half your level (minimum 1).\n+1 circumstance bonus to saves against death and void effects."
   },
   {
    "id": "gutsy-halfling",
@@ -536,7 +569,8 @@
    "text": "Your family line is known for keeping a level head and staving off fear when the chips were down. When you roll a success on a saving throw against an emotion effect, you get a critical success instead.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "halfling"
+   "race": "halfling",
+   "short": "A successful save against an emotion effect becomes a critical success."
   },
   {
    "id": "half-dwarf",
@@ -574,7 +608,8 @@
    "text": "Accustomed to a calm life in the hills, your people find rest and relaxation especially replenishing, particularly when indulging in creature comforts. When you regain Hit Points overnight, add your level to the Hit Points regained. When anyone uses the Medicine skill to Treat your Wounds, you can eat a snack to add your level to the Hit Points you regain from their treatment.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "halfling"
+   "race": "halfling",
+   "short": "Add your level to the Hit Points you regain overnight.\nAdd it again when someone Treats your Wounds and you eat a snack."
   },
   {
    "id": "hold-scarred-orc",
@@ -585,7 +620,8 @@
    "fx": {
     "ancestryHp": 12
    },
-   "race": "orc"
+   "race": "orc",
+   "short": "You gain 12 Hit Points from your race instead of 10, and the Diehard feat."
   },
   {
    "id": "hunter-automaton",
@@ -593,7 +629,8 @@
    "text": "You were designed to serve as a scout or assassin and have a body resembling a pack hunter like a large cat or wolf. Though you typically move like a quadruped, you can still stand and fight like a biped, allowing you to use all equipment normally. Your quadruped design allows you to move quickly; if you have both hands free, you can increase your Speed to 30 feet as you run on all fours.",
    "src": "Guns & Gears",
    "lic": "ORC",
-   "race": "automaton"
+   "race": "automaton",
+   "short": "You are built like a cat or wolf, but can stand and use equipment as normal.\nWith both hands free, your Speed is 30 feet."
   },
   {
    "id": "irongut-goblin",
@@ -601,7 +638,8 @@
    "text": "You can subsist on food that most folks would consider spoiled. You can keep yourself fed with poor meals in a settlement as long as garbage is readily available, without using the Subsist downtime activity. You can eat and drink things when you are Sickened.\nYou gain a +2 circumstance bonus to saving throws against afflictions, against gaining the sickened condition, and to remove the sickened condition. When you roll a success on a Fortitude save affected by this bonus, you get a critical success instead. All these benefits apply only when the affliction or condition resulted from something you ingested.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "goblin"
+   "race": "goblin",
+   "short": "You can live on garbage, and can eat and drink while sickened.\n+2 circumstance bonus to saves against anything harmful you swallowed. A success on such a Fortitude save becomes a critical success."
   },
   {
    "id": "jinxed-tengu",
@@ -609,7 +647,8 @@
    "text": "Your lineage has been exposed to curse after curse, and now they slide off your feathers like rain. If you succeed at a saving throw against a curse or misfortune effect, you get a critical success instead. When you would gain the Doomed condition, attempt a DC 17 Flat check. On a success, reduce the value of the doomed condition you would gain by 1.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "tengu"
+   "race": "tengu",
+   "short": "A successful save against a curse or misfortune effect becomes a critical success.\nWhen you would become doomed, a DC 17 flat check lowers the value by 1."
   },
   {
    "id": "longsnout-rat",
@@ -617,7 +656,8 @@
    "text": "Your long snout gives you a keener sense of smell than most ratfolk. You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature's location. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind.\nIn addition, you gain a +2 circumstance bonus to Perception checks to Seek a creature or object within the range of your scent.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "ratfolk"
+   "race": "ratfolk",
+   "short": "You smell creatures within 30 feet (imprecise scent).\n+2 circumstance bonus to Seek anything in that range."
   },
   {
    "id": "mage-automaton",
@@ -625,7 +665,8 @@
    "text": "The chamber housing your core has a more direct connection to the rest of your humanoid shape, allowing you to tap into your core's magical energy. You gain one cantrip from the arcane spell list. You can cast this spell as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.",
    "src": "Guns & Gears",
    "lic": "ORC",
-   "race": "automaton"
+   "race": "automaton",
+   "short": "You gain one arcane cantrip you can cast at will. It is heightened to half your level, rounded up."
   },
   {
    "id": "monstrous-skeleton",
@@ -633,7 +674,8 @@
    "text": "Inhuman skeletons are often created for both their deadly physical attacks and their terrifying appearances. Beasts and monstrous humanoids with the strangest skeletons tend to be the centerpiece of the collection of a necromancer skilled enough to raise one. You gain a claw, horn, tail, or wing unarmed attack that deals 1d6 damage. A claw deals slashing damage, a horn deals piercing damage, and a tail or wing deals bludgeoning damage. This unarmed attack is in the brawling group and has the finesse and unarmed traits.",
    "src": "Book of the Dead",
    "lic": "OGL",
-   "race": "skeleton"
+   "race": "skeleton",
+   "short": "You gain one unarmed attack that deals 1d6 damage, finesse. Choose a claw (slashing), horn (piercing), tail or wing (bludgeoning)."
   },
   {
    "id": "moonborn",
@@ -671,7 +713,8 @@
    "text": "You come from a line of tengu ascetics, leaving you with a link to the spirits of the world and the Great Beyond. You can cast the Vitality Lash cantrip as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. Each time you cast a spell from a tengu heritage or ancestry feat, you can decide whether it's a divine or primal spell.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "tengu"
+   "race": "tengu",
+   "short": "You can cast the Vitality Lash cantrip at will. It is heightened to half your level, rounded up.\nSpells from your tengu heritage and feats can be divine or primal."
   },
   {
    "id": "nomadic-halfling",
@@ -679,7 +722,8 @@
    "text": "Your ancestors have traveled from place to place for generations, never content to settle down. You gain two additional languages of your choice, chosen from among the common and uncommon languages available to you, and every time you take the Multilingual feat, you gain another new language.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "halfling"
+   "race": "halfling",
+   "short": "You know two more languages, and one more each time you take the Multilingual feat."
   },
   {
    "id": "rainfall-orc",
@@ -687,7 +731,8 @@
    "text": "You were born in a rain forest with only tangles of trees providing protection from torrential rainstorms and flash floods. You've learned to move adeptly through jungle terrain and resist the various ailments common in humid environs. You gain a +2 circumstance bonus to Athletics checks to Climb or Swim and a +1 circumstance bonus to saving throws against diseases.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "orc"
+   "race": "orc",
+   "short": "+2 circumstance bonus to Athletics to Climb or Swim.\n+1 circumstance bonus to saves against disease."
   },
   {
    "id": "razortooth-goblin",
@@ -695,7 +740,8 @@
    "text": "Your family's teeth are formidable weapons. You gain a jaws unarmed attack that deals 1d6 piercing damage. Your jaws are in the brawling group and have the finesse and unarmed traits.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "goblin"
+   "race": "goblin",
+   "short": "Jaws attack: 1d6 piercing, finesse."
   },
   {
    "id": "rock-dwarf",
@@ -703,7 +749,8 @@
    "text": "Your ancestors lived and worked among the ancient stones of the mountains or the depths of the earth. This makes you solid as a rock when you plant your feet. You gain a +2 circumstance bonus to your Fortitude or Reflex DC against attempts to Reposition, Shove, or Trip you. This bonus also applies to saving throws against spells or effects that attempt to force you to move or knock you Prone.\nIn addition, if any effect would force you to move 10 feet or more, you are moved only half the distance.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "dwarf"
+   "race": "dwarf",
+   "short": "+2 circumstance bonus against being Repositioned, Shoved, Tripped, knocked prone or moved by force.\nAnything that would move you 10 feet or more moves you half as far."
   },
   {
    "id": "sandstrider-lizardfolk",
@@ -711,7 +758,8 @@
    "text": "Your thick scales help you retain water and combat the sun's glare. You gain fire resistance equal to half your level (minimum 1). Environmental heat effects are one step less extreme for you, and you can go 10 times as long as normal before you are affected by starvation or thirst. However, unless you wear protective gear or take shelter, environmental cold effects are one step more extreme for you.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "lizardfolk"
+   "race": "lizardfolk",
+   "short": "Fire resistance equal to half your level (minimum 1).\nEnvironmental heat is one step less extreme for you. Cold is one step more extreme unless you have shelter or protective gear.\nYou last 10 times longer without food or water."
   },
   {
    "id": "seer-elf",
@@ -719,7 +767,8 @@
    "text": "You have an inborn ability to detect and understand magical phenomena. You can cast the Detect Magic cantrip as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\nIn addition, you gain a +1 circumstance bonus to checks to Identify Magic and to Decipher Writing of a magical nature. These skill actions typically use the Arcana, Nature, Occultism, or Religion skill.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "elf"
+   "race": "elf",
+   "short": "You can cast the Detect Magic cantrip at will. It is heightened to half your level, rounded up.\n+1 circumstance bonus to Identify Magic and to Decipher magical Writing."
   },
   {
    "id": "sensate-gnome",
@@ -727,7 +776,8 @@
    "text": "You see all colors as brighter, hear all sounds as richer, and especially smell all scents with incredible detail. You gain a special sense: imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine the exact location of a creature. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind.\nIn addition, you gain a +2 circumstance bonus to Perception checks whenever you're trying to locate an undetected creature that is within the range of your scent.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "gnome"
+   "race": "gnome",
+   "short": "You smell creatures within 30 feet (imprecise scent).\n+2 circumstance bonus to Perception to find undetected creatures in that range."
   },
   {
    "id": "sewer-rat",
@@ -735,7 +785,8 @@
    "text": "You come from a long line of ratfolk with a community based in the sewers beneath a large settlement. You are immune to the disease putrid plague. You gain a +1 circumstance bonus to saving throws against diseases and poisons. If you roll a success on a saving throw against a disease or poison, you get a critical success instead. If you have a different ability that would improve the save in this way (such as the Battle Hardened fighter class feature), if you roll a critical failure on the save you get a failure instead.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "ratfolk"
+   "race": "ratfolk",
+   "short": "You are immune to putrid plague.\n+1 circumstance bonus to saves against disease and poison, and a success becomes a critical success."
   },
   {
    "id": "shadow-rat",
@@ -748,7 +799,8 @@
      "intimidation"
     ]
    },
-   "race": "ratfolk"
+   "race": "ratfolk",
+   "short": "You become trained in Intimidation, and can Coerce and Demoralize animals without a shared language.\nAnimals like you one step less than normal."
   },
   {
    "id": "sharpshooter-automaton",
@@ -756,7 +808,8 @@
    "text": "Your lithe, humanoid shape is designed for speed and accuracy suitable for ranged combat. You gain the Automaton Aim action.",
    "src": "Guns & Gears",
    "lic": "ORC",
-   "race": "automaton"
+   "race": "automaton",
+   "short": "You gain the Automaton Aim action, for ranged attacks."
   },
   {
    "id": "skilled-human",
@@ -767,7 +820,8 @@
    "race": "human",
    "fx": {
     "train": 1
-   }
+   },
+   "short": "You become trained in one skill of your choice, and an expert in it at level 5."
   },
   {
    "id": "skyborn-tengu",
@@ -775,7 +829,8 @@
    "text": "Your bones may be especially light, you may be a rare tengu with wings, or your connection to the spirits of wind and sky might be stronger than most, slowing your descent through the air. You take no damage from falling, regardless of the distance you fall.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "tengu"
+   "race": "tengu",
+   "short": "You take no damage from falling."
   },
   {
    "id": "snow-goblin",
@@ -783,7 +838,8 @@
    "text": "You are acclimated to living in frigid lands and have skin ranging from sky blue to navy in color, as well as blue fur. You gain cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "goblin"
+   "race": "goblin",
+   "short": "Cold resistance equal to half your level (minimum 1).\nEnvironmental cold is one step less extreme for you."
   },
   {
    "id": "snow-rat",
@@ -791,7 +847,8 @@
    "text": "You have a thicker coat and bulkier frame to defend against the cold, granting you cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "ratfolk"
+   "race": "ratfolk",
+   "short": "Cold resistance equal to half your level (minimum 1).\nEnvironmental cold is one step less extreme for you."
   },
   {
    "id": "stormtossed-tengu",
@@ -799,7 +856,8 @@
    "text": "Whether due to a blessing from Hei Feng or hatching from your egg during a squall, you are resistant to storms. You gain electricity resistance equal to half your level (minimum 1). You automatically succeed at the flat check to target a Concealed creature if that creature is concealed only by rain or fog.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "tengu"
+   "race": "tengu",
+   "short": "Electricity resistance equal to half your level (minimum 1).\nRain and fog don’t conceal creatures from your attacks."
   },
   {
    "id": "strong-blooded-dwarf",
@@ -807,7 +865,8 @@
    "text": "Your blood runs hearty and strong, and you can shake off toxins. You gain poison resistance equal to half your level (minimum 1), and each of your successful saving throws against a poison affliction reduces its stage by 2, or by 1 for a virulent poison. Each critical success against an ongoing poison reduces its stage by 3, or by 2 for a virulent poison.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "dwarf"
+   "race": "dwarf",
+   "short": "Poison resistance equal to half your level (minimum 1).\nA successful save lowers a poison by 2 stages, and a critical success by 3. Virulent poisons drop one stage less."
   },
   {
    "id": "sturdy-skeleton",
@@ -818,7 +877,8 @@
    "fx": {
     "ancestryHp": 10
    },
-   "race": "skeleton"
+   "race": "skeleton",
+   "short": "You gain 10 Hit Points from your race instead of 6, and the Diehard feat."
   },
   {
    "id": "taloned-tengu",
@@ -826,7 +886,8 @@
    "text": "Your talons are every bit as sharp and strong as your beak. You gain a talons unarmed attack that deals 1d4 slashing damage. Your talons are in the brawling group and have the agile, finesse, unarmed, and versatile P traits.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "tengu"
+   "race": "tengu",
+   "short": "Talons attack: 1d4 slashing, agile, finesse, versatile P."
   },
   {
    "id": "tunnel-rat",
@@ -834,7 +895,8 @@
    "text": "You can easily compress your body and squeeze through gaps. You gain the Quick Squeeze feat as a bonus feat, even if you aren't trained in Acrobatics. Tight spaces not tight enough to require the Squeeze action aren't difficult terrain for you.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "ratfolk"
+   "race": "ratfolk",
+   "short": "You gain the Quick Squeeze feat.\nTight spaces aren’t difficult terrain unless you have to Squeeze."
   },
   {
    "id": "twilight-halfling",
@@ -845,7 +907,8 @@
    "race": "halfling",
    "fx": {
     "vision": "low"
-   }
+   },
+   "short": "You gain low-light vision."
   },
   {
    "id": "umbral-gnome",
@@ -856,7 +919,8 @@
    "race": "gnome",
    "fx": {
     "vision": "dark"
-   }
+   },
+   "short": "You gain darkvision."
   },
   {
    "id": "unbreakable-goblin",
@@ -867,7 +931,8 @@
    "fx": {
     "ancestryHp": 10
    },
-   "race": "goblin"
+   "race": "goblin",
+   "short": "You gain 10 Hit Points from your race instead of 6.\nFalls hurt you as if you fell half the distance."
   },
   {
    "id": "unseen-lizardfolk",
@@ -875,7 +940,8 @@
    "text": "You can change your skin color to blend in with your surroundings, making minor shifts with a single action and dramatic changes over the course of an hour. When you're in an area where your coloration is roughly similar to the environment (for instance, forest green in a forest), you can use the minor, single-action application of this ability to make localized changes that help you blend into your surroundings, gaining a +2 circumstance bonus to Stealth checks until your surroundings change in coloration or pattern.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "lizardfolk"
+   "race": "lizardfolk",
+   "short": "You can change the color of your skin.\nWhen you roughly match your surroundings, spend 1 action to gain a +2 circumstance bonus to Stealth until they change."
   },
   {
    "id": "versatile-human",
@@ -886,7 +952,8 @@
    "race": "human",
    "fx": {
     "slot": "general"
-   }
+   },
+   "short": "You gain a general feat of your choice."
   },
   {
    "id": "warrior-automaton",
@@ -894,7 +961,8 @@
    "text": "Sporting a bulkier, powerful design, your body has been designed for combat. You have a bulky, humanoid shape. The damage die for your fist increases to 1d6 instead of 1d4. You don't take a penalty when making a lethal attack with your fist or any other unarmed attack.",
    "src": "Guns & Gears",
    "lic": "ORC",
-   "race": "automaton"
+   "race": "automaton",
+   "short": "Your fist deals 1d6 damage instead of 1d4.\nYou take no penalty for making lethal unarmed attacks."
   },
   {
    "id": "wavediver-tengu",
@@ -902,7 +970,8 @@
    "text": "You're one of the rare tengu who can cut through water like a bird through air, and you often lurk in rivers or oceans where few expect you. You gain a swim Speed of 15 feet.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "tengu"
+   "race": "tengu",
+   "short": "You gain a swim Speed of 15 feet."
   },
   {
    "id": "wellspring-gnome",
@@ -910,7 +979,8 @@
    "text": "Some other source of magic has a greater hold on you than the primal magic of your fey lineage does. This connection might come from an occult plane or an ancient occult song; a deity, celestial, or fiend; magical effluent left behind by a mage war; or ancient rune magic.\nChoose arcane, divine, or occult. You gain one cantrip from that magical tradition's spell list. You can cast this spell as an innate spell at will, as a spell of your chosen tradition. A cantrip is heightened to a spell rank equal to half your level rounded up. Whenever you gain a primal innate spell from a gnome ancestry feat, change its tradition from primal to your chosen tradition.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "gnome"
+   "race": "gnome",
+   "short": "You gain one arcane, divine or occult cantrip you can cast at will. It is heightened to half your level, rounded up.\nPrimal spells from your gnome feats change to the tradition you chose."
   },
   {
    "id": "wetlander-lizardfolk",
@@ -918,7 +988,8 @@
    "text": "Your family is descended from the most common lizardfolk heritage, and you are accustomed to aquatic environments. You gain a 15-foot swim Speed.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "lizardfolk"
+   "race": "lizardfolk",
+   "short": "You gain a swim Speed of 15 feet."
   },
   {
    "id": "whisper-elf",
@@ -926,7 +997,8 @@
    "text": "Your ears are finely tuned, able to detect even the slightest whispers of sound. You gain a +2 circumstance bonus when using the Seek action to find Hidden or Undetected creatures within 30 feet of you. When you target an opponent that is Concealed from you or hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one. This benefit doesn't apply if you can't hear or if the creature is incapable of making sound (for example, if it's affected by a Silence spell).",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "elf"
+   "race": "elf",
+   "short": "+2 circumstance bonus to Seek hidden or undetected creatures within 30 feet.\nThe flat check to target a concealed creature is DC 3, and DC 9 for a hidden one.\nNeither works if you can’t hear them."
   },
   {
    "id": "wildwood-halfling",
@@ -934,7 +1006,8 @@
    "text": "You hail from deep within a jungle or forest, and you've learned how to use your small size to wriggle through undergrowth and other obstacles. You ignore any difficult terrain caused by plants and fungi, such as bushes, vines, and undergrowth.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "halfling"
+   "race": "halfling",
+   "short": "You ignore difficult terrain made of plants and fungi."
   },
   {
    "id": "winter-orc",
@@ -947,7 +1020,8 @@
      "survival"
     ]
    },
-   "race": "orc"
+   "race": "orc",
+   "short": "You become trained in Survival.\nEnvironmental cold is one step less extreme for you."
   },
   {
    "id": "woodland-elf",
@@ -955,7 +1029,8 @@
    "text": "You're adapted to life in the forest, the deep jungle, or a similar environment, and you know how to climb trees and use foliage to your advantage. When Climbing trees, vines, and other foliage, you move at half your Speed on a success and at full Speed on a critical success (and you move at full Speed on a success if you have Quick Climb). This doesn't affect you if you're using a climb Speed.\nYou can always use the Take Cover action when you are within forest terrain to gain cover, even if you're not next to an obstacle you can Take Cover behind.",
    "src": "Player Core",
    "lic": "ORC",
-   "race": "elf"
+   "race": "elf",
+   "short": "You climb trees and vines at half Speed on a success, and full Speed on a critical success.\nIn a forest, you can always Take Cover."
   },
   {
    "id": "woodstalker-lizardfolk",
@@ -963,7 +1038,8 @@
    "text": "You move easily through thick forest and jungle, using every branch or bush. You can always use the Take Cover action when in forest or jungle terrain to gain cover, even if you're not next to an obstacle you would normally be able to Take Cover behind. You gain the Terrain Stalker feat, even if you're not trained in Stealth, and you must choose underbrush as your chosen terrain.",
    "src": "Player Core 2",
    "lic": "ORC",
-   "race": "lizardfolk"
+   "race": "lizardfolk",
+   "short": "In a forest or jungle, you can always Take Cover.\nYou gain the Terrain Stalker feat for underbrush."
   }
  ],
  "illnesses": [

@@ -1,6 +1,6 @@
 import * as E from './engine.js';
 import { h, modal, closeModal } from './dom.js';
-import { note, lines } from './marks.js';
+import { note, lines, brief } from './marks.js';
 import { gearEditor } from './gear.js';
 import { describe } from './app.js';
 
@@ -40,11 +40,11 @@ export function builder(ctx, c, step) {
     const own = R.races.heritages.filter((x) => x.race === c.race), mixed = R.races.heritages.filter((x) => x.mixed && x.mixed.includes(c.race)), any = R.races.heritages.filter((x) => x.any);
     const rolled = R.races.illnesses.filter((x) => !x.chosen);
     const setHer = (v) => { c.heritage = v; const n = R.heritage.get(v); c.mark = ''; if (!(n && n.mixed)) c.illness = c.brain = ''; };
-    const herb = (x) => radio('heritage', x.id, c.heritage, x.name + (x.alias ? ` (${x.alias})` : ''), setHer, x.rarity ? h('span', { class: 'tag' }, 'Ask your GM') : null, c.heritage === x.id ? lines(x.text) : h('p', null, x.text.split('\n')[0].split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.')));
+    const herb = (x) => radio('heritage', x.id, c.heritage, x.name + (x.alias ? ` (${x.alias})` : ''), setHer, x.rarity ? h('span', { class: 'tag' }, 'Ask your GM') : null, c.heritage === x.id ? brief(x, x.id) : lines(x.short || x.text));
     return [
       h('h2', null, 'Race'), h('p', { class: 'dim' }, 'Race sets the body’s statistics.'),
       h('div', { class: 'choices' }, R.races.races.map((x) => radio('race', x.id, c.race, x.name, (v) => { if (c.race !== v) { c.race = v; c.boosts.race = []; const k = R.heritage.get(c.heritage); if (k && !k.any && !(k.mixed && k.mixed.includes(v))) { c.heritage = c.illness = c.brain = ''; } } },
-        x.rarity !== 'common' ? h('span', { class: 'tag' }, `${E.cap(x.rarity)}: ask your GM`) : null, h('p', null, x.apart + '.'), h('p', { class: 'small' }, `${x.hp} HP, ${x.speed} ft, ${x.vision.toLowerCase()}. ${[...x.boosts.map((b) => '+' + short[b]), `+${x.free} free`, ...x.flaws.map((b) => '–' + short[b])].join(', ')}`), c.race === x.id ? [h('p', { class: 'small' }, `How families differ: ${x.differ[0].toLowerCase() + x.differ.slice(1)}.`), x.features.map((f) => h('p', { class: 'small' }, h('b', null, f.name + '. '), f.text))] : null))), at('race'),
+        x.rarity !== 'common' ? h('span', { class: 'tag' }, `${E.cap(x.rarity)}: ask your GM`) : null, h('p', null, x.apart + '.'), h('p', { class: 'small' }, `${x.hp} HP, ${x.speed} ft, ${x.vision === 'Normal' ? 'normal vision' : x.vision.toLowerCase()}. ${[...x.boosts.map((b) => '+' + short[b]), `+${x.free} free`, ...x.flaws.map((b) => '–' + short[b])].join(', ')}`), c.race === x.id ? [h('p', { class: 'small' }, `How families differ: ${x.differ[0].toLowerCase() + x.differ.slice(1)}.`), x.features.map((f) => h('div', { class: 'trait' }, h('b', null, f.name), brief(f, f.name)))] : null))), at('race'),
       r ? [h('h2', null, 'Heritage'), h('div', { class: 'choices' }, own.map(herb)), mixed.length ? [h('h3', null, 'Mixed parentage'), h('p', { class: 'dim' }, 'Rare, and usually sterile. Most are born with an illness.'), h('div', { class: 'choices' }, mixed.map(herb))] : null, h('h3', null, 'Any race'), h('div', { class: 'choices' }, any.map(herb)), at('heritage')] : null,
       he && he.marks ? [h('h3', null, 'The mark'), h('div', { class: 'choices' }, he.marks.map((m) => radio('mark', m.id, c.mark, m.name, (v) => { c.mark = v; }, h('p', null, m.text)))), at('mark')] : null,
       he && he.mixed ? [h('h3', null, 'Illness from birth'), h('button', { type: 'button', class: 'plain', onclick: () => { c.illness = rolled[Math.floor(Math.random() * rolled.length)].id; save(); } }, 'Roll 1d6'), h('div', { class: 'choices' }, R.races.illnesses.map((m, n) => radio('illness', m.id, c.illness, m.chosen ? m.name : `${n + 1}. ${m.name}`, (v) => { c.illness = v; }, m.text ? h('p', null, m.text + '.') : null))), c.illness === 'unformed-brain' ? text('brain', 'What they can’t do', { draw: true }) : null, at('brain')] : null, at('illness'),
@@ -54,7 +54,7 @@ export function builder(ctx, c, step) {
   }
   function bgStep() {
     return [h('p', { class: 'dim' }, 'Work done before now, and one thing seen while doing it.'), h('div', { class: 'choices' }, R.backgrounds.map((b) => { const f = R.feat.get(b.feat); return radio('background', b.id, c.background, b.name, (v) => { if (c.background !== v) { c.background = v; c.boosts.bg = []; } },
-      h('p', { class: 'saw' }, b.saw + '.'), h('p', { class: 'small' }, `+${b.boost.map((x) => short[x]).join(' or ')}, +1 free. ${E.cap(b.skill)}, ${b.lore}. Feat: ${f.name}.`), c.background === b.id ? h('p', { class: 'small' }, h('b', null, f.name + '. '), f.text) : null); })), at('background')];
+      h('p', { class: 'saw' }, b.saw + '.'), h('p', { class: 'small' }, `+${b.boost.map((x) => short[x]).join(' or ')}, +1 free. ${E.cap(b.skill)}, ${b.lore}.`), c.background === b.id ? h('div', { class: 'trait' }, h('b', null, f.name), brief(f, f.id)) : h('p', { class: 'small' }, h('b', null, f.name + ': '), f.short)); })), at('background')];
   }
   function classStep() {
     const k = R.cls.get(c.cls), way = k && (k.ways || []).find((w) => w.id === c.way), opts = k ? k.skillPick || (way && way.skill) || [] : [];
@@ -139,7 +139,7 @@ export const actText = (a) => a.replace(/^1(?=$|,)/, '1 action').replace(/^([23]
 export const meta = (f) => [`level ${f.level}`, f.act ? actText(f.act) : null, f.suits ? `suits a ${f.suits}` : null].filter(Boolean).join(', ');
 export function featText(f) {
   const ours = f.src === 'Three Red Moons';
-  return [f.change ? h('p', { class: 'small change' }, h('b', null, 'In Three Red Moons: '), f.change + '.') : null, lines(f.text), f.prereq ? h('p', { class: 'small' }, 'Requires: ' + f.prereq.join('; ')) : null,
+  return [f.change ? h('p', { class: 'small change' }, h('b', null, 'In Three Red Moons: '), f.change + '.') : null, brief(f, f.id), f.prereq ? h('p', { class: 'small' }, 'Requires: ' + f.prereq.join('; ')) : null,
     h('p', { class: 'src' }, ours ? 'Three Red Moons' : [`Pathfinder ${f.src}. `, h('a', { href: nethys(f.official || f.name), target: '_blank', rel: 'noopener noreferrer' }, 'Archives of Nethys')])];
 }
 export function featBlock(f) { return f ? h('details', { 'data-k': 'feat' + f.id }, h('summary', null, f.name, h('span', { class: 'dim' }, ' ' + meta(f))), featText(f)) : null; }
