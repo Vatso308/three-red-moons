@@ -1,13 +1,13 @@
-import * as E from './engine.js?v=1798821807';
-import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js?v=1798821807';
-import { makeStore } from './store.js?v=1798821807';
-import { icon } from './icons.js?v=1798821807';
-import { search } from './pick.js?v=1798821807';
-import { builder, STEPS, portrait } from './builder.js?v=1798821807';
-import { card } from './card.js?v=1798821807';
-import { sheet } from './sheet.js?v=1798821807';
-import { gmPage, addToParty } from './gm.js?v=1798821807';
-const BUILD = 1798821807;
+import * as E from './engine.js?v=1798822370';
+import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js?v=1798822370';
+import { makeStore } from './store.js?v=1798822370';
+import { icon } from './icons.js?v=1798822370';
+import { search } from './pick.js?v=1798822370';
+import { builder, STEPS, portrait } from './builder.js?v=1798822370';
+import { card } from './card.js?v=1798822370';
+import { sheet } from './sheet.js?v=1798822370';
+import { gmPage, addToParty } from './gm.js?v=1798822370';
+const BUILD = 1798822370;
 
 const FILES = ['version', 'races', 'backgrounds', 'classes', 'feats', 'armory', 'rules', 'actions'];
 const base = () => location.origin + location.pathname;
@@ -75,7 +75,7 @@ async function main() {
     fill();
     return [h('div', { class: 'pagehead' }, h('h1', null, 'Characters'), search('Search characters', () => find, (v) => { find = v; fill(); }), h('a', { class: 'round blue', href: '#/new', 'aria-label': 'New character', title: 'New character' }, icon('plus')), h('button', { type: 'button', class: 'round', 'aria-label': 'Import .json', title: 'Import .json', onclick: importFiles }, icon('upload'))),
       box, h('p', { class: 'small dim' }, 'Characters are saved in this browser only. Export a .json file to keep a backup or to move to another device.'),
-      h('details', { class: 'paper pad1 posted', 'data-k': 'notice' }, h('summary', null, 'Posted in every town'), h('ol', { class: 'notice' }, R.rules.notice.map((n) => h('li', null, n))))];
+      h('section', { class: 'paper poster' }, h('p', { class: 'office' }, 'County Records Office'), h('hr', { class: 'dbl' }), h('h2', null, 'Three Red Moons'), h('p', { class: 'kicker' }, 'Posted in every town'), h('hr', { class: 'dbl' }), h('ol', { class: 'notice' }, R.rules.notice.map((n) => h('li', null, n))))];
   }
   function opening(data) {
     const box = h('section', { class: 'paper pad' }, h('p', null, 'Reading the record…'));
@@ -110,6 +110,6 @@ function legalPage(R) {
     h('p', null, 'Three Red Moons is an unofficial, free supplement. It isn’t published, endorsed or approved by Paizo Inc.'),
     h('h2', null, 'ORC License'), h('p', null, 'Game rules from these books are used under the ', h('a', { href: 'licenses/ORC.md' }, 'ORC License'), ', held in the Library of Congress at TX 9-307-067: ', names('ORC'), '. Their authors are credited in each book, © Paizo Inc. The Three Red Moons rules text on this site is Licensed Material under the same license. Its names, story and setting are Reserved Material.'),
     h('h2', null, 'Open Game License 1.0a'), h('p', null, 'Game rules from these older books are Open Game Content under the ', h('a', { href: 'licenses/OGL.md' }, 'Open Game License'), ': ', names('OGL'), '. Each feat on the site names the book it comes from.'),
-    h('h2', null, 'Fonts'), h('p', null, 'Montserrat, Bevan, Anton and Old Standard are under the SIL Open Font License. Special Elite is under the Apache License 2.0.'));
+    h('h2', null, 'Fonts'), h('p', null, 'Bevan, Anton and Old Standard are under the SIL Open Font License. Special Elite is under the Apache License 2.0.'));
 }
 main();
