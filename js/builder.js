@@ -32,7 +32,7 @@ export function builder(ctx, c, step) {
       h('label', null, 'Level', h('select', { 'data-f': 'lvl', onchange: (e) => { c.level = +e.target.value; save(); } }, Array.from({ length: E.MAX_LEVEL }, (_, n) => h('option', { value: n + 1, selected: c.level === n + 1 }, n + 1)))),
       h('a', { href: '#/card/' + c.id }, 'Player card'));
   }
-  function text(key, label, o = {}) { return h('label', null, label, o.rows ? h('textarea', { rows: o.rows, maxlength: o.max || 4000, 'data-f': key, onchange: (e) => { c[key] = e.target.value; quiet(); if (o.draw) ctx.draw(); } }, c[key]) : h('input', { type: 'text', maxlength: 200, 'data-f': key, value: c[key], placeholder: o.hint || '', onchange: (e) => { c[key] = e.target.value; quiet(); if (o.draw) ctx.draw(); } })); }
+  function text(key, label, o = {}) { return h('label', null, label, o.rows ? h('textarea', { rows: o.rows, maxlength: o.max || 4000, 'data-f': key, onchange: (e) => { c[key] = e.target.value; quiet(); if (o.draw) ctx.draw(); } }, c[key]) : h('input', { type: 'text', maxlength: 200, 'data-f': key, value: c[key], placeholder: o.hint || '', ...(o.options ? { list: 'dl-' + key } : {}), onchange: (e) => { c[key] = e.target.value; quiet(); if (o.draw) ctx.draw(); } }), o.options ? h('datalist', { id: 'dl-' + key }, o.options.map((x) => h('option', { value: x }))) : null); }
   function radio(name, val, cur, title, set, ...more) { return h('label', { class: 'choice' + (cur === val ? ' on' : '') }, h('input', { type: 'radio', name, 'data-f': name + val, checked: cur === val, onchange: () => { set(val); save(); } }), h('div', null, h('b', null, title), more)); }
 
   function raceStep() {
@@ -48,7 +48,7 @@ export function builder(ctx, c, step) {
       he && he.marks ? [h('h3', null, 'The mark'), h('div', { class: 'choices' }, he.marks.map((m) => radio('mark', m.id, c.mark, m.name, (v) => { c.mark = v; }, h('p', null, m.text)))), at('mark')] : null,
       he && he.mixed ? [h('h3', null, 'Illness from birth'), h('button', { type: 'button', class: 'plain', onclick: () => { c.illness = R.races.illnesses[Math.floor(Math.random() * 6)].id; save(); } }, 'Roll 1d6'), h('div', { class: 'choices' }, R.races.illnesses.map((m, n) => radio('illness', m.id, c.illness, `${n + 1}. ${m.name}`, (v) => { c.illness = v; }, m.text ? h('p', null, m.text + '.') : null)))] : null, at('illness'),
       h('h2', null, 'People'), h('p', { class: 'dim' }, 'Every people has more than one race in it. This sets name, language, faith and home, and changes no numbers.'),
-      h('div', { class: 'grid2' }, text('people', 'People', { hint: 'German, Chinese, Lakota, Tejano' }), text('language', 'Languages'), text('faith', 'Faith'), text('home', 'Home')),
+      h('div', { class: 'grid2' }, text('people', 'People', { hint: 'Yankee, Dixie, German, Lakota', options: ['Yankee', 'Dixie', 'German', 'Chinese', 'Lakota', 'Tejano'] }), text('language', 'Languages'), text('faith', 'Faith'), text('home', 'Home')),
       h('details', { 'data-k': 'brain', open: !!c.brain }, h('summary', null, 'Part of the brain never formed'), h('p', null, R.races.brain), text('brain', 'What they can’t do', { draw: true })), at('brain')];
   }
   function bgStep() {
