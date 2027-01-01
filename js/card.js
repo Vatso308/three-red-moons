@@ -1,13 +1,13 @@
 // The live character sheet. Laid out like Wanderer's Guide, which our players know.
-import * as E from './engine.js?v=1798822370';
-import { h, sure, toast, modal, closeModal, drawer } from './dom.js?v=1798822370';
-import { note, lines, brief } from './marks.js?v=1798822370';
-import { icon, glyph } from './icons.js?v=1798822370';
-import { search, badge } from './pick.js?v=1798822370';
-import { statDrawer, rankBadge } from './stats.js?v=1798822370';
-import { inventory, traitNotes } from './gear.js?v=1798822370';
-import { featText, portrait, field, peopleFields } from './builder.js?v=1798822370';
-import { describe } from './app.js?v=1798822370';
+import * as E from './engine.js?v=1798822455';
+import { h, sure, toast, modal, closeModal, drawer } from './dom.js?v=1798822455';
+import { note, lines, brief } from './marks.js?v=1798822455';
+import { icon, glyph } from './icons.js?v=1798822455';
+import { search, badge } from './pick.js?v=1798822455';
+import { statDrawer, rankBadge } from './stats.js?v=1798822455';
+import { inventory, traitNotes } from './gear.js?v=1798822455';
+import { featText, portrait, field, peopleFields } from './builder.js?v=1798822455';
+import { describe } from './app.js?v=1798822455';
 const SLOT = ['First', 'Second', 'Third'];
 let tab = 'actions', skillQ = '', actQ = '', actF = 'all', featQ = '';
 
@@ -76,7 +76,7 @@ export function card(ctx, c) {
   function detailsTab() {
     const text = (key, label, o) => field(ctx, c, key, label, o), pr = (label, r) => h('div', { class: 'stat' }, h('span', null, label), rankBadge(r)), W = (w) => E.weaponRank(R, c, w);
     return h('div', { class: 'two-pane even' }, h('div', null, h('h4', { class: 'rule' }, h('span', null, 'Information')), text('name', 'Name', { draw: true }), text('player', 'Player'), peopleFields(text), text('grudge', 'Grudge', { hint: 'One name', draw: true }), text('look', 'Appearance', { rows: 4 })),
-      h('div', null, bg ? [h('h4', { class: 'rule' }, h('span', null, 'Background')), h('p', null, h('b', null, bg.name + '. '), bg.saw + '.')] : null, h('h4', { class: 'rule' }, h('span', null, 'Proficiencies')), h('div', { class: 'statlist' }, ['simple', 'martial', 'advanced'].map((p) => pr(`${E.cap(p)} Guns`, W({ t: 'gun', prof: p }))), ['simple', 'martial', 'advanced'].map((p) => pr(`Other ${E.cap(p)} Weapons`, W({ t: 'melee', prof: p }))), pr('Unarmed Attacks', W({ t: 'unarmed', prof: 'unarmed', group: 'brawling' })), ['light', 'medium', 'heavy', 'unarmored'].map((p) => pr(p === 'unarmored' ? 'Unarmored Defense' : `${E.cap(p)} Armor`, d.armorRanks[p])))));
+      h('div', null, bg ? [h('h4', { class: 'rule' }, h('span', null, 'Background')), h('p', null, h('b', null, bg.name + '. '), bg.saw + '.')] : null, h('h4', { class: 'rule' }, h('span', null, 'Proficiencies')), h('div', { class: 'statlist' }, ['simple', 'martial', 'advanced'].map((p) => pr(`${E.cap(p)} Guns`, W({ t: 'gun', prof: p }))), way && way.fx && way.fx.twoHandGuns ? pr('Two-Handed Guns', W({ t: 'gun', prof: 'martial', hands: 2 })) : null, ['simple', 'martial', 'advanced'].map((p) => pr(`Other ${E.cap(p)} Weapons`, W({ t: 'melee', prof: p }))), pr('Unarmed Attacks', W({ t: 'unarmed', prof: 'unarmed', group: 'brawling' })), ['light', 'medium', 'heavy', 'unarmored'].map((p) => pr(p === 'unarmored' ? 'Unarmored Defense' : `${E.cap(p)} Armor`, d.armorRanks[p])))));
   }
   const TABS = [['actions', 'Skills & Actions', 'skills', actionsTab], ['inventory', 'Inventory', 'bag', () => inventory(ctx, c, save)], ['feats', 'Feats & Features', 'feats', featsTab], ['details', 'Details', 'details', detailsTab], ['notes', 'Notes', 'notes', () => h('textarea', { rows: 14, maxlength: 20000, 'aria-label': 'Notes', placeholder: 'Notes', 'data-f': 'notes', onchange: (e) => { c.notes = e.target.value; ctx.store.save(c); } }, c.notes)]];
 

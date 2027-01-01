@@ -317,6 +317,19 @@
 "short": "Heal someone in a fight with a Medicine check, using the Treat Wounds DCs. You need a healer’s toolkit, and it works once a day on each person."
 },
 {
+"id": "bayonet-drill",
+"name": "Bayonet Drill",
+"level": 1,
+"act": "Passive",
+"text": "You can fix or remove a bayonet with one Interact action, and it doesn’t use a mod slot. Your bayonet deals 1d8 damage.",
+"kind": "class",
+"cls": [
+"fighter"
+],
+"src": "Three Red Moons",
+"suits": "Soldier"
+},
+{
 "id": "beast-trainer",
 "name": "Beast Trainer",
 "text": "You have an impressive innate ability to tame and command ferocious beasts. You become trained in the Nature skill and gain your choice of the Pet general feat or the Train Animal skill feat.",
@@ -1403,7 +1416,8 @@
 "cls": [
 "fighter"
 ],
-"src": "Three Red Moons"
+"src": "Three Red Moons",
+"suits": "Ironclad"
 },
 {
 "id": "halfling-lore",
@@ -1930,6 +1944,19 @@
 "kind": "skill"
 },
 {
+"id": "one-each",
+"name": "One Each",
+"level": 1,
+"act": "2",
+"text": "Make one Strike with each gun, against two different targets. The second takes a –2 penalty unless that gun is agile. Your multiple attack penalty doesn’t increase until you’ve made both.",
+"kind": "class",
+"cls": [
+"gunslinger"
+],
+"src": "Three Red Moons",
+"suits": "Two-Gun"
+},
+{
 "id": "one-toed-hop",
 "name": "One-Toed Hop",
 "text": "Assuming a peculiar stance, you make a short hop on each toe. You make a vertical Leap without triggering reactions that can be triggered by move actions or upon leaving or entering a square.",
@@ -2111,13 +2138,13 @@
 "name": "Pistol-Whip",
 "level": 1,
 "act": "1",
-"text": "Make a melee Strike with your gun for 1d6 bludgeoning damage, using your firearm proficiency. If it hits, the target is off-guard against your next Strike with that gun this turn.",
+"text": "Make a melee Strike with a gun you’re holding for 1d6 bludgeoning damage, using your melee proficiency. If it hits, the target is off-guard against your next melee Strike this turn.",
 "kind": "class",
 "cls": [
-"gunslinger"
+"fighter"
 ],
 "src": "Three Red Moons",
-"suits": "Drifter"
+"suits": "Brawler"
 },
 {
 "id": "play-dead",
@@ -3387,6 +3414,19 @@
 "kind": "skill"
 },
 {
+"id": "border-shift",
+"name": "Border Shift",
+"level": 2,
+"act": "1, flourish",
+"text": "Strike with one gun, then reload the other or clear a jam in it. Only the gun you fire has to be loaded.",
+"kind": "class",
+"cls": [
+"gunslinger"
+],
+"src": "Three Red Moons",
+"suits": "Two-Gun"
+},
+{
 "id": "brutish-shove",
 "name": "Brutish Shove",
 "text": "**Requirements** You are wielding a two-handed melee weapon.\nUsing the momentum of your last attack to throw your weight into another, you make your opponent stumble back. Make a Strike with a two-handed melee weapon. If you hit a target that is your size or smaller, that creature is Off-Guard until the end of your current turn, and you can automatically Shove it, with the same benefits as the Shove action (including the critical success effect, if your Strike was a critical hit). If you move to follow the target, your movement doesn't trigger reactions.\nThis Strike has the following failure effect.\n**Failure** The target becomes Off-Guard until the end of your current turn.",
@@ -3531,7 +3571,8 @@
 "cls": [
 "fighter"
 ],
-"src": "Three Red Moons"
+"src": "Three Red Moons",
+"suits": "Soldier"
 },
 {
 "id": "dragging-strike",
@@ -3828,6 +3869,19 @@
 "kind": "skill"
 },
 {
+"id": "make-a-racket",
+"name": "Make a Racket",
+"level": 2,
+"act": "1",
+"text": "Beat on your armor. Up to two enemies within 30 feet that can hear you attempt a Will save against your class DC. If they fail, they take a –2 circumstance penalty to attack anyone but you until your next turn. Mindless undead always fail.",
+"kind": "class",
+"cls": [
+"fighter"
+],
+"src": "Three Red Moons",
+"suits": "Ironclad"
+},
+{
 "id": "muzzle-flash",
 "name": "Muzzle Flash",
 "level": 2,
@@ -4053,13 +4107,13 @@
 "name": "Sand in the Eyes",
 "level": 2,
 "act": "1",
-"text": "Attempt a Thievery check against the Fortitude DC of an adjacent enemy that uses its eyes. On a success, it’s dazzled until the end of its next turn. On a critical success, it’s blinded until it spends an action wiping them clean.",
+"text": "Attempt an Athletics or Thievery check against the Fortitude DC of an adjacent enemy that uses its eyes. On a success, it’s dazzled until the end of its next turn. On a critical success, it’s blinded until it spends an action wiping them clean.",
 "kind": "class",
 "cls": [
-"gunslinger"
+"fighter"
 ],
 "src": "Three Red Moons",
-"suits": "Drifter"
+"suits": "Brawler"
 },
 {
 "id": "shadow-mark",
@@ -4519,8 +4573,7 @@
 "cls": [
 "gunslinger"
 ],
-"src": "Three Red Moons",
-"suits": "Drifter"
+"src": "Three Red Moons"
 },
 {
 "id": "double-shot",
@@ -4599,7 +4652,8 @@
 "cls": [
 "fighter"
 ],
-"src": "Three Red Moons"
+"src": "Three Red Moons",
+"suits": "Brawler"
 },
 {
 "id": "instant-backup",
@@ -4636,6 +4690,19 @@
 "fighter"
 ],
 "change": "Open to everyone, and covers bottled tonics"
+},
+{
+"id": "keep-their-heads-down",
+"name": "Keep Their Heads Down",
+"level": 4,
+"act": "2",
+"text": "Fire two rounds from each gun at a 10-foot burst within 40 feet. Each enemy there attempts a Will save against your class DC. On a failure, it drops prone or takes a –2 circumstance penalty to attack rolls until the start of your next turn, whichever it prefers. Mindless enemies ignore this.",
+"kind": "class",
+"cls": [
+"gunslinger"
+],
+"src": "Three Red Moons",
+"suits": "Two-Gun"
 },
 {
 "id": "knock-sense",
@@ -4831,7 +4898,8 @@
 "cls": [
 "fighter"
 ],
-"src": "Three Red Moons"
+"src": "Three Red Moons",
+"suits": "Ironclad"
 },
 {
 "id": "twin-parry",
@@ -4849,6 +4917,19 @@
 "cls": [
 "fighter"
 ]
+},
+{
+"id": "watch-the-door",
+"name": "Watch the Door",
+"level": 4,
+"act": "1",
+"text": "Choose a door, window or other 10-foot gap in your gun’s first range increment. Until your next turn, you can use your reaction to Strike the first enemy who enters it.",
+"kind": "class",
+"cls": [
+"fighter"
+],
+"src": "Three Red Moons",
+"suits": "Soldier"
 },
 {
 "id": "adaptive-adept",
@@ -5570,7 +5651,8 @@
 "cls": [
 "fighter"
 ],
-"src": "Three Red Moons"
+"src": "Three Red Moons",
+"suits": "Ironclad"
 },
 {
 "id": "cauterize",
@@ -5591,6 +5673,19 @@
 "change": "Can also stop a downed ally from bleeding out, with no check"
 },
 {
+"id": "crossfire",
+"name": "Crossfire",
+"level": 6,
+"act": "Passive",
+"text": "When you hit an enemy with one gun, it’s off-guard against your next Strike with the other gun this turn.",
+"kind": "class",
+"cls": [
+"gunslinger"
+],
+"src": "Three Red Moons",
+"suits": "Two-Gun"
+},
+{
 "id": "dazing-blow",
 "name": "Dazing Blow",
 "text": "**Requirements** You have a creature Grabbed.\nYou pummel a held foe, hoping to stagger them. Make a melee Strike against a creature you have grabbed. The weapon damage from this Strike is bludgeoning damage. If the Strike hits, the creature must attempt a Fortitude save against your class DC; this is an incapacitation effect.\n**Critical Success** The creature is unaffected.\n**Success** The creature is Stunned 1.\n**Failure** The creature is Stunned 2.\n**Critical Failure** The creature is Stunned 3.",
@@ -5606,6 +5701,19 @@
 "cls": [
 "fighter"
 ]
+},
+{
+"id": "dig-in",
+"name": "Dig In",
+"level": 6,
+"act": "2",
+"text": "Pile up dirt, furniture or bodies. You and allies next to you have standard cover against ranged attacks from one direction until you leave the spot.",
+"kind": "class",
+"cls": [
+"fighter"
+],
+"src": "Three Red Moons",
+"suits": "Soldier"
 },
 {
 "id": "disarming-stance",
@@ -5645,7 +5753,8 @@
 "kind": "class",
 "cls": [
 "gunslinger"
-]
+],
+"retired": true
 },
 {
 "id": "furious-focus",
@@ -5897,6 +6006,19 @@
 ]
 },
 {
+"id": "throw-him",
+"name": "Throw Him",
+"level": 6,
+"act": "1",
+"text": "Attempt an Athletics check against the Fortitude DC of a creature of your size or smaller that you have grabbed. On a success, you throw it up to 10 feet and it lands prone. If it hits another creature, both take 1d6 bludgeoning damage plus your Strength modifier. If it lands in a trap, the trap goes off.",
+"kind": "class",
+"cls": [
+"fighter"
+],
+"src": "Three Red Moons",
+"suits": "Brawler"
+},
+{
 "id": "triggerbrand-salvo",
 "name": "Triggerbrand Salvo",
 "text": "**Requirements** You're wielding a combination weapon.\nYou slice, stab, or batter your opponent with the melee portion of your combination weapon before pulling the trigger at point-blank range. Make a melee Strike with your combination weapon. If the Strike is successful, you can immediately make a ranged Strike against the same target with that combination weapon, and you get a +2 circumstance bonus to the attack roll. This counts as two attacks toward your multiple attack penalty, but you don't apply the multiple attack penalty until after making both attacks.",
@@ -5945,10 +6067,9 @@
 "text": "Stride. Enemies you’ve hit this turn can’t use reactions triggered by this movement.",
 "kind": "class",
 "cls": [
-"gunslinger"
+"fighter"
 ],
-"src": "Three Red Moons",
-"suits": "Drifter"
+"src": "Three Red Moons"
 },
 {
 "id": "advanced-first-aid",
@@ -6617,6 +6738,19 @@
 ]
 },
 {
+"id": "fire-on-my-word",
+"name": "Fire on My Word",
+"level": 8,
+"act": "2",
+"text": "Make a firearm Strike. One ally holding a loaded gun can use their reaction to Strike the same target with a –2 penalty.",
+"kind": "class",
+"cls": [
+"fighter"
+],
+"src": "Three Red Moons",
+"suits": "Soldier"
+},
+{
 "id": "grit-and-tenacity",
 "name": "Grit and Tenacity",
 "text": "**Frequency** once per hour\n**Trigger** You fail a Fortitude or Will save.\nYou call upon deep reserves of toughness and mental fortitude to power through an otherwise debilitating effect. Reroll the triggering save with a +2 circumstance bonus; you must use the second result.",
@@ -6756,10 +6890,10 @@
 "text": "Each morning, choose one of your Wounds. You ignore its effect that day, but it still fills its slot.",
 "kind": "class",
 "cls": [
-"gunslinger"
+"fighter"
 ],
 "src": "Three Red Moons",
-"suits": "Drifter"
+"suits": "Brawler"
 },
 {
 "id": "positioning-assault",
@@ -6841,7 +6975,8 @@
 "cls": [
 "fighter"
 ],
-"src": "Three Red Moons"
+"src": "Three Red Moons",
+"suits": "Ironclad"
 },
 {
 "id": "sudden-leap",
@@ -6885,6 +7020,19 @@
 ],
 "src": "Three Red Moons",
 "suits": "Sniper"
+},
+{
+"id": "walking-fire",
+"name": "Walking Fire",
+"level": 8,
+"act": "2",
+"text": "Stride up to half your Speed. At any points along the way, Strike once with each gun, against the same target or two different ones. The second Strike takes a –2 penalty unless that gun is agile. Your multiple attack penalty doesn’t increase until you’ve made both.",
+"kind": "class",
+"cls": [
+"gunslinger"
+],
+"src": "Three Red Moons",
+"suits": "Two-Gun"
 },
 {
 "id": "arcane-camouflage",
@@ -7795,6 +7943,19 @@
 ]
 },
 {
+"id": "nobody-moves",
+"name": "Nobody Moves",
+"level": 10,
+"act": "2",
+"text": "Point one gun at each of two enemies within 30 feet. Until your next turn, the first time each of them moves, attacks or reloads, you can Strike it with the gun pointed at it. Each shot uses a reaction, and you gain one extra reaction for this.",
+"kind": "class",
+"cls": [
+"gunslinger"
+],
+"src": "Three Red Moons",
+"suits": "Two-Gun"
+},
+{
 "id": "one-for-each-of-them",
 "name": "One for Each of Them",
 "level": 10,
@@ -7877,6 +8038,19 @@
 ]
 },
 {
+"id": "steady-fire",
+"name": "Steady Fire",
+"level": 10,
+"act": "3",
+"text": "Make three Strikes with a two-handed gun that has at least three rounds loaded. Your multiple attack penalty can’t go beyond –5 for these shots.",
+"kind": "class",
+"cls": [
+"fighter"
+],
+"src": "Three Red Moons",
+"suits": "Soldier"
+},
+{
 "id": "tactical-reflexes",
 "name": "Tactical Reflexes",
 "text": "You are particularly swift at punishing foes who leave you openings. At the start of each of your turns when you regain your actions, you gain an additional reaction that can be used only to make a Reactive Strike.",
@@ -7902,20 +8076,21 @@
 "cls": [
 "fighter"
 ],
-"src": "Three Red Moons"
+"src": "Three Red Moons",
+"suits": "Ironclad"
 },
 {
 "id": "too-close",
 "name": "Too Close",
 "level": 10,
 "act": "Reaction",
-"text": "When an enemy in reach misses you with a melee Strike, Strike back with your gun or your melee weapon. This shot doesn’t trigger reactions.",
+"text": "When an enemy in reach misses you with a melee Strike, make a melee Strike against it.",
 "kind": "class",
 "cls": [
-"gunslinger"
+"fighter"
 ],
 "src": "Three Red Moons",
-"suits": "Drifter"
+"suits": "Brawler"
 },
 {
 "id": "trick-shot",

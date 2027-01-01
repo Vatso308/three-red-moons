@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "date": "2027-01-01",
  "changes": [
   {
@@ -7,6 +7,22 @@
    "date": "2027-01-01",
    "note": "First version: Fighter and Gunslinger, levels 1 to 10.",
    "ids": []
+  },
+  {
+   "version": 2,
+   "date": "2027-01-01",
+   "note": "Fighters choose a subclass: Ironclad, Soldier or Brawler. The Two-Gun replaces the Drifter. Pistol-Whip, Sand in the Eyes, Walk Away, Old Injuries and Too Close are now fighter feats, and any gunslinger can take Count His Shots.",
+   "ids": [
+    "fighter",
+    "drifter",
+    "drifters-juke",
+    "pistol-whip",
+    "sand-in-the-eyes",
+    "walk-away",
+    "old-injuries",
+    "too-close",
+    "count-his-shots"
+   ]
   }
  ]
 }

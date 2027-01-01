@@ -173,14 +173,60 @@
     "text": "You are a master in Fortitude saves. A success on one counts as a critical success."
    }
   ],
-  "builds": [
+  "builds": [],
+  "wayName": "Fighter Subclass",
+  "wayText": "Your subclass is the kind of fighter you are.",
+  "ways": [
    {
-    "name": "The ironclad outlaw",
-    "text": "Homemade plate, after Ned Kelly. Take the boiler-plate suit, with an axe, sabre or gun."
+    "id": "ironclad",
+    "name": "Ironclad",
+    "text": "The outlaw in homemade plate.",
+    "skill": [],
+    "fx": {
+     "heavySpeed": 5
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Used to the Weight",
+      "text": "Heavy armor slows you by 5 feet less than it would.",
+      "src": "Three Red Moons"
+     }
+    ]
    },
    {
-    "name": "The cavalry veteran",
-    "text": "A sabre, a breastplate and somebody else’s war."
+    "id": "soldier",
+    "name": "Soldier",
+    "text": "The grunt with a rifle, or the cavalryman with a carbine and sabre.",
+    "skill": [],
+    "fx": {
+     "twoHandGuns": 2
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Drilled",
+      "text": "You are an expert with two-handed guns from 1st level, and stay at expert through 10th.",
+      "src": "Three Red Moons"
+     }
+    ]
+   },
+   {
+    "id": "brawler",
+    "name": "Brawler",
+    "text": "The one who settles it with fists, boots and bottles.",
+    "skill": [],
+    "fx": {
+     "fist": 6
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Dirty Hands",
+      "text": "Your fists deal 1d6 damage and can kill. You take no penalty for improvised weapons.",
+      "src": "Three Red Moons"
+     }
+    ]
    }
   ]
  },
@@ -416,8 +462,41 @@
     ]
    },
    {
+    "id": "two-gun",
+    "name": "Two-Gun",
+    "text": "The show-off with a pistol in each hand.",
+    "skill": [
+     "acrobatics",
+     "performance"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Two at Once",
+      "text": "Reload both of your one-handed guns. You don’t need a free hand, so you can skip Dual-Weapon Reload.",
+      "act": "1",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 1,
+      "name": "Both Guns Out",
+      "text": "When you roll initiative, draw two one-handed guns. You can then Step.",
+      "act": "Free",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 9,
+      "name": "The Other Hand",
+      "text": "When you drop an enemy with one gun, Strike a different enemy with the other. Your multiple attack penalty applies as normal.",
+      "act": "Reaction",
+      "src": "Three Red Moons"
+     }
+    ]
+   },
+   {
     "id": "drifter",
     "name": "Drifter",
+    "retired": "The Two-Gun replaced the Drifter. Choose another way.",
     "official": "Way of the Drifter",
     "text": "A gun in one hand and a knife in the other.",
     "skill": [

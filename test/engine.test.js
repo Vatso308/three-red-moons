@@ -10,7 +10,7 @@ const ill = (c) => E.validate(R, c).filter((x) => x.sev === 'illegal').map((x) =
 
 function fighter() {
   const c = E.blankCharacter(R, { level: 3 });
-  Object.assign(c, { name: 'Ned', grudge: 'The sergeant', race: 'human', heritage: 'versatile-human', background: 'railway-hand', cls: 'fighter', key: 'str', classSkill: 'acrobatics' });
+  Object.assign(c, { name: 'Ned', grudge: 'The sergeant', race: 'human', heritage: 'versatile-human', background: 'railway-hand', cls: 'fighter', way: 'ironclad', key: 'str', classSkill: 'acrobatics' });
   c.boosts = { race: ['str', 'con'], bg: ['str', 'con'], b1: ['str', 'con', 'dex', 'wis'], b5: [], b10: [] };
   c.trained = ['intimidation', 'medicine', 'survival']; c.increases = { 3: 'athletics' }; c.potency = { 3: 'athletics' };
   c.feats = { 'general-heritage': { id: 'toughness' }, 'ancestry-1': { id: 'cooperative-nature' }, 'class-1': { id: 'sudden-charge' }, 'class-2': { id: 'drag-them-out' }, 'skill-2': { id: 'battle-medicine' }, 'general-3': { id: 'fleet' } };
@@ -31,7 +31,7 @@ test('level 3 fighter', () => {
   assert.equal(d.hp, 8 + 3 * (10 + 3 + 1)); // human 8, fighter 10, Con 3, Toughness 1
   assert.equal(d.ac, 10 + 1 + 2 + 5);
   assert.deepEqual([d.saves.fortitude.total, d.saves.reflex.total, d.saves.will.total, d.perception.total], [7, 5, 5, 5]);
-  assert.equal(d.speed, 25 + 5 - 10 + 5); // Fleet, heavy armor, Strength met
+  assert.equal(d.speed, 25 + 5 - 10 + 5 + 5); // Fleet, heavy armor, Strength met, Used to the Weight
   assert.equal(d.classDc, 16);
   assert.deepEqual([strike(d, 'Felling axe').attack, strike(d, 'Felling axe').damage], [4 + 4 + 1, '1d12 + 4 S']);
   assert.equal(strike(d, 'Winchester 1873').attack, 1 + 2 + 1); // only trained with guns
@@ -104,7 +104,7 @@ test('links and files round-trip, and hostile input is cut down', async () => {
   assert.equal(x.level, 10); assert.equal(x.name, ''); assert.deepEqual(x.boosts.b1, ['str']); assert.equal(x.items.length, 1); assert.equal(x.items[0].qty, 0); E.derive(R, x); E.validate(R, x);
 });
 test('rules changes only name choices this character made', () => {
-  const c = fighter(); const R2 = { ...R, version: 2, changes: [...R.changes, { version: 2, note: 'x', ids: ['sudden-charge', 'fan-the-hammer'] }] };
+  const c = fighter(); const R2 = { ...R, version: 3, changes: [...R.changes, { version: 3, note: 'x', ids: ['sudden-charge', 'fan-the-hammer'] }] };
   assert.deepEqual(E.rulesChanges(R2, c).hit, ['sudden-charge']); assert.equal(E.rulesChanges(R, c), null);
 });
 test('data hangs together, and holds nothing meant for the GM', () => {
@@ -121,4 +121,28 @@ test('the unformed brain is an illness a mixed character chooses', () => {
   assert.deepEqual(about(), ['illegal']); c.brain = 'Read'; assert.deepEqual(about(), ['ask']);
   c.illness = 'weak-lungs'; assert.deepEqual(about(), []);
   assert.equal(E.sanitize(R, { ...fighter(), brain: 'Read' }).illness, 'unformed-brain');
+});
+
+test('fighter subclasses', () => {
+  const at = (way) => { const c = fighter(); c.way = way; return c; };
+  const gun = (way, name = 'Winchester 1873') => strike(E.derive(R, at(way)), name).attack;
+  assert.deepEqual([gun('ironclad'), gun('brawler'), gun('soldier')], [4, 4, 6]); // Dex 1, +1 potency, trained or expert
+  const c = at('soldier'); c.level = 10; assert.equal(strike(E.derive(R, c), 'Winchester 1873').rank, 2);
+  c.items.push(item('gun:colt-single-action-army')); c.level = 1; assert.equal(strike(E.derive(R, c), E.itemName(R, c.items.at(-1))).rank, 1); // one-handed
+  assert.equal(E.derive(R, at('soldier')).speed, 25);
+  const fist = (w) => strike(E.derive(R, at(w)), 'Fist'); assert.equal(fist('brawler').damage, '1d6 + 4 B'); assert.ok(!fist('brawler').traits.includes('Nonlethal')); assert.equal(fist('soldier').damage, '1d4 + 4 B');
+  assert.equal(E.skillRanks(R, at('soldier')).auto.acrobatics, 'Fighter');
+  assert.deepEqual(ill(at('')), ['Choose what kind of fighter this is.']);
+});
+test('Bayonet Drill frees the mod slot', () => {
+  const c = fighter(); c.way = 'soldier'; c.level = 10; c.items[2].mods = ['long-barrel', 'scope', 'bayonet'];
+  const over = () => ill(c).some((t) => /more mods/.test(t)); assert.ok(over()); c.feats['class-1'] = { id: 'bayonet-drill' };
+  assert.ok(!over()); assert.match(strike(E.derive(R, c), 'Winchester 1873, bayonet').damage, /^2d8/);
+});
+test('the Two-Gun, and characters saved with the Drifter', () => {
+  const c = slinger(); c.way = 'two-gun'; c.classSkill = 'performance'; assert.ok(!ill(c).some((t) => /class skill|kind of/.test(t)));
+  const old = E.sanitize(R, { ...slinger(), way: 'drifter', classSkill: '', rv: 1, feats: { 'class-1': { id: 'pistol-whip' }, 'class-6': { id: 'drifters-juke' }, 'class-4': { id: 'count-his-shots' } }, level: 6 });
+  assert.equal(old.way, 'drifter'); const t = ill(old).join('\n');
+  assert.match(t, /Two-Gun replaced the Drifter/); assert.match(t, /Pistol-Whip.*another class/); assert.match(t, /Juke.*no longer/); assert.doesNotMatch(t, /Count His Shots/);
+  assert.deepEqual(E.rulesChanges(R, old).hit.sort(), ['count-his-shots', 'drifter', 'drifters-juke', 'pistol-whip']); assert.ok(E.derive(R, old).hp > 0);
 });

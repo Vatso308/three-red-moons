@@ -1,10 +1,10 @@
 // The builder: Home, then the choices level by level. Laid out like Wanderer's Guide, which our players know.
-import * as E from './engine.js?v=1798822370';
-import { h, modal, closeModal, drawer, toast } from './dom.js?v=1798822370';
-import { note, lines, brief } from './marks.js?v=1798822370';
-import { icon, glyph } from './icons.js?v=1798822370';
-import { pick, slot, badge } from './pick.js?v=1798822370';
-import { statDrawer, rankBadge } from './stats.js?v=1798822370';
+import * as E from './engine.js?v=1798822455';
+import { h, modal, closeModal, drawer, toast } from './dom.js?v=1798822455';
+import { note, lines, brief } from './marks.js?v=1798822455';
+import { icon, glyph } from './icons.js?v=1798822455';
+import { pick, slot, badge } from './pick.js?v=1798822455';
+import { statDrawer, rankBadge } from './stats.js?v=1798822455';
 
 export const STEPS = [{ id: 'home', name: 'Home', icon: 'home' }, { id: 'levels', name: 'Builder', icon: 'hammer' }];
 export const nethys = (name) => 'https://2e.aonprd.com/Search.aspx?q=' + encodeURIComponent(name);
@@ -121,7 +121,7 @@ export function builder(ctx, c, step) {
     const skill = (key, title, said, map, rows) => { const v = map[key === 'inc' + n ? n : n], s = one(v, slot({ label: key.startsWith('inc') ? 'Select a Skill to Increase' : 'Select a Skill', value: v && E.skillName(v), bad: wrong((key.startsWith('inc') ? 'inc-' : 'pot-') + n), onPick: () => pick({ title, what: 'Skill', selected: v, rows: rows(), onPick: (x) => { map[n] = x; save(); } }), onClear: () => { delete map[n]; save(); } })); out.push(item(key, title, [s], [h('p', null, said), s.node], { at: [(key.startsWith('inc') ? 'inc-' : 'pot-') + n] })); };
     const gain = (key, title, said) => out.push(item(key, title, [], h('p', null, said)));
     if (n === 1) { out.push(heritageItem()); feat('ancestry'); boosts('b1', 'boost-1'); feat('class'); } else { feat('class'); }
-    if (n === 1 && cls && cls.ways) { const s = one(way, slot({ label: 'Select a Way', value: way && way.name, bad: wrong('way'), onShow: way && (() => drawer(way.name, () => wayText(way))), onPick: () => pick({ title: 'Select a Way', what: 'Way', selected: c.way, rows: cls.ways.map((w) => ({ id: w.id, name: w.name, tags: w.skill.map(E.cap), detail: () => wayText(w) })), onPick: (v) => { if (c.way !== v) { c.way = v; c.classSkill = ''; save(); } } }), onClear: () => { c.way = c.classSkill = ''; save(); } })); out.push(item('way', 'Gunslinger’s Way', [s], [h('p', null, 'Your way gives you a reload, a deed and a skill.'), s.node, way ? h('p', null, way.text) : null], { at: ['way'] })); }
+    if (n === 1 && cls && cls.ways) { const wn = cls.wayName ? 'Subclass' : 'Way', s = one(way, slot({ label: `Select a ${wn}`, value: way && way.name, bad: wrong('way'), onShow: way && (() => drawer(way.name, () => wayText(way))), onPick: () => pick({ title: `Select a ${wn}`, what: wn, selected: c.way, rows: cls.ways.filter((w) => !w.retired).map((w) => ({ id: w.id, name: w.name, tags: w.skill.map(E.cap), detail: () => wayText(w) })), onPick: (v) => { if (c.way !== v) { c.way = v; if (!cls.skillPick) c.classSkill = ''; save(); } } }), onClear: () => { c.way = ''; if (!cls.skillPick) c.classSkill = ''; save(); } })); out.push(item('way', cls.wayName || 'Gunslinger’s Way', [s], [h('p', null, cls.wayText || 'Your way gives you a reload, a deed and a skill.'), s.node, way ? h('p', null, way.text) : null], { at: ['way'] })); }
     feat('skill'); feat('general');
     if (n > 1) { feat('ancestry'); if (n === 5) boosts('b5', 'boost-5'); if (n === 10) boosts('b10', 'boost-10'); }
     if (E.INCREASE_LEVELS.includes(n)) { const before = E.skillRanks(R, c, n - 1).ranks; skill('inc' + n, 'Skill Increase', n < 7 ? 'Raise one skill by a rank, up to expert.' : 'Raise one skill by a rank, up to master.', c.increases, () => skillRows((s) => ((before[s] || 0) >= (n < 7 ? 2 : 3) ? [{ sev: 'illegal', text: n < 7 ? 'Master needs level 7.' : 'Legendary needs level 15.' }] : []))); }
@@ -137,7 +137,7 @@ export function builder(ctx, c, step) {
     if (n === 9) skill('pot9', 'Skill Potency +2', 'One of your two skill bonuses rises to +2.', c.potency, () => skillRows((s) => ([c.potency[3], c.potency[6]].includes(s) ? [] : [{ sev: 'illegal', text: 'This must be one of the two skills that already have +1.' }])));
     return out;
   }
-  const wayText = (w) => [h('p', null, w.text), h('p', { class: 'dim' }, `${w.official}. Trained in ${w.skill.map(E.cap).join(' or ')}.`), w.features.map((f) => [h('h3', null, f.name, ' ', glyph(f.act), h('small', { class: 'dim' }, ` level ${f.level}`)), lines(f.text)])];
+  const wayText = (w) => [h('p', null, w.text), w.official || w.skill.length ? h('p', { class: 'dim' }, [w.official ? w.official + '.' : null, w.skill.length ? `Trained in ${w.skill.map(E.cap).join(' or ')}.` : null].filter(Boolean).join(' ')) : null, w.features.map((f) => [h('h3', null, f.name, ' ', glyph(f.act), h('small', { class: 'dim' }, ` level ${f.level}`)), lines(f.text)])];
   function extras() {
     const lost = issues.filter((x) => x.key.endsWith('=lost'));
     return h('details', { class: 'level', name: 'level', 'data-k': 'extra' }, h('summary', null, h('b', null, 'Extra Feats'), h('span', { class: 'end' }, lost.length ? h('b', { class: 'bang' }, '!') : null, c.extraFeats.length ? h('span', { class: 'tally' }, c.extraFeats.length) : null)), h('div', { class: 'in' },
@@ -153,9 +153,9 @@ export function builder(ctx, c, step) {
   }
   function chooseFeat(s, replace) {
     const kinds = { ancestry: ['ancestry'], class: ['class'], skill: ['skill'], general: ['general', 'skill'] }, taken = new Set(E.heldFeats(R, c).filter((x) => !s || !x.slot || x.slot.key !== s.key).map((x) => x.id));
-    const suits = s && s.kind === 'class' && c.cls === 'gunslinger', mine = (r) => !s || kinds[s.kind].includes(r.f.kind);
-    const rows = R.feats.map((f) => ({ id: f.id, f, name: f.name, lv: f.level, act: f.act, text: (f.official || '') + ' ' + E.plain(f.text), tags: [f.suits ? badge(f.suits) : null, f.src === 'Three Red Moons' ? badge('New', 'new') : null].filter(Boolean), problems: [...(s ? E.featProblems(R, c, f, s) : []), ...(taken.has(f.id) ? [{ sev: 'illegal', text: 'This character already has it.' }] : [])], detail: () => featText(f) })).sort((a, b) => b.lv - a.lv || a.name.localeCompare(b.name));
-    const tabs = !s ? [['All', () => true], ...['class', 'ancestry', 'general', 'skill'].map((k) => [E.cap(k), (r) => r.f.kind === k])] : suits ? [['Class Feats', mine], ...['Desperado', 'Sniper', 'Drifter'].map((x) => [x, (r) => mine(r) && r.f.suits === x]), ['All Feats', () => true]] : s.kind === 'general' ? [['All', mine], ['General', (r) => r.f.kind === 'general'], ['Skill', (r) => r.f.kind === 'skill'], ['All Feats', () => true]] : [[{ ancestry: 'Ancestry Feats', class: 'Class Feats', skill: 'Skill Feats' }[s.kind], mine], ['All Feats', () => true]];
+    const suits = s && s.kind === 'class' && cls && (cls.ways || []).filter((w) => !w.retired).map((w) => w.name), mine = (r) => !s || kinds[s.kind].includes(r.f.kind);
+    const rows = R.feats.filter((f) => !f.retired).map((f) => ({ id: f.id, f, name: f.name, lv: f.level, act: f.act, text: (f.official || '') + ' ' + E.plain(f.text), tags: [f.suits ? badge(f.suits) : null, f.src === 'Three Red Moons' ? badge('New', 'new') : null].filter(Boolean), problems: [...(s ? E.featProblems(R, c, f, s) : []), ...(taken.has(f.id) ? [{ sev: 'illegal', text: 'This character already has it.' }] : [])], detail: () => featText(f) })).sort((a, b) => b.lv - a.lv || a.name.localeCompare(b.name));
+    const tabs = !s ? [['All', () => true], ...['class', 'ancestry', 'general', 'skill'].map((k) => [E.cap(k), (r) => r.f.kind === k])] : suits ? [['Class Feats', mine], ...suits.map((x) => [x, (r) => mine(r) && r.f.suits === x]), ['All Feats', () => true]] : s.kind === 'general' ? [['All', mine], ['General', (r) => r.f.kind === 'general'], ['Skill', (r) => r.f.kind === 'skill'], ['All Feats', () => true]] : [[{ ancestry: 'Ancestry Feats', class: 'Class Feats', skill: 'Skill Feats' }[s.kind], mine], ['All Feats', () => true]];
     pick({ title: 'Select a Feat', what: 'Feat', rows, tabs, selected: s && (c.feats[s.key] || {}).id, onPick: (id) => { if (s) c.feats[s.key] = { id }; else if (replace != null) c.extraFeats[replace] = { id, name: '', note: '' }; else c.extraFeats.push({ id, name: '', note: '' }); save(); } });
   }
   const text = (key, label, o) => field(ctx, c, key, label, o);
@@ -179,7 +179,7 @@ export function builder(ctx, c, step) {
       h('div', { class: 'statlist' + (sideOpen ? ' shown' : '') }, h('button', { type: 'button', class: 'stat attrs', onclick: () => statDrawer(ctx, c, 'attributes') }, E.ABILITIES.map((a) => h('span', { class: c.adjust[a] ? 'warnc' : '' }, h('small', null, short[a]), h('b', null, E.signed(d.a[a]))))),
         stat('Hit Points', 'hp', '', d.hp), stat('Class DC', 'dc', '', d.classDc, d.dcRank), stat('Perception', 'perception', '', E.signed(d.perception.total), d.perception.rank),
         fold('skills', 'Skills', d.skills.map((s) => stat(s.name, 'skill', s.id, E.signed(s.total), s.rank))), fold('saves', 'Saves', ['fortitude', 'reflex', 'will'].map((s) => stat(E.cap(s), 'save', s, E.signed(d.saves[s].total), d.saves[s].rank))),
-        fold('attacks', 'Attacks', ['simple', 'martial', 'advanced'].map((p) => line(`${E.cap(p)} Guns`, rk({ t: 'gun', prof: p }))), ['simple', 'martial', 'advanced'].map((p) => line(`Other ${E.cap(p)} Weapons`, rk({ t: 'melee', prof: p }))), line('Unarmed Attacks', rk({ t: 'unarmed', prof: 'unarmed', group: 'brawling' }))),
+        fold('attacks', 'Attacks', ['simple', 'martial', 'advanced'].map((p) => line(`${E.cap(p)} Guns`, rk({ t: 'gun', prof: p }))), way && way.fx && way.fx.twoHandGuns ? line('Two-Handed Guns', rk({ t: 'gun', prof: 'martial', hands: 2 })) : null, ['simple', 'martial', 'advanced'].map((p) => line(`Other ${E.cap(p)} Weapons`, rk({ t: 'melee', prof: p }))), line('Unarmed Attacks', rk({ t: 'unarmed', prof: 'unarmed', group: 'brawling' }))),
         fold('defenses', 'Defenses', h('div', { class: 'stat' }, h('span', null, 'Armor Class'), h('b', null, d.ac)), ['light', 'medium', 'heavy', 'unarmored'].map((p) => line(p === 'unarmored' ? 'Unarmored Defense' : `${E.cap(p)} Armor`, d.armorRanks[p]))), fold('lang', 'Languages', h('p', null, c.language || 'None written down.')),
         h('div', { class: 'stat' }, h('span', null, 'Speed'), h('b', null, `${d.speed} ft`)), h('div', { class: 'stat' }, h('span', null, 'Vision'), h('b', null, d.vision))));
   }
@@ -196,7 +196,7 @@ export const portrait = (c) => h('span', { class: 'portrait', 'aria-hidden': 'tr
 export const peopleFields = (text) => [text('people', 'People', { eg: 'Yankee, Dixie, Mexican, German, Lakota', options: ['Yankee', 'Dixie', 'Mexican', 'German', 'Lakota', 'Chinese', 'Tejano'] }),
   text('language', 'Languages', { eg: 'English, German, Spanish', options: ['English', 'German', 'Spanish'] }), text('faith', 'Faith', { eg: 'Catholic, Orthodox, Judaism, Shinto', options: ['Catholic', 'Orthodox', 'Judaism', 'Shinto'] }), text('home', 'Home', { eg: 'Montana, Knoxville, Germany, Asia', options: ['Montana', 'Knoxville', 'Germany', 'Asia'] })];
 export const actText = (a) => a.replace(/^1(?=$|,)/, '1 action').replace(/^([23])(?=$|,)/, '$1 actions').toLowerCase();
-export const meta = (f) => [`level ${f.level}`, f.act ? actText(f.act) : null, f.suits ? `suits a ${f.suits}` : null].filter(Boolean).join(', ');
+export const meta = (f) => [`level ${f.level}`, f.act ? actText(f.act) : null, f.suits ? `suits ${/^[AEIOU]/.test(f.suits) ? 'an' : 'a'} ${f.suits}` : null].filter(Boolean).join(', ');
 /** Everything about a feat, for the side panel. */
 export function featText(f) {
   const ours = f.src === 'Three Red Moons', extra = f.act && f.act.includes(',') ? f.act.split(',').slice(1).map((x) => E.cap(x.trim())) : [];
