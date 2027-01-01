@@ -1,9 +1,9 @@
 // The gear editor, the sheet's Inventory tab.
-import * as E from './engine.js?v=1798824347';
-import { h, modal, closeModal, drawer, closeDrawer, sure } from './dom.js?v=1798824347';
-import { icon } from './icons.js?v=1798824347';
-import { pick, search, badge } from './pick.js?v=1798824347';
-import { note } from './marks.js?v=1798824347';
+import * as E from './engine.js?v=1798824531';
+import { h, modal, closeModal, drawer, closeDrawer, sure } from './dom.js?v=1798824531';
+import { icon } from './icons.js?v=1798824531';
+import { pick, search, badge } from './pick.js?v=1798824531';
+import { note } from './marks.js?v=1798824531';
 
 const TYPES = [['gun', 'Guns'], ['round', 'Ammunition'], ['melee', 'Melee weapons'], ['bow', 'Bows'], ['explosive', 'Explosives'], ['armor', 'Armor'], ['shield', 'Shields'], ['gear', 'Other gear']];
 const KIND = { handgun: 'Handgun', rifle: 'Rifle', shotgun: 'Shotgun', special: 'Special' };

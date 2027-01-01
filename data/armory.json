@@ -1257,7 +1257,7 @@
  "shields": [
   {
    "id": "stove-lid",
-   "name": "Stove lid",
+   "name": "Buckler",
    "level": 0,
    "price": 100,
    "ac": 1,
@@ -1269,7 +1269,7 @@
   },
   {
    "id": "wagon-board",
-   "name": "Wagon board",
+   "name": "Wooden shield",
    "level": 0,
    "price": 100,
    "ac": 2,
@@ -1281,7 +1281,7 @@
   },
   {
    "id": "boiler-door",
-   "name": "Boiler door",
+   "name": "Tower shield",
    "level": 0,
    "price": 1000,
    "ac": 2,

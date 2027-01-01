@@ -102,7 +102,7 @@
   {
    "version": 6,
    "date": "2027-01-01",
-   "note": "The armory has three improvised shields, and the shield feats are in. Fighters and commanders have Shield Block.",
+   "note": "The armory has a buckler, a wooden shield and a tower shield, and the shield feats are in. Fighters and commanders have Shield Block.",
    "ids": [
     "fighter",
     "commander"

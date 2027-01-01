@@ -1,13 +1,13 @@
 // The live character sheet. Laid out like Wanderer's Guide, which our players know.
-import * as E from './engine.js?v=1798824347';
-import { h, sure, toast, modal, closeModal, drawer } from './dom.js?v=1798824347';
-import { note, lines, brief } from './marks.js?v=1798824347';
-import { icon, glyph } from './icons.js?v=1798824347';
-import { search, badge } from './pick.js?v=1798824347';
-import { statDrawer, rankBadge } from './stats.js?v=1798824347';
-import { inventory, traitNotes } from './gear.js?v=1798824347';
-import { featText, portrait, field, peopleFields } from './builder.js?v=1798824347';
-import { describe } from './app.js?v=1798824347';
+import * as E from './engine.js?v=1798824531';
+import { h, sure, toast, modal, closeModal, drawer } from './dom.js?v=1798824531';
+import { note, lines, brief } from './marks.js?v=1798824531';
+import { icon, glyph } from './icons.js?v=1798824531';
+import { search, badge } from './pick.js?v=1798824531';
+import { statDrawer, rankBadge } from './stats.js?v=1798824531';
+import { inventory, traitNotes } from './gear.js?v=1798824531';
+import { featText, portrait, field, peopleFields } from './builder.js?v=1798824531';
+import { describe } from './app.js?v=1798824531';
 const SLOT = ['First', 'Second', 'Third'];
 let tab = 'actions', skillQ = '', actQ = '', actF = 'all', featQ = '';
 
