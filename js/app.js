@@ -1,11 +1,11 @@
-import * as E from './engine.js?v=1798820401';
-import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js?v=1798820401';
-import { makeStore } from './store.js?v=1798820401';
-import { builder, STEPS } from './builder.js?v=1798820401';
-import { card } from './card.js?v=1798820401';
-import { sheet } from './sheet.js?v=1798820401';
-import { gmPage, addToParty } from './gm.js?v=1798820401';
-const BUILD = 1798820401;
+import * as E from './engine.js?v=1798820556';
+import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js?v=1798820556';
+import { makeStore } from './store.js?v=1798820556';
+import { builder, STEPS } from './builder.js?v=1798820556';
+import { card } from './card.js?v=1798820556';
+import { sheet } from './sheet.js?v=1798820556';
+import { gmPage, addToParty } from './gm.js?v=1798820556';
+const BUILD = 1798820556;
 
 const FILES = ['version', 'races', 'backgrounds', 'classes', 'feats', 'armory', 'rules'];
 const base = () => location.origin + location.pathname;

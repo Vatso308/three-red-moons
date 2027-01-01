@@ -1,8 +1,8 @@
-import * as E from './engine.js?v=1798820401';
-import { h, modal, closeModal } from './dom.js?v=1798820401';
-import { note, lines, brief } from './marks.js?v=1798820401';
-import { gearEditor } from './gear.js?v=1798820401';
-import { describe } from './app.js?v=1798820401';
+import * as E from './engine.js?v=1798820556';
+import { h, modal, closeModal } from './dom.js?v=1798820556';
+import { note, lines, brief } from './marks.js?v=1798820556';
+import { gearEditor } from './gear.js?v=1798820556';
+import { describe } from './app.js?v=1798820556';
 
 export const STEPS = [
   { id: 'race', name: 'Race and people' }, { id: 'background', name: 'Background' }, { id: 'class', name: 'Class' }, { id: 'attributes', name: 'Attributes' },
@@ -32,7 +32,7 @@ export function builder(ctx, c, step) {
       h('label', null, 'Level', h('select', { 'data-f': 'lvl', onchange: (e) => { c.level = +e.target.value; save(); } }, Array.from({ length: E.MAX_LEVEL }, (_, n) => h('option', { value: n + 1, selected: c.level === n + 1 }, n + 1)))),
       h('a', { href: '#/card/' + c.id }, 'Player card'));
   }
-  function text(key, label, o = {}) { return h('label', null, label, o.rows ? h('textarea', { rows: o.rows, maxlength: o.max || 4000, 'data-f': key, onchange: (e) => { c[key] = e.target.value; quiet(); if (o.draw) ctx.draw(); } }, c[key]) : h('input', { type: 'text', maxlength: 200, 'data-f': key, value: c[key], placeholder: o.hint || '', ...(o.options ? { list: 'dl-' + key } : {}), onchange: (e) => { c[key] = e.target.value; quiet(); if (o.draw) ctx.draw(); } }), o.options ? h('datalist', { id: 'dl-' + key }, o.options.map((x) => h('option', { value: x }))) : null); }
+  function text(key, label, o = {}) { return h('label', null, label, o.eg ? h('small', { class: 'eg' }, `${o.eg} etc.`) : null, o.rows ? h('textarea', { rows: o.rows, maxlength: o.max || 4000, 'data-f': key, onchange: (e) => { c[key] = e.target.value; quiet(); if (o.draw) ctx.draw(); } }, c[key]) : h('input', { type: 'text', maxlength: 200, 'data-f': key, value: c[key], placeholder: o.hint || '', ...(o.options ? { list: 'dl-' + key } : {}), onchange: (e) => { c[key] = e.target.value; quiet(); if (o.draw) ctx.draw(); } }), o.options ? h('datalist', { id: 'dl-' + key }, o.options.map((x) => h('option', { value: x }))) : null); }
   function radio(name, val, cur, title, set, ...more) { return h('label', { class: 'choice' + (cur === val ? ' on' : '') }, h('input', { type: 'radio', name, 'data-f': name + val, checked: cur === val, onchange: () => { set(val); save(); } }), h('div', null, h('b', null, title), more)); }
 
   function raceStep() {
@@ -49,7 +49,9 @@ export function builder(ctx, c, step) {
       he && he.marks ? [h('h3', null, 'The mark'), h('div', { class: 'choices' }, he.marks.map((m) => radio('mark', m.id, c.mark, m.name, (v) => { c.mark = v; }, h('p', null, m.text)))), at('mark')] : null,
       he && he.mixed ? [h('h3', null, 'Illness from birth'), h('button', { type: 'button', class: 'plain', onclick: () => { c.illness = rolled[Math.floor(Math.random() * rolled.length)].id; save(); } }, 'Roll 1d6'), h('div', { class: 'choices' }, R.races.illnesses.map((m, n) => radio('illness', m.id, c.illness, m.chosen ? m.name : `${n + 1}. ${m.name}`, (v) => { c.illness = v; }, m.text ? h('p', null, m.text + '.') : null))), c.illness === 'unformed-brain' ? text('brain', 'What they can’t do', { draw: true }) : null, at('brain')] : null, at('illness'),
       h('h2', null, 'People'), h('p', { class: 'dim' }, 'Every people has more than one race in it. This sets name, language, faith and home, and changes no numbers.'),
-      h('div', { class: 'grid2' }, text('people', 'People', { hint: 'Yankee, Dixie, German, Lakota', options: ['Yankee', 'Dixie', 'German', 'Chinese', 'Lakota', 'Tejano'] }), text('language', 'Languages'), text('faith', 'Faith'), text('home', 'Home')),
+      h('div', { class: 'grid2' }, text('people', 'People', { eg: 'Yankee, Dixie, Mexican, German, Lakota', options: ['Yankee', 'Dixie', 'Mexican', 'German', 'Lakota', 'Chinese', 'Tejano'] }),
+        text('language', 'Languages', { eg: 'English, German, Spanish', options: ['English', 'German', 'Spanish'] }), text('faith', 'Faith', { eg: 'Catholic, Orthodox, Judaism, Shinto', options: ['Catholic', 'Orthodox', 'Judaism', 'Shinto'] }),
+        text('home', 'Home', { eg: 'Montana, Knoxville, Germany, Asia', options: ['Montana', 'Knoxville', 'Germany', 'Asia'] })),
     ];
   }
   function bgStep() {

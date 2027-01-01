@@ -1,7 +1,7 @@
 // The gear editor, shared by the builder and the player card.
-import * as E from './engine.js?v=1798820401';
-import { h, modal, closeModal, sure } from './dom.js?v=1798820401';
-import { note } from './marks.js?v=1798820401';
+import * as E from './engine.js?v=1798820556';
+import { h, modal, closeModal, sure } from './dom.js?v=1798820556';
+import { note } from './marks.js?v=1798820556';
 
 const TYPES = [['gun', 'Guns'], ['round', 'Ammunition'], ['melee', 'Melee weapons'], ['bow', 'Bows'], ['explosive', 'Explosives'], ['armor', 'Armor'], ['gear', 'Other gear']];
 const KIND = { handgun: 'Handgun', rifle: 'Rifle', shotgun: 'Shotgun', special: 'Special' };
