@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "date": "2027-01-01",
  "changes": [
   {
@@ -107,6 +107,12 @@
     "fighter",
     "commander"
    ]
+  },
+  {
+   "version": 7,
+   "date": "2027-01-01",
+   "note": "The Barbarian and the Ranger are in.",
+   "ids": []
   }
  ]
 }

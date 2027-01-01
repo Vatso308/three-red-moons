@@ -1022,5 +1022,1108 @@
    }
   ],
   "builds": []
+ },
+ {
+  "id": "barbarian",
+  "name": "Barbarian",
+  "hp": 12,
+  "key": [
+   "str"
+  ],
+  "train": 3,
+  "skills": [
+   "athletics"
+  ],
+  "rage": true,
+  "speed": [
+   [
+    3,
+    5
+   ]
+  ],
+  "rageSpeed": [
+   [
+    3,
+    10
+   ]
+  ],
+  "best": "Taking punishment and hitting back harder. Wounds don’t slow them down until the rage ends.",
+  "fears": "What the fight costs once it’s over.",
+  "saves": {
+   "fortitude": [
+    [
+     1,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "reflex": [
+    [
+     1,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "will": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "perception": [
+   [
+    1,
+    2
+   ]
+  ],
+  "dc": [
+   [
+    1,
+    1
+   ]
+  ],
+  "armor": {
+   "unarmored": 1,
+   "light": 1,
+   "medium": 1,
+   "heavy": 0
+  },
+  "weapons": {
+   "firearm": {
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "other": {
+    "unarmed": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "features": [
+   {
+    "level": 1,
+    "name": "Rage",
+    "act": "1",
+    "text": "**Requirements** You aren't Fatigued or raging.\nYou tap into your inner fury and begin raging. You gain a number of temporary Hit Points equal to your level plus your Constitution modifier. While you are raging:\n• You deal 2 additional damage on melee Strikes. This additional damage is halved if your weapon or unarmed attack is agile.\n• You can't use actions with the concentrate trait unless they also have the rage trait. You can Seek while raging.\nRage lasts for 1 minute, until you fall Unconscious, or until the encounter ends, whichever comes first. You can't voluntarily stop raging. When you stop raging, you lose any remaining temporary Hit Points from Rage, and can't gain temporary Hit Points from using the Rage action again for 1 minute."
+   },
+   {
+    "level": 1,
+    "name": "Quick-Tempered",
+    "act": "Free",
+    "text": "**Trigger** You roll initiative.\n**Requirements** You are not Encumbered or wearing heavy armor.\nSo long as you are able to move freely, your fury is instinctive and instantaneous. You Rage."
+   },
+   {
+    "level": 1,
+    "name": "Numb",
+    "text": "While raging, you ignore the effects of your Wounds. The Wounds still fill slots. When the rage ends, you’re fatigued until you next catch your breath.",
+    "src": "Three Red Moons"
+   },
+   {
+    "level": 1,
+    "name": "Don’t Touch Them",
+    "text": "When an ally you can see takes a Wound or goes down, you can Rage.",
+    "act": "Reaction",
+    "src": "Three Red Moons"
+   },
+   {
+    "level": 3,
+    "name": "Furious footfalls",
+    "text": "You gain a +5-foot status bonus to your Speed, or +10 feet while raging."
+   },
+   {
+    "level": 5,
+    "name": "Brutality",
+    "text": "You are an expert with simple and martial weapons, guns included, and with unarmed attacks. While raging, you gain the critical specialization effects of melee weapons and unarmed attacks."
+   },
+   {
+    "level": 7,
+    "name": "Juggernaut",
+    "text": "You are a master in Fortitude saves. A success on one counts as a critical success."
+   },
+   {
+    "level": 7,
+    "name": "Weapon specialization",
+    "text": "You deal 2 extra damage with weapons you are an expert with, or 3 if you are a master."
+   },
+   {
+    "level": 9,
+    "name": "Reflex expertise",
+    "text": "You are an expert in Reflex saves."
+   }
+  ],
+  "wayName": "Barbarian Subclass",
+  "wayText": "Your subclass is where the rage comes from. It sets how much damage the rage adds and what it protects you from.",
+  "ways": [
+   {
+    "id": "gentle-giant",
+    "name": "Gentle Giant",
+    "official": "Giant instinct",
+    "text": "The big one who is kind until someone hurts a friend.",
+    "skill": [],
+    "fx": {
+     "rage": [
+      [
+       1,
+       2
+      ]
+     ],
+     "big": [
+      [
+       1,
+       6
+      ],
+      [
+       7,
+       10
+      ]
+     ]
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Titan Mauler",
+      "text": "You can use a weapon built for someone one size larger, and start with one worth $9 or less for free. Rage deals 6 extra damage with it instead of 2. While you wield it you’re clumsy 1, and nothing can remove that."
+     },
+     {
+      "level": 7,
+      "name": "Specialization ability",
+      "text": "Rage deals 10 extra damage with your oversized weapon."
+     },
+     {
+      "level": 9,
+      "name": "Raging resistance",
+      "text": "While raging, you resist bludgeoning damage and your choice of cold, electricity or fire. The resistance is 3 + your Constitution modifier."
+     }
+    ]
+   },
+   {
+    "id": "mad-dog",
+    "name": "Mad Dog",
+    "official": "Fury instinct",
+    "text": "The one who drinks, fights and doesn’t know when to lie down.",
+    "skill": [],
+    "fx": {
+     "rage": [
+      [
+       1,
+       3
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "slot": "class"
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Unstoppable Frenzy",
+      "text": "Rage deals 3 extra damage instead of 2. You gain one more 1st-level barbarian feat."
+     },
+     {
+      "level": 7,
+      "name": "Specialization ability",
+      "text": "Rage deals 7 extra damage."
+     },
+     {
+      "level": 9,
+      "name": "Raging resistance",
+      "text": "While raging, you resist physical damage from weapons, bullets included, but not from other sources. The resistance is 3 + your Constitution modifier."
+     }
+    ]
+   },
+   {
+    "id": "haunted",
+    "name": "Haunted",
+    "official": "Spirit instinct",
+    "text": "The one who goes into a trance and lets something else do the fighting.",
+    "skill": [],
+    "fx": {
+     "rage": [
+      [
+       1,
+       3
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "rageType": "spirit"
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Spirit Rage",
+      "text": "Each time you Rage, you can have it deal 3 extra spirit damage instead of 2 of your weapon’s damage. Your weapon or unarmed attack then works on things without a body, as if it had the ghost touch rune."
+     },
+     {
+      "level": 7,
+      "name": "Specialization ability",
+      "text": "Your spirit rage deals 7 extra damage."
+     },
+     {
+      "level": 9,
+      "name": "Raging resistance",
+      "text": "While raging, you resist void damage, and any damage dealt by the undead. The resistance is 3 + your Constitution modifier."
+     }
+    ]
+   },
+   {
+    "id": "animal-instinct",
+    "name": "Animal Instinct",
+    "text": "The one who was bitten by something and lived.",
+    "ask": "Animal Instinct is for a character who was bitten by something and lived.",
+    "skill": [],
+    "fx": {
+     "rage": [
+      [
+       1,
+       2
+      ]
+     ],
+     "beast": [
+      [
+       1,
+       2
+      ],
+      [
+       7,
+       5
+      ]
+     ]
+    },
+    "animals": [
+     {
+      "id": "ankylosaurus",
+      "name": "Ankylosaurus",
+      "attacks": [
+       {
+        "name": "Tail",
+        "die": 10,
+        "dt": "B",
+        "traits": [
+         "Razing"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "ant",
+      "name": "Ant",
+      "attacks": [
+       {
+        "name": "Mandibles",
+        "die": 10,
+        "dt": "P",
+        "traits": [
+         "Grapple"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "ape",
+      "name": "Ape",
+      "attacks": [
+       {
+        "name": "Fist",
+        "die": 10,
+        "dt": "B",
+        "traits": [
+         "Grapple"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bat",
+      "name": "Bat",
+      "attacks": [
+       {
+        "name": "Fangs",
+        "die": 10,
+        "dt": "P",
+        "traits": []
+       },
+       {
+        "name": "Wings",
+        "die": 4,
+        "dt": "P",
+        "traits": [
+         "Parry"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bear",
+      "name": "Bear",
+      "attacks": [
+       {
+        "name": "Jaws",
+        "die": 10,
+        "dt": "P",
+        "traits": []
+       },
+       {
+        "name": "Claw",
+        "die": 6,
+        "dt": "S",
+        "traits": [
+         "Agile"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bird",
+      "name": "Bird",
+      "attacks": [
+       {
+        "name": "Beak",
+        "die": 10,
+        "dt": "P",
+        "traits": []
+       },
+       {
+        "name": "Talon",
+        "die": 6,
+        "dt": "S",
+        "traits": [
+         "Agile"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "brontosaurus",
+      "name": "Brontosaurus",
+      "attacks": [
+       {
+        "name": "Tail",
+        "die": 10,
+        "dt": "B",
+        "traits": [
+         "Trip"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bull",
+      "name": "Bull",
+      "attacks": [
+       {
+        "name": "Horn",
+        "die": 10,
+        "dt": "P",
+        "traits": [
+         "Shove"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "cat",
+      "name": "Cat",
+      "attacks": [
+       {
+        "name": "Jaws",
+        "die": 10,
+        "dt": "P",
+        "traits": []
+       },
+       {
+        "name": "Claw",
+        "die": 6,
+        "dt": "S",
+        "traits": [
+         "Agile"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "crab",
+      "name": "Crab",
+      "attacks": [
+       {
+        "name": "Claw",
+        "die": 10,
+        "dt": "B",
+        "traits": [
+         "Razing"
+        ]
+       },
+       {
+        "name": "Claw",
+        "die": 4,
+        "dt": "S",
+        "traits": [
+         "Parry"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "crocodile",
+      "name": "Crocodile",
+      "attacks": [
+       {
+        "name": "Jaws",
+        "die": 10,
+        "dt": "P",
+        "traits": []
+       },
+       {
+        "name": "Tail",
+        "die": 6,
+        "dt": "B",
+        "traits": [
+         "Agile"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "deer",
+      "name": "Deer",
+      "attacks": [
+       {
+        "name": "Antler",
+        "die": 10,
+        "dt": "P",
+        "traits": [
+         "Grapple"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "frog",
+      "name": "Frog",
+      "attacks": [
+       {
+        "name": "Jaws",
+        "die": 10,
+        "dt": "B",
+        "traits": []
+       },
+       {
+        "name": "Tongue",
+        "die": 6,
+        "dt": "B",
+        "traits": [
+         "Agile"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "orca",
+      "name": "Orca",
+      "attacks": [
+       {
+        "name": "Jaws",
+        "die": 8,
+        "dt": "P",
+        "traits": [
+         "Forceful"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "scorpion",
+      "name": "Scorpion",
+      "attacks": [
+       {
+        "name": "Stinger",
+        "die": 6,
+        "dt": "P",
+        "traits": [
+         "Reach",
+         "Venomous"
+        ]
+       },
+       {
+        "name": "Pincer",
+        "die": 4,
+        "dt": "S",
+        "traits": [
+         "Parry"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "seal",
+      "name": "Seal",
+      "attacks": [
+       {
+        "name": "Jaws",
+        "die": 10,
+        "dt": "P",
+        "traits": [
+         "Grapple"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "shark",
+      "name": "Shark",
+      "attacks": [
+       {
+        "name": "Jaws",
+        "die": 10,
+        "dt": "P",
+        "traits": [
+         "Grapple"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "snake",
+      "name": "Snake",
+      "attacks": [
+       {
+        "name": "Fangs",
+        "die": 10,
+        "dt": "P",
+        "traits": [
+         "Grapple"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "spider",
+      "name": "Spider",
+      "attacks": [
+       {
+        "name": "Fangs",
+        "die": 8,
+        "dt": "P",
+        "traits": [
+         "Grapple",
+         "Venomous"
+        ]
+       }
+      ],
+      "note": "You can also spit a web up to 15 feet as an attack. It deals no damage. On a hit, the target takes –10 feet to its Speeds for a round, and a second hit in that time immobilizes it until it Escapes against your class DC."
+     },
+     {
+      "id": "tyrannosaurus",
+      "name": "Tyrannosaurus",
+      "attacks": [
+       {
+        "name": "Jaws",
+        "die": 8,
+        "dt": "P",
+        "traits": [
+         "Deadly d12"
+        ]
+       },
+       {
+        "name": "Tail",
+        "die": 6,
+        "dt": "B",
+        "traits": [
+         "Agile"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "wasp",
+      "name": "Wasp",
+      "attacks": [
+       {
+        "name": "Stinger",
+        "die": 4,
+        "dt": "P",
+        "traits": [
+         "Backstabber",
+         "Deadly d8",
+         "Venomous"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "wolf",
+      "name": "Wolf",
+      "attacks": [
+       {
+        "name": "Jaws",
+        "die": 10,
+        "dt": "P",
+        "traits": [
+         "Trip"
+        ]
+       }
+      ]
+     }
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Bestial Rage",
+      "text": "Choose an animal. While raging, you have its unarmed attacks and can’t use weapons."
+     },
+     {
+      "level": 7,
+      "name": "Specialization ability",
+      "text": "Your animal attacks use the next larger damage die, and rage deals 5 extra damage with them."
+     },
+     {
+      "level": 9,
+      "name": "Raging resistance",
+      "text": "While raging, you resist piercing and slashing damage. The resistance is 3 + your Constitution modifier."
+     }
+    ]
+   }
+  ],
+  "builds": []
+ },
+ {
+  "id": "ranger",
+  "name": "Ranger",
+  "hp": 10,
+  "key": [
+   "dex",
+   "str"
+  ],
+  "train": 4,
+  "skills": [
+   "nature",
+   "survival"
+  ],
+  "best": "One enemy at a time. Finds it, follows it and brings it down.",
+  "fears": "Anything that leaves no tracks.",
+  "saves": {
+   "fortitude": [
+    [
+     1,
+     2
+    ]
+   ],
+   "reflex": [
+    [
+     1,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "will": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  "perception": [
+   [
+    1,
+    2
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "dc": [
+   [
+    1,
+    1
+   ],
+   [
+    9,
+    2
+   ]
+  ],
+  "armor": {
+   "unarmored": 1,
+   "light": 1,
+   "medium": 1,
+   "heavy": 0
+  },
+  "weapons": {
+   "firearm": {
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "other": {
+    "unarmed": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "features": [
+   {
+    "level": 1,
+    "name": "Hunt Prey",
+    "act": "1",
+    "text": "You designate a single creature as your prey and focus your attacks against that creature. You must be able to see or hear the prey, or you must be tracking the prey during exploration.\nYou gain a +2 circumstance bonus to Perception checks when you Seek your prey and a +2 circumstance bonus to Survival checks when you Track your prey. You also ignore the penalty for making ranged attacks within your second range increment against the prey you're hunting.\nYou can have only one creature designated as your prey at a time. If you use Hunt Prey against a creature when you already have a creature designated, the prior creature loses the designation and the new prey gains the designation. Your designation lasts until your next daily preparations."
+   },
+   {
+    "level": 3,
+    "name": "Will expertise",
+    "text": "You are an expert in Will saves."
+   },
+   {
+    "level": 5,
+    "name": "Trackless journey",
+    "text": "In natural terrain you always Cover Tracks, without slowing down."
+   },
+   {
+    "level": 5,
+    "name": "Ranger weapon expertise",
+    "text": "You are an expert with simple and martial weapons, guns included, and with unarmed attacks. Against your prey, you gain their critical specialization effects."
+   },
+   {
+    "level": 7,
+    "name": "Natural reflexes",
+    "text": "You are a master in Reflex saves. A success on one counts as a critical success."
+   },
+   {
+    "level": 7,
+    "name": "Perception mastery",
+    "text": "You are a master in Perception."
+   },
+   {
+    "level": 7,
+    "name": "Weapon specialization",
+    "text": "You deal 2 extra damage with weapons you are an expert with, or 3 if you are a master."
+   },
+   {
+    "level": 9,
+    "name": "Nature’s edge",
+    "text": "Enemies in difficult terrain are off-guard to you."
+   },
+   {
+    "level": 9,
+    "name": "Ranger expertise",
+    "text": "You are an expert in your ranger class DC."
+   }
+  ],
+  "wayName": "Ranger Subclass",
+  "wayText": "Your subclass is how you hunt. It gives you an edge against your prey and something to start with.",
+  "ways": [
+   {
+    "id": "bounty-hunter",
+    "name": "Bounty Hunter",
+    "official": "Outwit edge",
+    "text": "The one with the poster folded in a coat pocket.",
+    "skill": [],
+    "kit": [
+     "gear:manacles-simple"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Outwit",
+      "text": "Against your prey, you gain a +2 circumstance bonus to Deception, Intimidation and Stealth checks and to Recall Knowledge. You also gain a +1 circumstance bonus to AC against its attacks."
+     },
+     {
+      "level": 1,
+      "name": "Manacles",
+      "text": "You start with a set of simple manacles.",
+      "src": "Three Red Moons"
+     }
+    ]
+   },
+   {
+    "id": "snare-setter",
+    "name": "Snare Setter",
+    "official": "Precision edge",
+    "text": "The fur trapper who knows where everything puts its feet.",
+    "skill": [],
+    "feats": [
+     "snare-crafting"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Precision",
+      "text": "The first time you hit your prey in a round, you deal 1d8 extra precision damage. It does nothing to creatures without vital organs or weak points."
+     },
+     {
+      "level": 1,
+      "name": "Snares",
+      "text": "You start with the Snare Crafting feat, whether or not you’re trained in Crafting.",
+      "src": "Three Red Moons"
+     }
+    ]
+   },
+   {
+    "id": "huntsman",
+    "name": "Huntsman",
+    "official": "Precision edge",
+    "text": "The tribal hunter, or anyone who lives by what they bring home.",
+    "skill": [],
+    "feats": [
+     "animal-companion"
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Precision",
+      "text": "The first time you hit your prey in a round, you deal 1d8 extra precision damage. It does nothing to creatures without vital organs or weak points."
+     },
+     {
+      "level": 1,
+      "name": "Companion",
+      "text": "You start with the Animal Companion feat.",
+      "src": "Three Red Moons"
+     }
+    ]
+   },
+   {
+    "id": "flurry",
+    "name": "Flurry",
+    "official": "Flurry edge",
+    "text": "The one who fights with two blades.",
+    "skill": [],
+    "features": [
+     {
+      "level": 1,
+      "name": "Flurry",
+      "text": "Your multiple attack penalty against your prey is –3 on the second attack and –6 on later ones. With an agile weapon it is –2 and –4."
+     }
+    ]
+   }
+  ],
+  "tricks": [
+   {
+    "id": "hand-loaded",
+    "name": "Hand-Loaded",
+    "act": "1",
+    "text": "For one minute, your first weapon Strike each round gains a status bonus to damage equal to twice its number of weapon dice. Blades and arrows count too.",
+    "src": "Three Red Moons",
+    "level": 1
+   },
+   {
+    "id": "tend-the-animal",
+    "name": "Tend the Animal",
+    "act": "1 or 2",
+    "text": "Your companion regains 1d10 Hit Points, plus 1d10 for every two levels you have above 1st. With two actions, it also regains 8 more for each of those dice.",
+    "src": "Three Red Moons",
+    "level": 1
+   },
+   {
+    "id": "thick-collar",
+    "name": "Thick Collar",
+    "act": "1",
+    "text": "Your companion gains a +1 status bonus to AC for one minute.",
+    "src": "Three Red Moons",
+    "level": 1
+   },
+   {
+    "id": "drag-the-chain",
+    "name": "Drag the Chain",
+    "act": "2",
+    "text": "Move one of your snares or traps within 30 feet up to 15 feet, without setting it off.",
+    "src": "Three Red Moons",
+    "level": 1
+   },
+   {
+    "id": "seen-one-before",
+    "name": "Seen One Before",
+    "act": "Free",
+    "text": "Before you roll to Recall Knowledge about a creature, choose to roll twice and keep the better result.",
+    "src": "Three Red Moons",
+    "level": 4
+   },
+   {
+    "id": "yarrow-and-whiskey",
+    "name": "Yarrow and Whiskey",
+    "act": "2",
+    "text": "A creature next to you regains 2d8 Hit Points, plus 1d8 for every two levels you have above 4th. One source of persistent damage on it ends, or it stops bleeding out.",
+    "src": "Three Red Moons",
+    "level": 4
+   },
+   {
+    "id": "smeared-in-mud",
+    "name": "Smeared in Mud",
+    "act": "1",
+    "text": "For one minute in natural terrain, you’re concealed from anything more than 30 feet away, and can’t be found by scent.",
+    "src": "Three Red Moons",
+    "level": 4
+   },
+   {
+    "id": "turn-it-loose",
+    "name": "Turn It Loose",
+    "act": "2",
+    "text": "For one minute, your companion gains a +2 status bonus to damage and +10 feet to Speed, and takes a –1 penalty to AC.",
+    "src": "Three Red Moons",
+    "level": 4
+   },
+   {
+    "id": "follow-it-anywhere",
+    "name": "Follow It Anywhere",
+    "act": "2",
+    "text": "For one hour, you can Track through running water and over bare rock.",
+    "src": "Three Red Moons",
+    "level": 6
+   },
+   {
+    "id": "brush-and-wire",
+    "name": "Brush and Wire",
+    "act": "2",
+    "text": "Pull tight the wire you strung earlier in a 20-foot burst within 60 feet. For one minute it’s difficult terrain. Each enemy that enters or starts its turn there attempts a Reflex save against your class DC. On a failure, it takes –10 feet to Speed for a round. On a critical failure, it can’t move and takes 2d4 persistent bleed damage.",
+    "src": "Three Red Moons",
+    "level": 6
+   },
+   {
+    "id": "no-place-to-hide",
+    "name": "No Place to Hide",
+    "act": "1",
+    "text": "For ten minutes, you and anyone who shares your Hunt Prey can see your prey through darkness, concealment and invisibility.",
+    "src": "Three Red Moons",
+    "level": 10
+   },
+   {
+    "id": "knew-a-way-round",
+    "name": "Knew a Way Round",
+    "act": "2",
+    "text": "In natural terrain, you and an adjacent companion drop out of sight and come up in a clear space you can see within 60 feet. This doesn’t trigger reactions.",
+    "src": "Three Red Moons",
+    "level": 10
+   }
+  ],
+  "builds": []
  }
 ]

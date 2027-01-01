@@ -167,3 +167,20 @@ test('shields', () => {
   delete c.items[0].worn; assert.equal(E.derive(R, c).speed, d.speed); // no race, so Speed is at its floor
   assert.equal(E.checkPrereq(R, c, 'shield block', 7, new Set()), 'ok'); c.cls = 'gunslinger'; assert.equal(E.checkPrereq(R, c, 'shield block', 7, new Set()), 'fail');
 });
+test('the Barbarian', () => {
+  const c = E.sanitize(R, { v: 1, level: 7, race: 'human', cls: 'barbarian', way: 'gentle-giant', adjust: { str: 3 }, items: [{ ref: 'melee:spear', large: true, found: true }, { ref: 'melee:bowie-knife' }], play: { wounds: [{ slot: 0, id: 'bad-leg' }] }, feats: { 'class-6': { id: 'scouring-rage' } } });
+  const a = E.derive(R, c); c.play.rage = true; const b = E.derive(R, c), n = (d, x) => +(strike(d, x).damage.match(/\+ (\d+)/) || [0, 0])[1];
+  assert.equal(n(b, 'Spear') - n(a, 'Spear'), 10); assert.equal(n(b, 'Bowie knife') - n(a, 'Bowie knife'), 1); assert.equal(b.speed - a.speed, 15); // +5 more from the rage, and the bad leg stops mattering
+  assert.ok(!E.validate(R, c).some((x) => /marked as found/.test(x.text))); assert.ok(ill(c).some((t) => /Scouring Rage.*requires/.test(t)));
+  c.way = 'haunted'; assert.ok(!ill(c).some((t) => /Scouring Rage/.test(t))); assert.ok(ill(c).some((t) => /built for someone larger/.test(t)));
+  c.way = 'mad-dog'; assert.ok(E.featSlots(R, c).some((s) => s.key === 'class-way')); assert.equal(E.rageDamage(R, c, 'rage'), 7);
+  c.way = 'animal-instinct'; c.animal = 'bear'; const j = strike(E.derive(R, c), 'Jaws'); assert.match(j.damage, /^2d12 \+ 1\d|^2d12 \+ \d/); assert.ok(E.validate(R, c).some((x) => x.sev === 'ask' && /bitten/.test(x.text)));
+  c.play.rage = false; assert.equal(strike(E.derive(R, c), 'Jaws'), undefined); assert.equal(E.derive(R, c).saves.fortitude.rank, 3);
+});
+test('the Ranger', () => {
+  const c = E.sanitize(R, { v: 1, level: 6, cls: 'ranger', way: 'huntsman', key: 'dex', feats: { 'class-1': { id: 'hunters-trick', note: 'Hand-Loaded' }, 'class-2': { id: 'hunters-trick', note: 'Hand-Loaded' }, 'class-4': { id: 'old-trick', note: 'Yarrow and Whiskey' }, 'class-6': { id: 'mature-animal-companion' } }, play: { spent: 1 } });
+  const t = ill(c).join('\n'); assert.match(t, /Hand-Loaded is already known/); assert.doesNotMatch(t, /already has it|Mature Animal Companion/);
+  const x = E.tricks(R, c); assert.deepEqual([x.known.length, x.max, x.left], [2, 2, 1]);
+  const { ranks } = E.skillRanks(R, c); assert.equal(ranks.nature, 1); assert.equal(ranks.survival, 1);
+  c.way = 'bounty-hunter'; c.items = [item('gear:manacles-simple', { found: true })]; assert.ok(!E.validate(R, c).some((v) => /found/.test(v.text))); assert.match(ill(c).join(), /Mature Animal Companion.*requires: Animal Companion/);
+});

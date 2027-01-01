@@ -102,3 +102,4 @@ dialog{border:1px solid #2a1f185a;padding:0;color:var(--ink);background:var(--so
 .facts .bang{margin-right:7px}
 .round.blue,.pagehead .round.blue{background:#a32c22;border-color:#a32c22;color:#f6e8c6}.pagehead .round.blue:hover{background:#c23a2d}
 .panels>.shield{order:9;grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}.shield .row{gap:10px 16px}
+.picks>li>.plain.sm{align-self:center;margin-right:8px}

@@ -17,6 +17,22 @@
 "kind": "skill"
 },
 {
+"id": "acute-vision",
+"name": "Acute Vision",
+"text": "When you are raging, your visual senses improve, granting you darkvision.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "adapted-cantrip",
 "name": "Adapted Cantrip",
 "text": "Through study of multiple magical traditions, you've altered a spell to suit your spellcasting style. Choose one cantrip from a magical tradition other than your own. If you prepare spells, you can choose this spell when you prepare your cantrips, in addition to your other options. If you have a spell repertoire, replace one of your cantrips known with the chosen spell. You can cast this cantrip as a spell of your class's tradition.\nIf you swap or retrain this cantrip later, you can choose its replacement from the same alternate tradition or a different one.",
@@ -63,6 +79,23 @@
 "kind": "general"
 },
 {
+"id": "adrenaline-rush",
+"name": "Adrenaline Rush",
+"text": "In the heat of battle, you are capable of amazing feats of strength.\nWhile you are Raging, increase your encumbered and maximum Bulk limits by 2; you also gain a +1 status bonus to Athletics checks to lift heavy objects, Escape, and Force Open.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "agile-shield-grip",
 "name": "Agile Shield Grip",
 "text": "**Requirements** You are wielding a shield with a shield boss or shield spikes in one hand.\nYou change your grip on the shield, allowing you to combine rapid attacks with your shield boss or shield spikes and your main weapon's Strikes in a series of swift motions. You reduce your shield boss and shield spikes weapon damage die to 1d4. As long as the weapon damage die is 1d4, your shield boss and shield spike Strikes gain the agile weapon trait. You can use Agile Shield Grip again to switch to a normal grip, returning the damage to the usual amount and removing the agile trait.",
@@ -74,7 +107,6 @@
 "champion",
 "fighter"
 ],
-"rarity": "uncommon",
 "kind": "class",
 "cls": [
 "fighter"
@@ -141,6 +173,22 @@
 "gnome"
 ],
 "kind": "ancestry"
+},
+{
+"id": "animal-companion",
+"name": "Animal Companion",
+"text": "You gain the service of a young animal companion that travels with you and obeys simple commands. When you Hunt Prey, your animal companion gains the action's benefits and your hunter's edge benefit if you have one.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
 },
 {
 "id": "animal-elocutionist",
@@ -459,7 +507,6 @@
 "fighter",
 "stance"
 ],
-"rarity": "uncommon",
 "kind": "class",
 "cls": [
 "fighter"
@@ -729,6 +776,23 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "crossbow-ace",
+"name": "Crossbow Ace",
+"text": "**Requirements** You are wielding a crossbow with reload 1 or higher.\nYour deep understanding of the crossbow allows you to reload efficiently while moving yourself out of the line of return fire. Either Create a Diversion or Take Cover, then Interact to reload. As normal, you must meet the requirements to Take Cover; you must be Prone, benefiting from cover, or near a feature that allows you to Take Cover.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "1",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+],
+"change": "Also works with a gun that holds one round"
 },
 {
 "id": "crossbow-crack-shot",
@@ -1657,6 +1721,45 @@
 "kind": "ancestry"
 },
 {
+"id": "hunted-shot",
+"name": "Hunted Shot",
+"text": "**Requirements** You are wielding a ranged weapon with reload 0.\nYou take two quick shots against the one you hunt. Make two Strikes against your hunted prey with the required weapon. If both hit the same creature, combine their damage for the purpose of resistances and weaknesses. Apply your multiple attack penalty to each Strike normally.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "1",
+"traits": [
+"flourish",
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+],
+"change": "Bows only"
+},
+{
+"id": "hunters-trick",
+"name": "Hunter’s Trick",
+"level": 1,
+"act": "Passive",
+"text": "You learn one hunter’s trick: Hand-Loaded, Tend the Animal, Thick Collar or Drag the Chain.\nTricks aren’t magic. Each costs 1 Trick Point. You have 1 point for every trick you know, up to 3, and get one back each time you catch your breath.\nYou can take this feat more than once, for a different trick each time.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"fx": {
+"choose": [
+"Hand-Loaded",
+"Tend the Animal",
+"Thick Collar",
+"Drag the Chain"
+],
+"trick": 1
+}
+},
+{
 "id": "illusion-sense",
 "name": "Illusion Sense",
 "text": "Your ancestors spent their days cloaked and cradled in illusions, and as a result, sensing illusion magic is second nature to you. You gain a +1 circumstance bonus to both Perception checks and Will saves against illusions.\nWhen you come within 10 feet of an illusion that can be disbelieved, the GM rolls a secret check for you to disbelieve it, even if you didn't spend an action to Interact with the illusion.",
@@ -1778,6 +1881,19 @@
 "kind": "ancestry"
 },
 {
+"id": "jaw-trap",
+"name": "Jaw Trap",
+"level": 1,
+"act": "2",
+"text": "Set a bear trap in a space next to you. The first creature to enter takes 1d6 piercing damage, and is held unless it succeeds at a Reflex save against your class DC. You can keep three traps ready each day.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Snare Setter"
+},
+{
 "id": "junk-tinker",
 "name": "Junk Tinker",
 "text": "You can make useful tools out of even twisted or rusted scraps. When using the Crafting skill to Craft, you can make level 0 items, including weapons and armor, out of junk. This reduces the Price to one-quarter the usual amount but always results in a shoddy item. Shoddy items normally give a penalty, but you don't take this penalty when using shoddy items you made (nor does the worse check penalty of shoddy armor you made apply to you).\nYou can also incorporate junk to save money while you Craft any item. This grants you a discount on the item as if you had spent 1 additional day working to reduce the cost, but the item is obviously made of junk. At the GM's discretion, this might affect the item's resale value depending on the buyer's tastes.",
@@ -1802,6 +1918,19 @@
 "elf"
 ],
 "kind": "ancestry"
+},
+{
+"id": "know-the-face",
+"name": "Know the Face",
+"level": 1,
+"act": "Passive",
+"text": "You can Hunt Prey against someone you’ve only seen on a poster or had described to you. You gain a +2 circumstance bonus to see through their disguises.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Bounty Hunter"
 },
 {
 "id": "lengthy-diversion",
@@ -1898,6 +2027,40 @@
 ],
 "src": "Three Red Moons",
 "suits": "Wagon Master"
+},
+{
+"id": "moment-of-clarity",
+"name": "Moment of Clarity",
+"text": "You push back your rage for a moment in order to think clearly. Until the end of this turn, you can use actions with the concentrate trait even if those actions don't have the rage trait.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "1",
+"traits": [
+"barbarian",
+"concentrate",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "monster-hunter",
+"name": "Monster Hunter",
+"text": "You quickly assess your prey and apply what you know. As part of the action used to Hunt your Prey, you can attempt a check to Recall Knowledge about your prey. When you critically succeed at identifying your hunted prey with Recall Knowledge, you note a weakness in the creature's defenses in addition to any other benefits. You gain a +1 circumstance bonus to your next attack roll against that prey, and any ally you tell gains the same benefit. You can give bonuses from Monster Hunter only once per day against a particular creature.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
 },
 {
 "id": "monstrous-peacemaker",
@@ -2445,6 +2608,38 @@
 "kind": "skill"
 },
 {
+"id": "raging-intimidation",
+"name": "Raging Intimidation",
+"text": "Your fury fills your foes with fear. While you are raging, your Demoralize and Scare to Death actions (from the Intimidation skill and an Intimidation skill feat, respectively) gain the rage trait, allowing you to use them while raging. As soon as you meet the prerequisites for the skill feats Intimidating Glare and Scare to Death, you gain these feats.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "raging-thrower",
+"name": "Raging Thrower",
+"text": "Thrown weapons become especially deadly in your fury. You apply the additional damage from Rage to your thrown weapon attacks. If you have the Brutal Critical feat or the Devastator class feature, apply their benefits to thrown weapon attacks.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "rat-familiar",
 "name": "Rat Familiar",
 "text": "You have a pet rat that has become magically bonded to you. You gain a familiar, and this familiar must be a rat. It still gets the benefits of familiar abilities, but its base form remains a rat.",
@@ -2536,6 +2731,19 @@
 ],
 "kind": "skill",
 "short": "You can read the lips of anyone you see clearly, in a language you know. In a fight it takes a Society check and leaves you fascinated and off-guard."
+},
+{
+"id": "read-the-ground",
+"name": "Read the Ground",
+"level": 1,
+"act": "Passive",
+"text": "When you find tracks, you learn how many made them, how long ago, and whether each was hurt, carrying something or dead at the time.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Huntsman"
 },
 {
 "id": "recognize-spell",
@@ -2785,6 +2993,19 @@
 "kind": "skill"
 },
 {
+"id": "someone-elses-voice",
+"name": "Someone Else’s Voice",
+"level": 1,
+"act": "1, rage",
+"text": "You speak in the voice of someone your enemy has buried. Demoralize a living enemy within 30 feet, using Religion or Occultism in place of Intimidation.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Haunted"
+},
+{
 "id": "specialty-crafting",
 "name": "Specialty Crafting",
 "text": "Your training focused on Crafting one particular kind of item. Select one of the specialties listed below; you gain a +1 circumstance bonus to Crafting checks to Craft items of that type. If you are a master in Crafting, this bonus increases to +2. If it's unclear whether the specialty applies, the GM decides. Some specialties might apply only partially. For example, if you were making a morningstar and had specialty in woodworking, the GM might give you half your bonus because the item requires both blacksmithing and woodworking.\n• **Alchemy*:** Alchemical items such as elixirs\n• **Artistry:** Fine art, including jewelry\n• **Blacksmithing:** Durable metal goods, including metal armor\n• **Bookmaking:** Books and paper\n• **Glassmaking:** Glass, including glassware and windows\n• **Leatherworking:** Leather goods, including leather armor\n• **Pottery:** Ceramic goods\n• **Shipbuilding:** Ships and boats\n• **Stonemasonry:** Stone goods and structures\n• **Tailoring:** Clothing\n• **Weaving:** Textiles, baskets, and rugs\n• **Woodworking:** Wooden goods and structures\n* You must have the Alchemical Crafting skill feat to Craft alchemical items.",
@@ -2803,6 +3024,19 @@
 "short": "+1 circumstance bonus to Craft one kind of item, such as metal goods, leather, glass or clothing. At master it is +2."
 },
 {
+"id": "spit-blood",
+"name": "Spit Blood",
+"level": 1,
+"act": "Reaction",
+"text": "When an enemy gives you a Wound, attempt to Demoralize them. They don’t need to understand you.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Mad Dog"
+},
+{
 "id": "squawk",
 "name": "Squawk!",
 "text": "**Trigger** You critically fail a Deception, Diplomacy, or Intimidation check against a creature that doesn't have the tengu trait.\nYou let out an awkward squawk, ruffle your feathers, or fake some other birdlike tic to cover up a social misstep or faux pas. You get a failure on the triggering check, rather than a critical failure. All creatures that witnessed you Squawk are temporarily immune for 24 hours.",
@@ -2814,6 +3048,19 @@
 "tengu"
 ],
 "kind": "ancestry"
+},
+{
+"id": "stay-behind-me",
+"name": "Stay Behind Me",
+"level": 1,
+"act": "1",
+"text": "Choose an ally next to you. Until your next turn, they have standard cover against enemies on your far side. This stops Dead to Rights.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Gentle Giant"
 },
 {
 "id": "steady-balance",
@@ -2960,6 +3207,7 @@
 ],
 "kind": "class",
 "cls": [
+"barbarian",
 "fighter"
 ]
 },
@@ -3211,6 +3459,23 @@
 "kind": "ancestry"
 },
 {
+"id": "twin-takedown",
+"name": "Twin Takedown",
+"text": "**Requirements** You are wielding two melee weapons, each in a different hand.\nYou swiftly attack your hunted prey with each of your weapons, potentially combining their damage into a single devastating attack. Make two Strikes against your hunted prey, one with each of the required weapons. If both hit the same hunted prey, combine their damage for the purpose of its resistances and weaknesses. Apply your multiple attack penalty to each Strike normally.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 1,
+"act": "1",
+"traits": [
+"flourish",
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "twitchy",
 "name": "Twitchy",
 "text": "You are naturally suspicious and wary of danger, especially when you suspect someone might be leading you into an ambush. You gain a +1 circumstance bonus to AC and saves against hazards, and to all of your initiative rolls.\nIf at least one of your opponents is using Deception or Diplomacy to determine their initiative, your bonus to initiative from this feat increases to +4.",
@@ -3458,6 +3723,22 @@
 }
 },
 {
+"id": "acute-scent",
+"name": "Acute Scent",
+"text": "When your anger is heightened, your sense of smell improves. While you're raging, you gain imprecise scent with a range of 30 feet.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "adaptive-stratagem",
 "name": "Adaptive Stratagem",
 "text": "**Trigger** You roll initiative.\nYour constant training and strong bond with your allies allow you to change tactics on the fly. Replace one of your prepared expert, mobility, or offensive tactics with another tactic in your folio.",
@@ -3488,6 +3769,35 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "alive-is-worth-more",
+"name": "Alive Is Worth More",
+"level": 2,
+"act": "Passive",
+"text": "You take no penalty for nonlethal attacks with any weapon, guns included.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Bounty Hunter"
+},
+{
+"id": "animal-empathy",
+"name": "Animal Empathy",
+"text": "You have a connection to the creatures of the natural world that allows you to communicate with them on a rudimentary level. You can use Diplomacy to Make an Impression on animals and to make very simple Requests of them. In most cases, wild animals will give you time to make your case.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
 ]
 },
 {
@@ -3577,6 +3887,39 @@
 "kind": "skill"
 },
 {
+"id": "bait",
+"name": "Bait",
+"level": 2,
+"act": "10 minutes",
+"text": "Hang up meat, a lantern or a bell. Animals and mindless undead within 500 feet come to it over the next hour.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Snare Setter"
+},
+{
+"id": "bashing-charge",
+"name": "Bashing Charge",
+"text": "You smash, bust, and charge through solid obstacles without hesitation.\nStride twice. Once during your movement, if your movement passes through or ends adjacent to a door, window, fence, wall, or similar obstacle, you can attempt an Athletics check to Force Open the obstacle with a +1 circumstance bonus to the roll; on a failure, your movement ends at that obstacle.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "2",
+"prereq": [
+"trained in Athletics"
+],
+"traits": [
+"barbarian",
+"flourish"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "battle-planner",
 "name": "Battle Planner",
 "text": "You are constantly drawing up plans and battle scenarios, assembling strategies and gathered intelligence for later use. When you scout an enemy's position or receive a detailed report from an ally who scouted the enemy's position, if you have a clear indication of the number, position, and identities of your potential foes, you can spend 1 minute to come up with a battle plan that takes such potential factors into account and reduces the role luck plays in the equation.\nRoll a Warfare Lore check. As long as the information was accurate and remains accurate when you roll initiative against those enemies, you can use the Warfare Lore result you previously rolled for your initiative roll; if you do, this is a fortune effect.",
@@ -3657,6 +4000,19 @@
 "cls": [
 "fighter"
 ]
+},
+{
+"id": "carry-him",
+"name": "Carry Him",
+"level": 2,
+"act": "Passive",
+"text": "You can carry a willing or downed ally of your size or smaller in one arm. It doesn’t slow you.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Gentle Giant"
 },
 {
 "id": "combat-grab",
@@ -3771,7 +4127,6 @@
 "champion",
 "fighter"
 ],
-"rarity": "uncommon",
 "kind": "class",
 "cls": [
 "fighter"
@@ -3810,6 +4165,19 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "downwind",
+"name": "Downwind",
+"level": 2,
+"act": "Passive",
+"text": "Your first Strike against prey that hasn’t noticed you deals 1d6 extra damage.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Huntsman"
 },
 {
 "id": "drag-them-out",
@@ -3931,6 +4299,22 @@
 ]
 },
 {
+"id": "favored-terrain",
+"name": "Favored Terrain",
+"text": "You have studied a specific terrain to overcome its challenges. Choose aquatic, arctic, desert, forest, mountain, plains, sky, swamp, or underground as your favored terrain. When in that terrain, you can ignore the effects of non-magical difficult terrain. If you have the unimpeded journey class feature, you gain a second benefit while in your favored terrain, depending on your choice:\n• **Aquatic** You gain a swim Speed equal to your Speed. If you already had a swim Speed, you instead gain a +10-foot status bonus to your swim Speed.\n• **Arctic** You need to eat and drink only one-tenth as much as usual, you aren't affected by severe or extreme cold, and you can walk across ice and snow at full Speed without needing to Balance.\n• **Desert** You need to eat and drink only one-tenth as much as usual, you aren't affected by severe or extreme heat, and you can walk along sand at full Speed without needing to Balance.\n• **Forest, Mountain, or Underground** You gain a climb Speed equal to your Speed. If you already had a climb Speed, you instead gain a +10-foot status bonus to your climb Speed.\n• **Plains** You gain a +10-foot status bonus to your land Speed.\n• **Sky** You gain a +10-foot status bonus to your fly Speed, if you have one.\n• **Swamp** You can move across bogs at full Speed, even if they are deep enough to be greater difficult terrain or to normally require you to Swim.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "fire-by-turns",
 "name": "Fire by Turns",
 "level": 2,
@@ -3942,6 +4326,23 @@
 ],
 "src": "Three Red Moons",
 "suits": "Officer"
+},
+{
+"id": "furious-finish",
+"name": "Furious Finish",
+"text": "Desperate to finish the fight, you pour all your rage into one final blow. Make a Strike. If it hits, you gain a circumstance bonus to damage equal to the number of rounds remaining in your Rage (maximum 10). After this Strike, your Rage immediately ends, and you are Fatigued until you rest for at least 10 minutes.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
 },
 {
 "id": "glad-hand",
@@ -3975,6 +4376,36 @@
 "kind": "class",
 "cls": [
 "commander"
+]
+},
+{
+"id": "hair-of-the-dog",
+"name": "Hair of the Dog",
+"level": 2,
+"act": "1, once per fight",
+"text": "Drink something strong. You gain temporary Hit Points equal to your level plus your Constitution modifier, and take a –1 penalty to Perception for an hour.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Mad Dog"
+},
+{
+"id": "hunters-aim",
+"name": "Hunter's Aim",
+"text": "When you focus on aiming, your attack becomes particularly accurate. Make a ranged weapon Strike against your hunted prey. On this Strike, you gain a +2 circumstance bonus to the attack roll and ignore your prey's Concealed condition and any lesser cover.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "2",
+"traits": [
+"concentrate",
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
 ]
 },
 {
@@ -4012,6 +4443,7 @@
 ],
 "kind": "class",
 "cls": [
+"barbarian",
 "fighter"
 ]
 },
@@ -4032,6 +4464,19 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "it-sees-them",
+"name": "It Sees Them",
+"level": 2,
+"act": "Passive",
+"text": "While raging, you know which spaces within 30 feet hold undead or spirits, even through walls.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Haunted"
 },
 {
 "id": "last-round",
@@ -4175,6 +4620,25 @@
 "suits": "Gang Boss"
 },
 {
+"id": "monster-warden",
+"name": "Monster Warden",
+"text": "You understand how to defend against your prey. When you grant bonuses from Monster Hunter, each creature who benefits also gains a +2 circumstance bonus either to their AC the next time the creature attacks them or to their next saving throw against an effect from that particular creature (whichever comes first.)",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"prereq": [
+"Monster Hunter"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "muzzle-flash",
 "name": "Muzzle Flash",
 "level": 2,
@@ -4203,6 +4667,23 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "no-escape",
+"name": "No Escape",
+"text": "**Trigger** An enemy within reach attempts to move away from you.\nYou keep pace with a retreating foe. Stride up to your Speed, following the enemy and keeping it in reach throughout its movement until it stops moving or you've moved your full Speed. You can use No Escape to Burrow, Climb, Fly, or Swim instead of Stride if you have the corresponding movement type.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "Reaction",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
 },
 {
 "id": "pistol-twirl",
@@ -4290,7 +4771,8 @@
 ],
 "kind": "class",
 "cls": [
-"gunslinger"
+"gunslinger",
+"ranger"
 ]
 },
 {
@@ -4358,6 +4840,23 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "relentless-stalker",
+"name": "Relentless Stalker",
+"text": "**Trigger** An adjacent creature you are hunting attempts to move away from you using an action that has the move trait\nYour hunted prey cannot escape your relentless pursuit. Stride up to your Speed in tandem with the triggering creature, remaining adjacent to the foe throughout its movement until it stops moving or you run out of movement. You can ignore difficult terrain during this movement unless the difficult terrain is caused by a magical effect.",
+"src": "Adventure: The Fall of Plaguestone",
+"lic": "OGL",
+"level": 2,
+"act": "Reaction",
+"traits": [
+"move",
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
 ]
 },
 {
@@ -4438,6 +4937,22 @@
 "suits": "Wagon Master"
 },
 {
+"id": "second-wind",
+"name": "Second Wind",
+"text": "You can enter a second rage, but afterward you need to catch your breath. When you Rage, you can choose to gain temporary HP from the Rage even if 1 minute hasn't passed (or a full turn if you have the Revitalizing Rage class feature). If you do, once this Rage ends you become Fatigued until you rest for 10 minutes.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "set-up-strike",
 "name": "Set-Up Strike",
 "text": "Your attack makes it difficult for your enemy to defend themselves against your allies' attacks. Attempt a Strike against an enemy. If the Strike is successful, the target is Off-Guard against the next attack that one of your allies attempts against it before the start of your next turn.",
@@ -4470,6 +4985,24 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "shake-it-off",
+"name": "Shake it Off",
+"text": "You concentrate on your rage, overcoming fear and fighting back sickness. Reduce your Frightened condition value by 1, and attempt a Fortitude save to recover from the Sickened condition as if you had spent an action retching; you reduce your sickened condition value by 1 on a failure (but not on a critical failure), by 2 on a success, or by 3 on a critical success.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"traits": [
+"barbarian",
+"concentrate",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
 },
 {
 "id": "sleek-reposition",
@@ -4588,10 +5121,10 @@
 "flourish",
 "ranger"
 ],
-"rarity": "uncommon",
 "kind": "class",
 "cls": [
-"fighter"
+"fighter",
+"ranger"
 ]
 },
 {
@@ -4929,6 +5462,7 @@
 ],
 "kind": "class",
 "cls": [
+"barbarian",
 "fighter"
 ]
 },
@@ -4944,6 +5478,37 @@
 ],
 "src": "Three Red Moons",
 "suits": "Sniper"
+},
+{
+"id": "big-game",
+"name": "Big Game",
+"text": "You have studied giants and hunt them with efficiency. When you roll initiative and can see a giant, you can Hunt Prey as a free action, designating that enemy as your prey.\nYou can use this free action even if you haven't identified the giant yet with Recall Knowledge. The benefit doesn't apply against giants disguised as other creatures, and the GM determines whether it applies against a creature disguised as a giant.",
+"src": "Kingmaker",
+"lic": "OGL",
+"level": 4,
+"act": "Passive",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+],
+"official": "Giant Hunter",
+"change": "Works on anything Large or bigger"
+},
+{
+"id": "bird-call",
+"name": "Bird Call",
+"level": 4,
+"act": "1",
+"text": "One ally who can hear you can use a reaction to Hide or Sneak. Enemies hear a bird.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Huntsman"
 },
 {
 "id": "black-powder-boost",
@@ -4977,12 +5542,51 @@
 "fighter",
 "press"
 ],
-"rarity": "uncommon",
 "kind": "class",
 "cls": [
 "fighter"
 ],
 "official": "Everstand Strike"
+},
+{
+"id": "brutal-crush",
+"name": "Brutal Crush",
+"text": "**Requirements** Your last action dealt bludgeoning damage using an unarmed Strike granted by a morph or polymorph effect.\nYou've learned how to cloud your foes' minds with the brutal impact of your repeated attacks. Make an unarmed Strike against the same target. If the Strike hits and deals bludgeoning damage, the target is Stupefied 2 for 1 round (Stupefied 3 on a critical hit).",
+"src": "Howl of the Wild",
+"lic": "ORC",
+"level": 4,
+"act": "1",
+"prereq": [
+"animal instinct or untamed order"
+],
+"traits": [
+"barbarian",
+"druid",
+"mental"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "companions-cry",
+"name": "Companion's Cry",
+"text": "You can urge your companion to do its utmost. You can spend 2 actions to Command an Animal instead of 1 when commanding your animal companion. If you do, your animal companion uses an additional action.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"an animal companion"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
 },
 {
 "id": "count-his-shots",
@@ -5010,6 +5614,42 @@
 "suits": "Officer"
 },
 {
+"id": "creature-comforts",
+"name": "Creature Comforts",
+"text": "**Trigger** You become frightened.\n**Requirements** You're under a morph or polymorph effect.\nYou've found comfort in the forms of other creatures, insulating yourself from feelings of fear. Reduce your frightened condition value by 1 (to a minimum of 0).",
+"src": "Howl of the Wild",
+"lic": "ORC",
+"level": 4,
+"act": "Reaction",
+"prereq": [
+"animal instinct or untamed order"
+],
+"traits": [
+"barbarian",
+"druid"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "disrupt-prey",
+"name": "Disrupt Prey",
+"text": "**Trigger** Your hunted prey is within your reach, and it uses a manipulate action, uses a move action, or leaves a square during a move action it's using.\nMake a melee Strike against your prey. If the attack is a critical hit, you disrupt the triggering action.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "Reaction",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "distract-him",
 "name": "Distract Him",
 "level": 4,
@@ -5021,6 +5661,19 @@
 ],
 "src": "Three Red Moons",
 "suits": "Gang Boss"
+},
+{
+"id": "dont-you-die",
+"name": "Don’t You Die",
+"level": 4,
+"act": "1, once per day",
+"text": "Stop the bleeding of a downed ally next to you. They wake at once with 1 Hit Point.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Gentle Giant"
 },
 {
 "id": "double-shot",
@@ -5071,6 +5724,39 @@
 "suits": "Desperado"
 },
 {
+"id": "far-shot",
+"name": "Far Shot",
+"text": "Your experience in the field has taught you how to focus your aim at a distance, increasing your accuracy. Double your weapons' range increments.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
+"id": "favored-prey",
+"name": "Favored Prey",
+"text": "You have studied a specific type of wild creature and can hunt it more easily. When you gain this feat, choose animals, beasts, dragons, or both fungi and plants as your favored prey. When you roll initiative and can see an enemy that belongs to the chosen category, you can Hunt Prey as a free action, designating that enemy.\nYou can use this free action even if you haven't identified the creature yet with Recall Knowledge. The benefit doesn't apply against favored enemies disguised as other creatures, and the GM determines whether it applies against a creature disguised as a favored prey.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+],
+"change": "You can also choose undead or people"
+},
+{
 "id": "get-him-out",
 "name": "Get Him Out",
 "level": 4,
@@ -5082,6 +5768,27 @@
 ],
 "src": "Three Red Moons",
 "suits": "Wagon Master"
+},
+{
+"id": "ghost-wrangler",
+"name": "Ghost Wrangler",
+"text": "Spirits around you coalesce upon your fists, enabling you to seize and harm other ghosts and spirits. Until the beginning of your next turn, your fists gain the effects of the ghost touch property rune, and you can make Strength-based skill checks against incorporeal creatures.",
+"src": "Lost Omens Knights of Lastwall",
+"lic": "OGL",
+"level": 4,
+"act": "1",
+"prereq": [
+"spirit instinct"
+],
+"traits": [
+"barbarian",
+"divine",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
 },
 {
 "id": "haft-striker-stance",
@@ -5099,8 +5806,48 @@
 ],
 "kind": "class",
 "cls": [
-"fighter"
+"fighter",
+"ranger"
 ]
+},
+{
+"id": "hands-where-i-can-see-them",
+"name": "Hands Where I Can See Them",
+"level": 4,
+"act": "1",
+"text": "Point a loaded gun at prey within 30 feet, and attempt an Intimidation check against its Will DC. On a success, it can’t draw, reload or name a target for Dead to Rights until your next turn. Each enemy can be held this way once per fight. Mindless enemies ignore it.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Bounty Hunter"
+},
+{
+"id": "headbutt",
+"name": "Headbutt",
+"level": 4,
+"act": "1, flourish",
+"text": "Make an unarmed melee Strike for 1d8 bludgeoning damage. If it hits, the target is off-guard until the end of your next turn, and you take 2 damage.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Mad Dog"
+},
+{
+"id": "herd-them",
+"name": "Herd Them",
+"level": 4,
+"act": "1",
+"text": "Attempt to Demoralize an enemy within 30 feet. On a success, it also moves 10 feet in the direction you choose, even into a trap it hasn’t seen.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Snare Setter"
 },
 {
 "id": "human-shield",
@@ -5147,9 +5894,23 @@
 ],
 "kind": "class",
 "cls": [
+"barbarian",
 "fighter"
 ],
 "change": "Open to everyone, and covers tonics"
+},
+{
+"id": "it-remembers",
+"name": "It Remembers",
+"level": 4,
+"act": "10 minutes, once per day",
+"text": "Put your hands on a corpse. You see the last minute of its life through its eyes, and you’re frightened 1 at the start of your next fight.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Haunted"
 },
 {
 "id": "keep-their-heads-down",
@@ -5176,7 +5937,6 @@
 "champion",
 "fighter"
 ],
-"rarity": "uncommon",
 "kind": "class",
 "cls": [
 "fighter"
@@ -5202,6 +5962,27 @@
 ]
 },
 {
+"id": "old-trick",
+"name": "Old Trick",
+"level": 4,
+"act": "Passive",
+"text": "You learn one hunter’s trick: Seen One Before, Yarrow and Whiskey, Smeared in Mud or Turn It Loose.\nTricks aren’t magic. Each costs 1 Trick Point. You have 1 point for every trick you know, up to 3, and get one back each time you catch your breath.\nYou can take this feat more than once, for a different trick each time.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"fx": {
+"choose": [
+"Seen One Before",
+"Yarrow and Whiskey",
+"Smeared in Mud",
+"Turn It Loose"
+],
+"trick": 1
+}
+},
+{
 "id": "ostentatious-reload",
 "name": "Ostentatious Reload",
 "text": "**Requirements** You're wielding two one-handed firearms.\nEvery good Firebrand knows that style can be as important as substance—so long as you don't screw up the delivery. Make a Performance check against an easy DC for your level as you spin your guns around and juggle ammunition to reload them.\n**Critical Success** You Interact to reload up to two firearms you are currently wielding.\n**Success** You Interact to reload a single firearm you are currently wielding.\n**Failure** You drop one of the required firearms and a round of ammunition on the ground in your space.\n**Critical Failure** You drop both firearms and two rounds on the ground in your space.",
@@ -5220,6 +6001,23 @@
 "gunslinger"
 ],
 "change": "The check is DC 15"
+},
+{
+"id": "oversized-throw",
+"name": "Oversized Throw",
+"text": "**Requirements** You have one or more hands free.\nWith a great heave, you seize a piece of your surroundings, such as a boulder, log, table, wagon, or chunk of earth, and hurl it at your foes. The object must be your size or one size smaller than you, and it must not have too much Bulk for you to lift it in the first place. Make a ranged Strike with the object; regardless of the result, the object takes the same amount of damage it would deal on a success.\nThe object is a simple ranged weapon that deals 1d10 bludgeoning damage, has a range increment of 20 feet, and has the thrown weapon trait. The damage increases to 2d10 bludgeoning damage if you have Weapon Specialization in simple weapons, or 3d10 bludgeoning if you have Greater Weapon Specialization.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "2",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
 },
 {
 "id": "paired-shots",
@@ -5291,6 +6089,45 @@
 ]
 },
 {
+"id": "raging-athlete",
+"name": "Raging Athlete",
+"text": "Physical obstacles can't hold back your fury. While you are raging, you gain a climb Speed and swim Speed equal to your land Speed, the DC of your High Jumps and Long Jumps decreases by 10, and you increase your distance on a successful Long Jump by 10 feet. Your distance for a vertical Leap increases to 5 feet vertically, and your distance for a horizontal Leap increases to 15 feet if your Speed is at least 15 feet, and to 20 feet if your Speed is at least 30 feet.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"expert in Athletics"
+],
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "rip-and-tear",
+"name": "Rip and Tear",
+"text": "**Requirements** Your last action dealt piercing or slashing damage using an unarmed Strike granted by a morph or polymorph effect.\nYou've learned to debilitate your enemies in the same way a hunter tears at their prey. Make an unarmed Strike against the same target. If the Strike hits and deals piercing or slashing damage, the target takes an additional 1d6 persistent bleed damage. If you're at least 12th level, increase this to 2d6 persistent bleed damage.",
+"src": "Howl of the Wild",
+"lic": "ORC",
+"level": 4,
+"act": "1",
+"prereq": [
+"animal instinct or untamed order"
+],
+"traits": [
+"barbarian",
+"druid"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "roll-with-it",
 "name": "Roll With It",
 "text": "**Trigger** An enemy targets you with a melee Strike.\n\nFlinging your body into a twisting somersault, you gain a +2 circumstance bonus to your AC against the triggering attack. If the attack still hits you, you can Step to an open space that's still within the triggering enemy's reach, turning the impact of the blow into momentum.",
@@ -5308,7 +6145,9 @@
 ],
 "kind": "class",
 "cls": [
-"fighter"
+"barbarian",
+"fighter",
+"ranger"
 ],
 "official": "Farabellus Flip"
 },
@@ -5326,7 +6165,46 @@
 ],
 "kind": "class",
 "cls": [
-"gunslinger"
+"gunslinger",
+"ranger"
+]
+},
+{
+"id": "scars-of-steel",
+"name": "Scars of Steel",
+"text": "**Frequency** once per day\n**Trigger** An opponent critically hits you with an attack that deals physical damage.\nWhen you are struck with the mightiest of blows, you can flex your muscles to turn aside some of the damage. You gain resistance to the triggering attack equal to your Constitution modifier plus half your level.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Reaction",
+"prereq": [
+"Fury Instinct"
+],
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"change": "You also don’t take the Wound"
+},
+{
+"id": "scouts-warning",
+"name": "Scout's Warning",
+"text": "**Trigger** You are about to roll a Perception, Stealth, or Survival check for initiative.\nYou visually or audibly warn your allies of danger, granting them each a +1 circumstance bonus to their initiative rolls, or a +2 circumstance bonus if you're using the Scout exploration activity. Depending on whether you use gestures or call out, this action gains either the visual or the auditory trait, respectively.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 4,
+"act": "Free",
+"traits": [
+"ranger",
+"rogue"
+],
+"kind": "class",
+"cls": [
+"ranger"
 ]
 },
 {
@@ -5385,6 +6263,67 @@
 ]
 },
 {
+"id": "snare-specialist",
+"name": "Snare Specialist",
+"text": "You specialize in creating quick traps to obstruct your enemies on the battlefield. If your proficiency rank in Crafting is expert, you gain the formulas for three common or uncommon snares. If your rank is master, you gain 6. If your rank is legendary, you gain 9.\nEach day during your daily preparations, you can prepare four snares from your formula book for quick deployment; if they normally take 1 minute to Craft, you can Craft them with 3 Interact actions. The number of snares increases to six if you have master proficiency in Crafting and eight if you have legendary proficiency in Crafting. Snares prepared in this way don't cost you any resources to Craft.",
+"src": "Core Rulebook",
+"lic": "OGL",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"expert in Crafting",
+"Snare Crafting"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
+"id": "spiritual-guides",
+"name": "Spiritual Guides",
+"text": "**Frequency** once per day\n**Trigger** You fail, but don't critically fail, a Perception check or a skill check.\nThough no one sees them and only you can hear them, the spirits around you constantly chatter, save when you are raging. Sometimes they're even helpful, and their guidance can even cut through the haze of your rage. Reroll the triggering check, using the second result even if it's worse.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Reaction",
+"prereq": [
+"spirit instinct"
+],
+"traits": [
+"barbarian",
+"concentrate",
+"fortune"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "supernatural-senses",
+"name": "Supernatural Senses",
+"text": "Your scent is preternaturally sharp, and you can always rely on your sense of smell to help guide you when your vision is compromised. When you target a Concealed or Hidden opponent while you are raging, you reduce the DC of the flat check to 3 for a concealed target or to 9 for a hidden one.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"Acute Scent or scent"
+],
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "swipe",
 "name": "Swipe",
 "text": "You make a wide, arcing swing. Make a single melee Strike and compare the attack roll result to the ACs of up to two enemies, each of whom must be within your melee reach and adjacent to the other. Roll damage only once and apply it to each creature you hit. A Swipe counts as two attacks for your multiple attack penalty.\nIf you're using a weapon with the sweep trait, its modifier applies to all your Swipe attacks.",
@@ -5399,6 +6338,7 @@
 ],
 "kind": "class",
 "cls": [
+"barbarian",
 "fighter"
 ]
 },
@@ -5429,7 +6369,8 @@
 ],
 "kind": "class",
 "cls": [
-"fighter"
+"fighter",
+"ranger"
 ]
 },
 {
@@ -5461,6 +6402,41 @@
 ],
 "src": "Three Red Moons",
 "suits": "Soldier"
+},
+{
+"id": "wolf-in-sheeps-clothing",
+"name": "Wolf in Sheep's Clothing",
+"text": "With a bit of hide, some antlers, and some cast-off fur, you can create a disguise that will fool even an experienced hunter. You can Impersonate creatures with the animal, beast, or plant traits, so long as they are either the same size or one size larger than you and have a body shape that conforms at least vaguely to your own (in other words, a typical humanoid could Impersonate a bear or an arboreal, but not a horse, giant scorpion, or assassin vine). Impersonating a larger creature doesn't change your actual size.",
+"src": "Dark Archive (Remastered)",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"Trained in Deception"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
+"id": "wounded-rage",
+"name": "Wounded Rage",
+"text": "**Trigger** You take damage and are capable of entering a rage\nYou roar in pain, awakening the rage within you. You Rage.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Reaction",
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
 },
 {
 "id": "adaptive-adept",
@@ -6111,6 +7087,22 @@
 "kind": "ancestry"
 },
 {
+"id": "additional-recollection",
+"name": "Additional Recollection",
+"text": "**Trigger** You succeed or critically succeed at a check to Recall Knowledge on your hunted prey.\nYou scan the battlefield quickly, remembering critical details about multiple opponents you face. You immediately attempt a check to Recall Knowledge about a different creature you can perceive.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "Free",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "advanced-shooter",
 "name": "Advanced Shooter",
 "text": "You've dedicated your training to mastering even the most complex and weird firearms and crossbows from across the world. You gain proficiency with all advanced firearms as if they were martial firearms and with all advanced crossbows as if they were martial crossbows.",
@@ -6160,6 +7152,40 @@
 ]
 },
 {
+"id": "animal-skin",
+"name": "Animal Skin",
+"text": "Your proficiency in unarmored defense increases to expert. When you are raging and unarmored, your skin transforms into a thick hide. You gain a +2 item bonus to AC (+3 if you have the Greater Juggernaut class feature). The thickness of your hide gives you a Dexterity modifier cap to your AC of +3. This item bonus to AC is cumulative with Armor Potency runes on your explorer's clothing, Mystic Armor, and Bands of Force.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"prereq": [
+"Animal Instinct"
+],
+"traits": [
+"barbarian",
+"morph",
+"primal"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "arms-too-long",
+"name": "Arms Too Long",
+"level": 6,
+"act": "1, rage",
+"text": "Your elbows and wrists slide out of their joints. Your melee reach increases by 5 feet until the end of your turn, and you take 2 damage when they go back in.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Haunted"
+},
+{
 "id": "battle-tested-companion",
 "name": "Battle-Tested Companion",
 "text": "Your companion is a tried and tested ally of unshakable reliability. The companion you gained with Commander's Companion is now a mature animal companion. While your banner is affixed to this companion, the banner's aura is 10 feet greater than it normally is (typically this means the banner's 30-foot aura becomes a 40-foot aura).",
@@ -6203,6 +7229,25 @@
 ],
 "src": "Three Red Moons",
 "suits": "Ironclad"
+},
+{
+"id": "brutal-bully",
+"name": "Brutal Bully",
+"text": "You push your foes around and leave bruises. While raging, when you successfully Disarm, Grapple, Reposition, Shove, or Trip an enemy, you deal that enemy bludgeoning damage equal to your Strength modifier; add this to the damage from a critical success to Trip.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"prereq": [
+"expert in Athletics"
+],
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
 },
 {
 "id": "cauterize",
@@ -6256,6 +7301,23 @@
 "change": "Needs a flag or guidon, not a bugle"
 },
 {
+"id": "cleave",
+"name": "Cleave",
+"text": "**Trigger** Your melee Strike reduces an enemy to 0 Hit Points, and another enemy is adjacent to that creature.\nYou swing clear through one foe and into another. Make a melee Strike against the second enemy.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Reaction",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "concentrate-fire",
 "name": "Concentrate Fire",
 "level": 6,
@@ -6280,6 +7342,19 @@
 ],
 "src": "Three Red Moons",
 "suits": "Drifter"
+},
+{
+"id": "cuff-him",
+"name": "Cuff Him",
+"level": 6,
+"act": "1",
+"text": "Attempt an Athletics or Thievery check against the Reflex DC of an adjacent enemy that is grabbed, prone or held. On a success, it’s in manacles. It can’t use two-handed weapons, and takes a –2 circumstance penalty to attack rolls.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Bounty Hunter"
 },
 {
 "id": "dazing-blow",
@@ -6391,6 +7466,28 @@
 ]
 },
 {
+"id": "giants-stature",
+"name": "Giant's Stature",
+"text": "**Requirements** You are Medium or smaller.\nYou grow to incredible size. You become Large, increasing your reach by 5 feet and gaining the Clumsy 1 condition until you stop raging. Your equipment grows with you.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "1",
+"prereq": [
+"giant instinct"
+],
+"traits": [
+"barbarian",
+"polymorph",
+"primal",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "guardians-deflection",
 "name": "Guardian's Deflection",
 "text": "**Trigger** An ally within your melee reach is hit by an attack, you can see the attacker, and the ally gaining a +2 circumstance bonus to AC would turn the critical hit into a hit or the hit into a miss.\n**Requirements** You are wielding a single one-handed melee weapon and hold nothing else in your hands.\nYou use your weapon to deflect the attack against your ally, granting a +2 circumstance bonus to their Armor Class against the triggering attack. This turns the triggering critical hit into a hit, or the triggering hit into a miss.",
@@ -6408,6 +7505,59 @@
 "change": "Can’t be used against Dead to Rights, which hits without a roll"
 },
 {
+"id": "hard-trick",
+"name": "Hard Trick",
+"level": 6,
+"act": "Passive",
+"text": "You learn one hunter’s trick: Follow It Anywhere or Brush and Wire.\nTricks aren’t magic. Each costs 1 Trick Point. You have 1 point for every trick you know, up to 3, and get one back each time you catch your breath.\nYou can take this feat more than once, for a different trick each time.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"fx": {
+"choose": [
+"Follow It Anywhere",
+"Brush and Wire"
+],
+"trick": 1
+}
+},
+{
+"id": "inner-strength",
+"name": "Inner Strength",
+"text": "Your strength is part of your rage. As long as your anger remains, you can gather your strength and rage to overcome any sort of enfeeblement.\nYou reduce your Enfeebled condition's value by 1.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "1",
+"prereq": [
+"spirit instinct"
+],
+"traits": [
+"barbarian",
+"concentrate",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "is-that-all",
+"name": "Is That All?",
+"level": 6,
+"act": "Reaction, once per fight",
+"text": "When a gun hits you, Stride up to your Speed towards whoever fired it.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Mad Dog"
+},
+{
 "id": "leaping-reload",
 "name": "Leaping Reload",
 "text": "Training with the crew of the Nightwave has taught you their technique for reloading while leaping to board another ship. You Leap and then Interact to reload, or Interact to reload and then Leap. You can perform this ability as a 2-action activity to use your Leap to High Jump or Long Jump without needing to Stride at least 10 feet first.",
@@ -6423,6 +7573,25 @@
 "gunslinger"
 ],
 "official": "Nightwave Springing Reload"
+},
+{
+"id": "mature-animal-companion",
+"name": "Mature Animal Companion",
+"text": "Your animal companion becomes a mature animal companion and gains additional capabilities.\nYour animal companion has greater independence.During an encounter, even if you don't use the Command an Animal action, your animal companion can still use 1 action that round on your turn to Strike or Stride (or Burrow, Climb, Fly, or Swim if it has that Speed). It can do this at any point during your turn, as long as you aren't currently taking an action. If it does, that's all the actions it gets that round—you can't Command it later.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"prereq": [
+"Animal Companion"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
 },
 {
 "id": "munitions-machinist",
@@ -6446,6 +7615,22 @@
 "change": "Four times per day, one action turns an ordinary round in your hand into any special round except a named one. Making bombs works as printed"
 },
 {
+"id": "nature-prowler",
+"name": "Nature Prowler",
+"text": "When you begin your turn Hidden or unnoticed by your hunted prey, that creature is Off-Guard to you until the end of your turn. If you're in natural surroundings, you can Avoid Notice and Sneak at full speed.",
+"src": "Howl of the Wild",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "nobody-leaves",
 "name": "Nobody Leaves",
 "level": 6,
@@ -6457,6 +7642,26 @@
 ],
 "src": "Three Red Moons",
 "suits": "Gang Boss"
+},
+{
+"id": "nocturnal-senses",
+"name": "Nocturnal Senses",
+"text": "Your senses gain even greater clarity. While raging, if you have low-light vision you gain darkvision, and if you have scent the range of your imprecise scent increases to 60 feet.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"prereq": [
+"low-light vision or scent"
+],
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
 },
 {
 "id": "one-good-shot",
@@ -6472,6 +7677,19 @@
 "suits": "Sniper"
 },
 {
+"id": "pack-work",
+"name": "Pack Work",
+"level": 6,
+"act": "Passive",
+"text": "While your companion or an ally is next to your prey, it’s off-guard against your melee and bow attacks.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Huntsman"
+},
+{
 "id": "pain-tolerance",
 "name": "Pain Tolerance",
 "text": "You gain resistance to mental damage equal to half your level and a +1 circumstance bonus to saving throws against effects that would make you Clumsy, Drained, or Enfeebled.",
@@ -6485,6 +7703,7 @@
 ],
 "kind": "class",
 "cls": [
+"barbarian",
 "fighter"
 ],
 "change": "Open to everyone"
@@ -6532,6 +7751,39 @@
 ]
 },
 {
+"id": "pull-it-apart",
+"name": "Pull It Apart",
+"level": 6,
+"act": "2",
+"text": "Attempt an Athletics check against the Fortitude DC of an undead you have grabbed. On a success, it takes 2d6 bludgeoning damage and loses an arm (–1 status penalty to attack rolls) or a leg (–10 feet to Speed).",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Gentle Giant"
+},
+{
+"id": "quick-snares",
+"name": "Quick Snares",
+"text": "You can rig a snare in only moments. You can Craft snares that normally take 1 minute to Craft with 3 Interact actions, even if you haven't prepared them.",
+"src": "Core Rulebook",
+"lic": "OGL",
+"level": 6,
+"act": "Passive",
+"prereq": [
+"expert in Crafting",
+"Snare Specialist"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "reactive-strike",
 "name": "Reactive Strike",
 "text": "**Trigger** A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using.\nYou swat a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike.",
@@ -6550,6 +7802,7 @@
 ],
 "kind": "class",
 "cls": [
+"barbarian",
 "commander"
 ]
 },
@@ -6620,6 +7873,25 @@
 ]
 },
 {
+"id": "scouring-rage",
+"name": "Scouring Rage",
+"text": "**Trigger** You Rage.\nYou emit a powerful surge of instinctual energy when you unleash your anger. Each enemy within 20 feet takes damage equal to your level (basic Fortitude save against your class DC) of the same type as your additional damage during that Rage.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Free",
+"prereq": [
+"an instinct that allows you to change your additional damage from Rage to a different damage type"
+],
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "shatter-defenses",
 "name": "Shatter Defenses",
 "text": "**Requirements** A Frightened creature is in your melee reach.\nYour offense exploits your enemy's fear. Make a melee Strike against a frightened creature. If you hit and deal damage, the target becomes Off-Guard until its frightened condition ends. If the target was already off-guard to you when you damaged it with this Strike, it can't reduce its frightened value below 1 until the start of your next turn.",
@@ -6648,7 +7920,6 @@
 "champion",
 "fighter"
 ],
-"rarity": "uncommon",
 "kind": "class",
 "cls": [
 "fighter"
@@ -6674,6 +7945,40 @@
 "cls": [
 "commander",
 "fighter"
+]
+},
+{
+"id": "skirmish-strike",
+"name": "Skirmish Strike",
+"text": "Your feet and weapon move in tandem. Either Step and then Strike, or Strike and then Step.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "1",
+"traits": [
+"flourish",
+"ranger",
+"rogue"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
+"id": "snap-shot",
+"name": "Snap Shot",
+"text": "You can react with ranged weapons when a creature is in close quarters. You can use a reaction that normally allows you to make a melee weapon Strike to instead make a ranged weapon Strike. You must be Striking an adjacent target. If necessary for the reaction's trigger, you treat your ranged weapon as if it had a reach of 5 feet. If the reaction has other requirements, such as wielding a specific kind of weapon, Snap Shot doesn't allow you to ignore them; it allows you only to replace a melee weapon Strike with a ranged weapon Strike.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
 ]
 },
 {
@@ -6710,6 +8015,60 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "spirits-interference",
+"name": "Spirits' Interference",
+"text": "You call forth protective spirits to ward off ranged attacks. Until your rage ends, anyone making a ranged attack against you must succeed at a DC 5 or the attack misses with no effect.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "1",
+"prereq": [
+"spirit instinct"
+],
+"traits": [
+"barbarian",
+"divine",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "spring-gun",
+"name": "Spring Gun",
+"level": 6,
+"act": "1 minute",
+"text": "Tie a loaded gun to a tripwire up to 20 feet long. The first creature to cross the wire is shot with that gun, using your attack modifier.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Snare Setter"
+},
+{
+"id": "swift-tracker",
+"name": "Swift Tracker",
+"text": "Your keen eyes catch signs of passage even when you're moving. You can move at your full Speed while you Track. If you have master proficiency in Survival, you don't need to attempt a new Survival check every hour while Tracking. If you have legendary proficiency in Survival, you can use another exploration activity while Tracking.\nIf you roll Survival for initiative while tracking your hunted prey, when you start your first turn of the encounter, you can Stride toward your hunted prey as a free action.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"prereq": [
+"expert in Survival",
+"Experienced Tracker"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
 ]
 },
 {
@@ -7352,6 +8711,52 @@
 "kind": "skill"
 },
 {
+"id": "animal-rage",
+"name": "Animal Rage",
+"text": "You transform into your animal. You gain the effects of the 3rd-rank Animal Form spell except you use your own statistics, temporary Hit Points, and unarmed attacks instead of those granted by animal form. You also retain the constant abilities of your gear. If your animal is a frog, your tongue's reach increases to 15 feet. Dismissing the transformation gains the rage trait.",
+"src": "Core Rulebook",
+"lic": "OGL",
+"level": 8,
+"act": "1",
+"prereq": [
+"animal instinct"
+],
+"traits": [
+"barbarian",
+"concentrate",
+"polymorph",
+"primal",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "animalistic-brutality",
+"name": "Animalistic Brutality",
+"text": "You deepen the connection into your animal instincts. Your unarmed attack from bestial rage gains one of the following traits until you stop raging: backswing, forceful, parry, razing, or sweep. You can't use this ability again until the next time you Rage. You can choose a different trait each time you use Animalistic Brutality.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"prereq": [
+"Animal Instinct"
+],
+"traits": [
+"barbarian",
+"concentrate",
+"morph",
+"primal",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "blind-fight",
 "name": "Blind-Fight",
 "text": "**Fighter, Rogue, Investigator** Your battle instincts make you more aware of Concealed and Invisible opponents.\n**Ranger** Your heightened senses allow you to instinctively detect unseen opponents.\nYou don't need to succeed at a flat check to target concealed creatures. You're not Off-Guard to creatures that are Hidden from you (unless you're off-guard to them for reasons other than the hidden condition), and you need only a successful DC 5 to target a hidden creature.\nWhile you're adjacent to an Undetected creature of your level or lower, it is instead only hidden from you.",
@@ -7370,7 +8775,8 @@
 ],
 "kind": "class",
 "cls": [
-"fighter"
+"fighter",
+"ranger"
 ]
 },
 {
@@ -7391,6 +8797,47 @@
 ]
 },
 {
+"id": "cant-you-see",
+"name": "Can't You See?",
+"text": "The eye rebels, the mind recoils—no matter how much those who can see you try to explain what's there, their friends' gazes just skitter over you, like a bird afraid to land. A character who attempts to Point Out your location must attempt a DC 14 Flat check. If they fail, their allies misunderstand them and aren't sure where you are. On a critical failure, their allies think they pointed you out in a different location entirely, chosen by the GM. Similarly, when a creature critically fails to Seek you while you're Hidden to or Undetected by it, it thinks you're in a different location chosen by the GM. In either case, you appear to be hidden to a creature that thinks you're in a different location, though you're actually undetected by it for targeting and further uses of the Seek action.",
+"src": "Dark Archive (Remastered)",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"trained in Occultism",
+"expert in Stealth"
+],
+"traits": [
+"druid",
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
+"id": "deadly-aim",
+"name": "Deadly Aim",
+"text": "You aim for your prey's weak spots, making your shot more challenging but dealing more damage if you hit. Make a ranged Strike against your hunted prey at a –2 penalty. You gain a +4 circumstance bonus to damage on that Strike. This bonus increases to +6 at 11th level and +8 at 15th level.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"prereq": [
+"weapon specialization"
+],
+"traits": [
+"flourish",
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "defiant-banner",
 "name": "Defiant Banner",
 "text": "You vigorously wave your banner to remind yourself and your allies that you can and must endure. You and all allies within the aura of your commander's banner when you use this action gain resistance to bludgeoning, piercing, and slashing damage equal to your Intelligence modifier until the start of your next turn.",
@@ -7408,6 +8855,27 @@
 "kind": "class",
 "cls": [
 "commander"
+]
+},
+{
+"id": "disarming-assault",
+"name": "Disarming Assault",
+"text": "You attack with enough force to knock the weapon out of your foe's hands. Make a melee Strike; if you hit, you can attempt an Athletics check to Disarm that enemy.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"prereq": [
+"trained in Athletics"
+],
+"traits": [
+"barbarian",
+"flourish",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
 ]
 },
 {
@@ -7462,6 +8930,51 @@
 "suits": "Wagon Master"
 },
 {
+"id": "eerie-environs",
+"name": "Eerie Environs",
+"text": "The natural world can be scary to those not used to it—and you make it scarier still. If you're Hidden from a creature, you can attempt to Demoralize it without losing your hidden condition—imitating the sounds of strange beasts or causing the foliage to rustle menacingly. When you do so, you don't take a penalty to your check if the target doesn't understand your language.",
+"src": "Dark Archive (Remastered)",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"trained in Intimidation",
+"trained in Stealth"
+],
+"traits": [
+"druid",
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
+"id": "eerie-traces",
+"name": "Eerie Traces",
+"text": "The tracks you leave behind are strange, somehow disconcerting and unnerving—they might travel backward, or through places no one would think to pass through. You change your tracks into eerie traces, moving up to half your travel speed as you do so. You don't need to attempt a Survival check to change your tracks, but anyone tracking you must attempt a Will save against the higher of your class DC or spell DC.\n**Success** The tracker is unaffected.\n**Failure** The tracker becomes Frightened 1 for as long as it follows your tracks. This condition doesn't decrease until the tracker stops following you, and it comes back if the tracker resumes following your tracks. If the tracker enters into an encounter with you after following your tracks, it begins the encounter frightened 1.\n**Critical Failure** As failure, but your disturbing traces cause the tracker to be Frightened 2 instead.",
+"src": "Dark Archive (Remastered)",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"trained in Intimidation",
+"trained in Survival"
+],
+"traits": [
+"concentrate",
+"druid",
+"exploration",
+"move",
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "felling-strike",
 "name": "Felling Strike",
 "text": "Your attack can ground an airborne foe. Make a Strike. If it hits and deals damage to a flying target, the target falls up to 120 feet. The fall is gradual enough that if it causes the target to hit the ground, the target takes no damage from the fall.\nIf the attack is a critical hit, the target can't Fly, Leap, levitate, or otherwise leave the ground until the end of your next turn.",
@@ -7491,6 +9004,73 @@
 "suits": "Soldier"
 },
 {
+"id": "follow-up-assault",
+"name": "Follow-Up Assault",
+"text": "**Requirements** You used your previous action to make a melee Strike that missed.\nEven in the face of failure you press the attack, determined to succeed. Make a Strike with the same weapon, adding the backswing and forceful weapon traits to that Strike.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "friendly-toss",
+"name": "Friendly Toss",
+"text": "**Requirements** You are adjacent to an ally and have one or more hands free.\nYou toss your friends around the battlefield. Pick up an adjacent ally of your size or smaller and throw them to an unoccupied space you can see within 30 feet. Their movement doesn't trigger reactions. Your ally ends this movement on their feet and doesn't take damage from the fall. If your ally ends this movement within melee reach of at least one enemy, they can use their reaction to make a melee Strike against such an enemy.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "2",
+"traits": [
+"barbarian",
+"manipulate",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "furious-bully",
+"name": "Furious Bully",
+"text": "You bully foes across the battlefield. While raging, you gain a +2 circumstance bonus to Athletics checks for attack actions.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"master in Athletics"
+],
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "gnaw-free",
+"name": "Gnaw Free",
+"level": 8,
+"act": "1",
+"text": "If you’re grabbed, tied up or held in a trap, you get out with no check. You take damage equal to twice your level.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Mad Dog"
+},
+{
 "id": "grit-and-tenacity",
 "name": "Grit and Tenacity",
 "text": "**Frequency** once per hour\n**Trigger** You fail a Fortitude or Will save.\nYou call upon deep reserves of toughness and mental fortitude to power through an otherwise debilitating effect. Reroll the triggering save with a +2 circumstance bonus; you must use the second result.",
@@ -7508,6 +9088,52 @@
 ]
 },
 {
+"id": "half-buried",
+"name": "Half-Buried",
+"level": 8,
+"act": "Passive",
+"text": "Enemies need a DC 20 Perception check to notice your traps, and your traps deal 1d6 extra damage.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Snare Setter"
+},
+{
+"id": "hamstringing-strike",
+"name": "Hamstringing Strike",
+"text": "You slow your foes with a well-aimed attack. Make a Strike against your hunted prey with a –2 penalty. If you hit your prey, the creature takes a –5-foot status penalty to Speed. If you critically hit your prey, the creature takes a –10-foot status penalty to Speed. A creature immune to bleed damage does not take this penalty. The penalty can be removed using any method that removes persistent bleed damage or offers a flat check to do so, such as Administer First Aid.",
+"src": "Kingmaker",
+"lic": "OGL",
+"level": 8,
+"act": "1",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
+"id": "hazard-finder",
+"name": "Hazard Finder",
+"text": "You have an intuitive ability to sense hazards. You gain a +1 circumstance bonus to Perception checks to find traps and hazards, to AC against their attacks, and to saves against their effects. You can find hazards that would normally require you to Search even if you aren't Searching.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+],
+"change": "The bonus also applies on trapped ground"
+},
+{
 "id": "impassable-wall-stance",
 "name": "Impassable Wall Stance",
 "text": "You refuse to let foes past your guard. As long as you are in this stance, when you critically hit with an Reactive Strike triggered by a move action, you disrupt that move action.",
@@ -7523,7 +9149,6 @@
 "fighter",
 "stance"
 ],
-"rarity": "uncommon",
 "kind": "class",
 "cls": [
 "fighter"
@@ -7547,6 +9172,54 @@
 ]
 },
 {
+"id": "instinctive-strike",
+"name": "Instinctive Strike",
+"text": "You trust your instincts and your sense of smell, using all your senses to pinpoint your opponent's location. When you make a melee Strike against an opponent you're detecting using scent, ignore any flat check required due to the target being Concealed or Hidden.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"Acute Scent or scent"
+],
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "invulnerable-rager",
+"name": "Invulnerable Rager",
+"text": "Even the heaviest armors serve only to enhance your unbridled fury. You are trained in heavy armor. Whenever you gain a barbarian class feature that grants you expert or greater proficiency in medium armor, you also gain that proficiency in heavy armor. If you have the Quick-Tempered action, you can use it while wearing heavy armor.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "it-wont-let-you",
+"name": "It Won’t Let You",
+"level": 8,
+"act": "Reaction, once per day",
+"text": "When you reach 0 Hit Points while raging, your eyes roll back and your body keeps fighting. You don’t have to choose between going down and staying up until the end of your next turn.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Haunted"
+},
+{
 "id": "knights-retaliation",
 "name": "Knight's Retaliation",
 "text": "**Trigger** An undead creature within your reach critically fails a Strike against you.\nYou knock the enemy's blow aside and twist, unbalancing your foe. You attempt to Disarm, Shove, or Trip the triggering creature.",
@@ -7561,7 +9234,6 @@
 "fighter",
 "swashbuckler"
 ],
-"rarity": "uncommon",
 "kind": "class",
 "cls": [
 "fighter"
@@ -7582,7 +9254,8 @@
 ],
 "kind": "class",
 "cls": [
-"gunslinger"
+"gunslinger",
+"ranger"
 ],
 "official": "Greenwatch Veteran"
 },
@@ -7606,6 +9279,19 @@
 ]
 },
 {
+"id": "look-what-you-did",
+"name": "Look What You Did",
+"level": 8,
+"act": "Passive",
+"text": "Your melee Strikes deal 4 extra damage to any enemy that has given an ally a Wound or dropped one in this fight.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Gentle Giant"
+},
+{
 "id": "mobile-shot-stance",
 "name": "Mobile Shot Stance",
 "text": "Your shots become nimble and deadly. While you're in this stance, your ranged Strikes don't trigger Reactive Strike or other reactions that are triggered by a ranged attack.\n**Special** If you have Reactive Strike, you can use it with a loaded ranged weapon you're wielding. The triggering creature must be within 5 feet of you for you to do so.",
@@ -7623,6 +9309,19 @@
 ]
 },
 {
+"id": "never-lost-one",
+"name": "Never Lost One",
+"level": 8,
+"act": "Passive",
+"text": "Your prey stays your prey until you catch it or choose another. You always know which way it went in the last week.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Bounty Hunter"
+},
+{
 "id": "not-again",
 "name": "Not Again",
 "level": 8,
@@ -7634,6 +9333,19 @@
 ],
 "src": "Three Red Moons",
 "suits": "Officer"
+},
+{
+"id": "nothing-wasted",
+"name": "Nothing Wasted",
+"level": 8,
+"act": "1 hour",
+"text": "Butcher an animal or beast that is Large or bigger. Everyone who eats regains extra Hit Points equal to twice your level the next time they catch their breath.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Huntsman"
 },
 {
 "id": "officers-education",
@@ -7698,6 +9410,26 @@
 ]
 },
 {
+"id": "powerful-snares",
+"name": "Powerful Snares",
+"text": "Your snares are particularly difficult for enemies to avoid. When you set a snare, the saving throw DC for that snare is equal to its normal DC or your class DC, whichever is higher.",
+"src": "Core Rulebook",
+"lic": "OGL",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"master in Crafting",
+"Snare Specialist"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "quick-shield-block",
 "name": "Quick Shield Block",
 "text": "You can bring your shield into place with hardly a thought. At the start of each of your turns, you gain an additional reaction that you can use only to Shield Block.",
@@ -7739,6 +9471,24 @@
 ]
 },
 {
+"id": "renewed-vigor",
+"name": "Renewed Vigor",
+"text": "Through the haze of battle, you quickly recover your raging vigor. You gain temporary Hit Points equal to half your level plus your Constitution modifier. If you made an attack action this turn, increase the number of temporary Hit Points to your level plus your Constitution modifier. These temporary Hit Points last until the end of your rage.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"traits": [
+"barbarian",
+"concentrate",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "resounding-bravery",
 "name": "Resounding Bravery",
 "text": "Even your fears serve as fuel for your fighting spirit. When you critically succeed at a Will save against a foe's ability, you gain a +1 status bonus to saves and a number of temporary Hit Points equal to half your level for 1 minute. These benefits are doubled if you critically succeed against a fear effect.",
@@ -7755,6 +9505,25 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "share-rage",
+"name": "Share Rage",
+"text": "**Requirements** You haven't used this ability since you last Raged.\nYou stoke an ally's fury. While you are raging, one willing creature within 30 feet gains the effects of the Rage action, except it can still use concentrate actions. It doesn't get any added benefits from your instinct, feats, or the like.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"traits": [
+"auditory",
+"barbarian",
+"rage",
+"visual"
+],
+"kind": "class",
+"cls": [
+"barbarian"
 ]
 },
 {
@@ -7818,6 +9587,7 @@
 ],
 "kind": "class",
 "cls": [
+"barbarian",
 "fighter"
 ]
 },
@@ -7833,6 +9603,62 @@
 ],
 "src": "Three Red Moons",
 "suits": "Desperado"
+},
+{
+"id": "terrain-master",
+"name": "Terrain Master",
+"text": "You are able to adapt to your surroundings in any natural terrain. You can spend 1 hour practicing in your current terrain in order to make it your favored terrain, replacing your current favored terrain temporarily. If you spend a full day out of the new favored terrain, your favored terrain reverts back to your original choice when you took the Favored Terrain feat.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"master in Survival",
+"Favored Terrain"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
+"id": "the-harder-they-fall",
+"name": "The Harder They Fall",
+"text": "You know how to make a larger creature hurt when it falls to the ground. If you successfully Trip a foe that's larger than you, it takes 1d8 bludgeoning damage (or 2d8 bludgeoning damage on a critical success). If you are master in Athletics, the damage increases to 2d8 bludgeoning damage (or 4d8 bludgeoning damage on a critical success).",
+"src": "Kingmaker",
+"lic": "OGL",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"Titan Wrestler"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
+"id": "thrash",
+"name": "Thrash",
+"text": "**Requirements** You have an enemy Grabbed or Restrained.\nYou thrash your foe around. An enemy you have grabbed or restrained takes bludgeoning damage equal to your Strength modifier plus your weapon specialization damage plus your Rage damage, with a basic Fortitude save against your class DC.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
 },
 {
 "id": "through-the-wall",
@@ -7878,6 +9704,22 @@
 ],
 "src": "Three Red Moons",
 "suits": "Drifter"
+},
+{
+"id": "wardens-boon",
+"name": "Warden's Boon",
+"text": "You point out vulnerabilities present in your hunted prey, granting the benefits listed in Hunt Prey and your hunter's edge to an ally until the end of their next turn. Depending on whether you call out or use gestures, this action gains either the auditory or visual trait.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
 },
 {
 "id": "arcane-camouflage",
@@ -8607,6 +10449,25 @@
 ]
 },
 {
+"id": "camouflage",
+"name": "Camouflage",
+"text": "You alter your appearance to blend in to the wilderness. In natural terrain, you can Hide and Sneak even without cover or being Concealed.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"master in Stealth"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "certain-strike",
 "name": "Certain Strike",
 "text": "Even when you don't hit squarely, you can still score a glancing blow. Make a melee Strike. It gains the following failure effect.\n**Failure** Your attack deals any damage it would have dealt on a hit, excluding all damage dice. (This removes damage dice from weapon runes, spells, and special abilities, in addition to weapon damage dice.)",
@@ -8621,6 +10482,24 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "come-and-get-me",
+"name": "Come and Get Me",
+"text": "You open yourself to attacks so you can respond in turn. Until your rage ends, you are Off-Guard, and damage rolls against you gain a +2 circumstance bonus. If a creature hits you, that creature is off-guard to you until the end of your next turn. If you hit it before the end of your next turn, you gain temporary Hit Points equal to your Constitution modifier, or double that on a critical hit. These temporary Hit Points last until the end of your rage.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "1",
+"traits": [
+"barbarian",
+"concentrate",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
 ]
 },
 {
@@ -8678,8 +10557,35 @@
 ],
 "kind": "class",
 "cls": [
-"fighter"
+"fighter",
+"ranger"
 ]
+},
+{
+"id": "dead-man-walking",
+"name": "Dead Man Walking",
+"level": 10,
+"act": "Passive",
+"text": "If you reach 0 Hit Points with all three Wound slots full, you keep fighting until the end of your next turn. Then you die.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Mad Dog"
+},
+{
+"id": "dead-or-alive",
+"name": "Dead or Alive",
+"level": 10,
+"act": "2, once per fight",
+"text": "Strike your living prey. If you hit and it has half its Hit Points or fewer left, it must succeed at a Will save against your class DC or surrender. Bosses ignore this.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Bounty Hunter"
 },
 {
 "id": "debilitating-shot",
@@ -8699,6 +10605,25 @@
 ]
 },
 {
+"id": "deep-woods-trick",
+"name": "Deep Woods Trick",
+"level": 10,
+"act": "Passive",
+"text": "You learn one hunter’s trick: No Place to Hide or Knew a Way Round.\nTricks aren’t magic. Each costs 1 Trick Point. You have 1 point for every trick you know, up to 3, and get one back each time you catch your breath.\nYou can take this feat more than once, for a different trick each time.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"fx": {
+"choose": [
+"No Place to Hide",
+"Knew a Way Round"
+],
+"trick": 1
+}
+},
+{
 "id": "deflecting-shot",
 "name": "Deflecting Shot",
 "text": "**Trigger** An ally within the first range increment of your firearm or crossbow is hit by an attack, and you can see the attacker.\n**Requirements** You're wielding a loaded firearm or crossbow.\nYou're always ready to take a quick shot to deflect a weapon or distract a foe enough to render them off target. The ally gains a +2 circumstance bonus to their AC against the triggering attack. You use this reaction after the result of the attack roll is revealed, so you know whether the +2 will make a sufficient difference.",
@@ -8714,6 +10639,23 @@
 "gunslinger"
 ],
 "change": "Can’t be used against Dead to Rights, which hits without a roll"
+},
+{
+"id": "determined-dash",
+"name": "Determined Dash",
+"text": "Nothing can keep you from your enemy. Stride twice. During this movement you ignore difficult terrain, greater difficult terrain, and any effects that would impose a penalty to Speed.\nYou can attempt an Athletics check instead of an Acrobatics check to Balance when moving across narrow surfaces or uneven ground, using the same DC. This doesn't prevent you from being harmed by hazardous terrain.\nYou can increase the number of actions this activity takes to 3 to Stride three times instead.",
+"src": "Advanced Player's Guide",
+"lic": "OGL",
+"level": 10,
+"act": "2",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
 },
 {
 "id": "disarming-twist",
@@ -8772,6 +10714,33 @@
 ]
 },
 {
+"id": "eerie-proclamation",
+"name": "Eerie Proclamation",
+"text": "**Frequency** once per hour\n**Requirements** You must be in either natural terrain or in abandoned or relatively unused artificial terrain (such as a darkened alley or haunted house).\nYou know there are places in the world that are just wrong—places where the birds don't sing and where you always feel like you're being watched. You can spot these places, and you can awaken them. To do so, you must gesture toward a 10-foot by 10-foot square you can see and make an ominous proclamation of some manner (i.e. \"This is cursed ground,\" \"That is an ill-omened place.\"). The next creature that enters the marked territory must attempt a Will save against your spell DC (if you're a druid) or class DC (if you're a ranger).\n**Success** The target is unaffected.\n**Failure** Something goes horribly awry for the victim in the cursed ground. The details are up to the GM—it can be a purely \"natural\" accident (they step into an old bear trap, perhaps) or something stranger and more spectral. The target gains a condition for 2 rounds. Roll 1d4 on the table and use the failure column to determine which condition.\n**Critical Failure** As failure, but the effect is astonishingly gruesome. Use the critical failure column, and the condition lasts for 1 minute.\n• **1:** Clumsy 2, Clumsy 3\n• **2:** Enfeebled 2, Enfeebled 3\n• **3:** Stupefied 2, Stupefied 3\n• **4:** Dazzled, Blinded for 1 round, then Dazzled",
+"src": "Dark Archive (Remastered)",
+"lic": "ORC",
+"level": 10,
+"act": "2",
+"prereq": [
+"expert in Occultism",
+"expert in Survival"
+],
+"traits": [
+"auditory",
+"concentrate",
+"curse",
+"druid",
+"linguistic",
+"manipulate",
+"primal",
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
 "id": "everyone-gets-across",
 "name": "Everyone Gets Across",
 "level": 10,
@@ -8818,6 +10787,56 @@
 ]
 },
 {
+"id": "furious-sprint",
+"name": "Furious Sprint",
+"text": "You rush forward. Stride up to five times, or up to eight times if you used 3 actions. All this movement must be in a straight line (though the GM might allow reasonable variance). You can replace any of these Strides with a Balance action if you need to, which you attempt using an Athletics check instead of an Acrobatics check, using the same DC.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "2",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "get-off-him",
+"name": "Get Off Him",
+"level": 10,
+"act": "2",
+"text": "Stride to an ally. Make one Athletics check, and compare it to the Fortitude DC of every enemy next to them. Each one you beat is pushed 10 feet away.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Gentle Giant"
+},
+{
+"id": "great-cleave",
+"name": "Great Cleave",
+"text": "Your fury carries your weapon through multiple foes. When you Cleave, if your Strike also reduces its target to 0 HP, you can continue to make melee Strikes until you make a Strike that doesn't reduce a creature to 0 HP, or until there are no creatures adjacent to the most recent creature you attacked while Cleaving, whichever comes first.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"Cleave"
+],
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "haft-beatdown",
 "name": "Haft Beatdown",
 "text": "**Frequency** once per minute\n**Requirements** You are in Haft Striker Stance.\nThe momentum of each of your attacks feeds into the next blow in the routine, creating a brutal rhythm that enables you to give your target one continuous beatdown. Strike twice, once with your weapon and once with its haft. Each attack counts towards your multiple attack penalty, but do not increase your penalty until you have made both attacks. Then Strike twice again, once with your weapon and once with its haft.",
@@ -8835,7 +10854,73 @@
 ],
 "kind": "class",
 "cls": [
-"fighter"
+"fighter",
+"ranger"
+]
+},
+{
+"id": "heart-shot",
+"name": "Heart Shot",
+"level": 10,
+"act": "2, once per day",
+"text": "Strike living prey that hasn’t noticed you. If you hit, it’s a critical hit.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Huntsman"
+},
+{
+"id": "impressive-landing",
+"name": "Impressive Landing",
+"text": "**Trigger** You fall at least 10 feet and land on a solid surface.\nYou slam into the ground, shattering it around you. Treat the fall as 10 feet shorter. You land on your feet. The ground in a 5-foot area becomes difficult terrain. Any creature in the emanation when you land takes 5 bludgeoning damage as the debris hits it and is Off-Guard until the start of its next turn.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "Reaction",
+"traits": [
+"barbarian"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "incredible-companion",
+"name": "Incredible Companion",
+"text": "Your animal companion continues to grow and develop. It becomes a nimble or savage animal companion (your choice), gaining additional capabilities determined by the type of companion.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"Mature Animal Companion"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
+"id": "knockback",
+"name": "Knockback",
+"text": "**Requirements** Your last action was a successful Strike\nThe weight of your swing drives your enemy back. You push the enemy back 5 feet, with the effects of a successful Shove. You can follow the enemy as normal for a successful Shove.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "1",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
 ]
 },
 {
@@ -8850,6 +10935,39 @@
 ],
 "src": "Three Red Moons",
 "suits": "Officer"
+},
+{
+"id": "let-it-out",
+"name": "Let It Out",
+"level": 10,
+"act": "3, once per day",
+"text": "What is inside you leaves through your mouth in a 30-foot cone. Each creature there takes 6d6 spirit damage, with a basic Will save against your class DC. Your rage ends, and you’re fatigued until you next catch your breath.",
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"src": "Three Red Moons",
+"suits": "Haunted"
+},
+{
+"id": "master-monster-hunter",
+"name": "Master Monster Hunter",
+"text": "You have a nearly encyclopedic knowledge of all creatures of the world. You can use Nature to Recall Knowledge to identify any creature. In addition, you gain the benefits of Monster Hunter (and Monster Warden, if you have it) on a success as well as a critical success.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"master in Nature",
+"Monster Hunter"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
 },
 {
 "id": "mirror-shield",
@@ -8910,6 +11028,7 @@
 ],
 "kind": "class",
 "cls": [
+"barbarian",
 "fighter"
 ]
 },
@@ -8927,6 +11046,22 @@
 "kind": "class",
 "cls": [
 "gunslinger"
+]
+},
+{
+"id": "penetrating-shot",
+"name": "Penetrating Shot",
+"text": "**Requirements** You are wielding a ranged weapon.\nYou shoot clear through an intervening creature to hit your prey. Choose a target that is giving lesser cover to your hunted prey. Make a single ranged Strike with the required weapon against the chosen target and your hunted prey. This attack ignores any lesser cover the chosen target provides your hunted prey. Roll damage only once, and apply it to each creature you hit. A Penetrating Shot counts as two attacks for your multiple attack penalty.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 10,
+"act": "2",
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
 ]
 },
 {
@@ -8976,6 +11111,41 @@
 ]
 },
 {
+"id": "resounding-blow",
+"name": "Resounding Blow",
+"text": "**Requirements** You are wielding a melee weapon that deals bludgeoning damage.\nYou strike your enemy in the head with such force that their ears ring. Make a melee Strike. If the Strike hits and deals damage, the target is Deafened until the start of your next turn (or for 1 minute on a critical hit).",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "2",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
+"id": "silencing-strike",
+"name": "Silencing Strike",
+"text": "A quick strike to the face or mouth silences your opponent. Make a melee Strike against an enemy. If it hits, the enemy must succeed at a Fortitude save against your class DC.\n**Success** The target is unaffected.\n**Failure** The target is dazed and can barely vocalize. It's Stunned 1 and its speech is raspy and hard to understand. It must succeed at a DC 11 Flat check to use linguistic actions or Cast a Spell, unless the spell has the subtle trait.\n**Critical Failure** As failure, but the creature is Stunned 3 instead of stunned 1.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "1",
+"traits": [
+"barbarian",
+"incapacitation",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "standard-bearers-sacrifice",
 "name": "Standard-Bearer's Sacrifice",
 "text": "**Trigger** An opponent targets an ally with a ranged attack, you are observing both of them, and you are also in range of the attack.\n**Requirements** You are holding or wielding your banner.\nSeeing an enemy take aim at your ally, you bravely flourish your banner to redirect their attention to you. The triggering opponent must attempt a Will save against your class DC.\n**Success** The opponent completes its attack against your ally.\n**Failure** The opponent targets you with the triggering attack instead.\n**Critical Failure** As failure, and you gain a +2 circumstance bonus to your AC against the triggering attack.",
@@ -8994,6 +11164,24 @@
 "commander"
 ],
 "change": "Also works when a shot from Dead to Rights is about to hit. If the enemy fails its save, you take the damage and the Wound"
+},
+{
+"id": "stay-dead",
+"name": "Stay Dead",
+"text": "**Trigger** You destroy an undead foe.\nYou use every undead you destroy to rally your allies. Allies that can see you gain a +1 status bonus to attack and damage rolls against undead for 1 round, or a +2 status bonus to attack and damage rolls against undead for 2 rounds if the undead foe destroyed was a creature of your level or higher.",
+"src": "Lost Omens Knights of Lastwall",
+"lic": "OGL",
+"level": 10,
+"act": "Reaction",
+"traits": [
+"barbarian",
+"swashbuckler"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+],
+"official": "Corpse-Killer's Defiance"
 },
 {
 "id": "steady-fire",
@@ -9025,6 +11213,23 @@
 ]
 },
 {
+"id": "tangle-of-battle",
+"name": "Tangle of Battle",
+"text": "**Trigger** You critically hit an adjacent enemy.\nYour vicious strike pulls your foe closer, giving you the opportunity to grab them. Attempt to Grapple the triggering enemy.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "Reaction",
+"traits": [
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
+]
+},
+{
 "id": "targeting-strike",
 "name": "Targeting Strike",
 "text": "Your attack creates an opening in your target's defenses for your allies to capitalize on. When you successfully damage an opponent with either Guiding Shot or Set-Up Strike, the next creature other than you to attack the same target before the start of your next turn deals an amount of additional precision damage equal to your Intelligence modifier.",
@@ -9041,6 +11246,24 @@
 "kind": "class",
 "cls": [
 "commander"
+]
+},
+{
+"id": "terrifying-howl",
+"name": "Terrifying Howl",
+"text": "You unleash a terrifying howl. Attempt Intimidation checks to Demoralize each enemy within 30 feet: you don't take a penalty if the creature doesn't understand your language. Regardless of the results of your checks, each target is then temporarily immune to Terrifying Howl for 1 minute.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "1",
+"traits": [
+"auditory",
+"barbarian",
+"rage"
+],
+"kind": "class",
+"cls": [
+"barbarian"
 ]
 },
 {
@@ -9100,7 +11323,8 @@
 ],
 "kind": "class",
 "cls": [
-"fighter"
+"fighter",
+"ranger"
 ]
 },
 {
@@ -9118,5 +11342,37 @@
 "cls": [
 "gunslinger"
 ]
+},
+{
+"id": "wardens-step",
+"name": "Warden's Step",
+"text": "You can guide your allies to move quietly through the wilderness. When you Avoid Notice during exploration in natural terrain, you can designate any number of your allies to gain the benefits as if they were using that activity during that exploration. This requires no action on their part.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"master in Stealth"
+],
+"traits": [
+"ranger"
+],
+"kind": "class",
+"cls": [
+"ranger"
+]
+},
+{
+"id": "whole-field",
+"name": "Whole Field",
+"level": 10,
+"act": "10 minutes, once per day",
+"text": "Turn an area 60 feet across into trapped ground. Your group knows the way through.",
+"kind": "class",
+"cls": [
+"ranger"
+],
+"src": "Three Red Moons",
+"suits": "Snare Setter"
 }
 ]

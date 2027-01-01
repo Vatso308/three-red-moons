@@ -1,9 +1,9 @@
 // The gear editor, the sheet's Inventory tab.
-import * as E from './engine.js?v=1798824531';
-import { h, modal, closeModal, drawer, closeDrawer, sure } from './dom.js?v=1798824531';
-import { icon } from './icons.js?v=1798824531';
-import { pick, search, badge } from './pick.js?v=1798824531';
-import { note } from './marks.js?v=1798824531';
+import * as E from './engine.js?v=1798843391';
+import { h, modal, closeModal, drawer, closeDrawer, sure } from './dom.js?v=1798843391';
+import { icon } from './icons.js?v=1798843391';
+import { pick, search, badge } from './pick.js?v=1798843391';
+import { note } from './marks.js?v=1798843391';
 
 const TYPES = [['gun', 'Guns'], ['round', 'Ammunition'], ['melee', 'Melee weapons'], ['bow', 'Bows'], ['explosive', 'Explosives'], ['armor', 'Armor'], ['shield', 'Shields'], ['gear', 'Other gear']];
 const KIND = { handgun: 'Handgun', rifle: 'Rifle', shotgun: 'Shotgun', special: 'Special' };
@@ -36,6 +36,7 @@ export function inventory(ctx, c, save) {
     h('label', null, 'What does it do?', h('textarea', { rows: 3, oninput: (e) => { f.note = e.target.value; } })), h('p', { class: 'small dim' }, 'Your GM sees a note about anything that isn’t in the rules.'),
     h('button', { type: 'button', class: 'btn', onclick: () => { if (!f.name.trim()) return; c.items.push({ uid: E.newId(), ref: '', name: f.name.trim(), qty: 1, price: Math.max(0, Math.round((+f.gp || 0) * 100)), ...(f.note ? { note: f.note } : {}) }); save(); closeModal(); } }, 'Add it')]); };
 
+  const big = !!(((R.cls.get(c.cls) || {}).ways || []).find((w) => w.id === c.way) || { fx: {} }).fx?.big;
   const extras = (it) => {
     const b = E.baseItem(R, it); const armor = b && b.t === 'armor', gun = b && b.t === 'gun', weapon = b && ['gun', 'melee', 'bow'].includes(b.t), clothes = it.ref.startsWith('gear:clothing');
     const toggle = (key, id, s) => { const l = new Set(it[key] || []); l.has(id) ? l.delete(id) : l.add(id); it[key] = [...l]; if (!it[key].length) delete it[key]; s(); };
@@ -47,6 +48,7 @@ export function inventory(ctx, c, save) {
       armor ? [h('h3', null, 'Fittings: two at most'), h('ul', { class: 'ticks' }, R.armory.fittings.map((m) => check('fit', m, s)))] : null,
       armor || clothes ? [h('h3', null, 'Workmanship'), h('select', { 'aria-label': 'Workmanship', onchange: (e) => { if (e.target.value) it.work = e.target.value; else delete it.work; s(); } }, h('option', { value: '' }, 'Ordinary'), R.armory.workmanship.map((x) => h('option', { value: x.id, selected: it.work === x.id }, `${x.name}, level ${x.level}: ${x.text}`)))] : null,
       b && b.t === 'shield' ? [h('h3', null, 'Upgrade'), h('select', { 'aria-label': 'Upgrade', onchange: (e) => { if (e.target.value) it.plate = e.target.value; else delete it.plate; delete it.hp; s(); } }, h('option', { value: '' }, 'None'), R.armory.plates.map((x) => h('option', { value: x.id, selected: it.plate === x.id }, `${x.name}, level ${x.level}, ${E.money(x.price)}: Hardness +${x.hard}, Hit Points +${x.hp}`)))] : null,
+      b && b.t === 'melee' && (it.large || big) ? h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: !!it.large, onchange: (e) => { if (e.target.checked) it.large = true; else delete it.large; s(); } }), h('span', null, 'Built for someone one size larger. You’re clumsy 1 while you wield it: –1 to AC, Reflex saves and anything else that uses Dexterity')) : null,
       weapon ? [h('h3', null, 'Rune'), h('select', { 'aria-label': 'Rune', onchange: (e) => { if (e.target.value) it.rune = e.target.value; else delete it.rune; s(); } }, h('option', { value: '' }, 'None'), R.armory.runes.map((x) => h('option', { value: x.id, selected: it.rune === x.id }, `${x.name}: ${x.text}`)))] : null,
       h('h3', null, 'Record'), h('label', null, 'Name', h('input', { type: 'text', maxlength: 120, value: it.name || '', placeholder: E.itemName(R, it), onchange: (e) => { const v = e.target.value.trim(); if (v) it.name = v; else if (it.ref) delete it.name; s(); } })),
       h('label', null, 'Price paid, in dollars', h('input', { type: 'number', min: 0, step: '0.01', value: it.price != null ? it.price / 100 : '', placeholder: b && b.price != null ? String(b.price / 100) : 'not set', onchange: (e) => { if (e.target.value === '') delete it.price; else it.price = Math.max(0, Math.round(+e.target.value * 100)); s(); } })),

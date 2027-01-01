@@ -1,8 +1,8 @@
 // Where a number comes from, in the side panel.
-import * as E from './engine.js?v=1798824531';
-import { h, drawer } from './dom.js?v=1798824531';
-import { glyph } from './icons.js?v=1798824531';
-import { featText } from './builder.js?v=1798824531';
+import * as E from './engine.js?v=1798843391';
+import { h, drawer } from './dom.js?v=1798843391';
+import { glyph } from './icons.js?v=1798843391';
+import { featText } from './builder.js?v=1798843391';
 export const rankBadge = (r) => h('span', { class: 'rank r' + (r || 0), title: E.RANKS[r || 0] }, E.RANKS[r || 0][0]);
 export function statDrawer(ctx, c, kind, id) {
   const { R } = ctx, save = () => { ctx.store.save(c); ctx.draw(); };

@@ -12,7 +12,7 @@ const dia = (x) => `M${x} 10l7-7 7 7-7 7z`;
 /** One, two or three diamonds, a hollow one for a free action, an arrow for a reaction. */
 export function glyph(act) {
   if (!act || /^passive/i.test(act)) return null;
-  const n = (act.match(/^[123]/) || [])[0]; let s;
+  const n = (act.match(/^[123](?=$|,| or | action)/) || [])[0]; let s;
   if (n) s = svg('act', `0 0 ${8 + 9 * n} 20`, ...Array.from({ length: +n }, (_, i) => [dia(1 + i * 9)]));
   else if (/^free/i.test(act)) s = svg('act', '0 0 17 20', [dia(1.5), 'hollow']);
   else if (/^reaction/i.test(act)) s = svg('act', '0 0 20 20', ['M4 15c7 2 12-1 12-5s-5-5-9-4M10 2 6 6l5 3', 'hollow']);

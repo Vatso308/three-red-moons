@@ -1,13 +1,13 @@
-import * as E from './engine.js?v=1798824531';
-import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js?v=1798824531';
-import { makeStore } from './store.js?v=1798824531';
-import { icon } from './icons.js?v=1798824531';
-import { search } from './pick.js?v=1798824531';
-import { builder, STEPS, portrait } from './builder.js?v=1798824531';
-import { card } from './card.js?v=1798824531';
-import { sheet } from './sheet.js?v=1798824531';
-import { gmPage, addToParty } from './gm.js?v=1798824531';
-const BUILD = 1798824531;
+import * as E from './engine.js?v=1798843391';
+import { h, $, toast, sure, copy, download, pickFiles, modal, closeModal } from './dom.js?v=1798843391';
+import { makeStore } from './store.js?v=1798843391';
+import { icon } from './icons.js?v=1798843391';
+import { search } from './pick.js?v=1798843391';
+import { builder, STEPS, portrait } from './builder.js?v=1798843391';
+import { card } from './card.js?v=1798843391';
+import { sheet } from './sheet.js?v=1798843391';
+import { gmPage, addToParty } from './gm.js?v=1798843391';
+const BUILD = 1798843391;
 
 const FILES = ['version', 'races', 'backgrounds', 'classes', 'feats', 'armory', 'rules', 'actions'];
 const base = () => location.origin + location.pathname;
@@ -94,7 +94,7 @@ async function main() {
 export function describe(R, c) {
   const r = R.race.get(c.race), he = R.heritage.get(c.heritage), k = R.cls.get(c.cls), w = k && (k.ways || []).find((x) => x.id === c.way);
   const who = he && !he.race ? (he.alias ? he.alias : he.id === 'moonborn' || he.id === 'dhampir' ? `${he.name} ${r ? r.name.toLowerCase() : ''}` : he.name.toLowerCase()) : r ? r.name.toLowerCase() : '';
-  return E.cap([`level ${c.level}`, c.people, who, w ? w.name.toLowerCase() : k ? k.name.toLowerCase() : ''].filter(Boolean).join(' '));
+  return E.cap([`level ${c.level}`, c.people, who, k ? k.name.toLowerCase() : '', w ? `(${w.name})` : ''].filter(Boolean).join(' '));
 }
 function rulesPage(R) {
   return h('section', { class: 'paper pad rules' }, h('h1', null, 'House rules'), h('p', { class: 'lead' }, 'Everything else works as it does in Pathfinder 2e.'),

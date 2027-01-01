@@ -48,10 +48,10 @@ export function blankCharacter(R, { level = 3, gp = null } = {}) {
   return {
     v: 1, id: newId(), rv: R.version, name: '', player: '', people: '', language: '', faith: '', home: '', look: '', notes: '',
     level, start: { level, money: gp == null ? R.rules.money[level - 1] : Math.max(0, Math.round(gp * 100)) },
-    race: '', heritage: '', mark: '', illness: '', brain: '', background: '', cls: '', way: '', classSkill: '', group: '', key: '',
+    race: '', heritage: '', mark: '', illness: '', brain: '', background: '', cls: '', way: '', animal: '', classSkill: '', group: '', key: '',
     boosts: { race: [], bg: [], b1: [], b5: [], b10: [] }, altBoosts: false, adjust: {},
     trained: [], tactics: {}, increases: {}, potency: {}, feats: {}, extraFeats: [], items: [], earned: 0, grudge: '',
-    play: { hp: null, wounds: [], scars: [], hero: 1, ready: [] },
+    play: { hp: null, wounds: [], scars: [], hero: 1, ready: [], spent: 0 },
   };
 }
 
@@ -66,7 +66,7 @@ export function sanitize(R, x) {
   const c = blankCharacter(R, { level: num(x.level, 1, MAX_LEVEL, 1) });
   c.id = /^[a-z0-9]{6,40}$/.test(x.id) ? x.id : c.id;
   c.rv = num(x.rv, 1, 1e6, 1);
-  for (const k of ['name', 'player', 'people', 'language', 'faith', 'home', 'race', 'heritage', 'mark', 'illness', 'background', 'cls', 'way', 'classSkill', 'group', 'key', 'grudge']) c[k] = str(x[k]);
+  for (const k of ['name', 'player', 'people', 'language', 'faith', 'home', 'race', 'heritage', 'mark', 'illness', 'background', 'cls', 'way', 'animal', 'classSkill', 'group', 'key', 'grudge']) c[k] = str(x[k]);
   if (c.way === 'two-gun') c.way = 'drifter'; // its name for a few hours
   c.brain = str(x.brain, 500); if (c.brain && !c.illness) c.illness = 'unformed-brain'; c.look = str(x.look, 4000); c.notes = str(x.notes, 20000);
   c.start = { level: num(obj(x.start).level, 1, MAX_LEVEL, c.level), money: num(obj(x.start).money, 0, 1e9, 0) };
@@ -91,6 +91,7 @@ export function sanitize(R, x) {
     if (i.rune) o.rune = str(i.rune, 40);
     if (i.plate) o.plate = str(i.plate, 40);
     if (i.up === true) o.up = true;
+    if (i.large === true) o.large = true;
     if (Number.isFinite(i.hp)) o.hp = num(i.hp, 0, 999);
     if (i.found === true) o.found = true;
     if (i.worn === true) o.worn = true;
@@ -106,6 +107,7 @@ export function sanitize(R, x) {
     hp: Number.isFinite(p.hp) ? num(p.hp, 0, 999) : null, hero: num(p.hero, 0, 3, 1),
     wounds: list(p.wounds, 3).filter((w) => w && typeof w === 'object').map((w, i) => ({ slot: num(w.slot, 0, 2, i), id: str(w.id, 40), days: Number.isFinite(w.days) ? num(w.days, 0, 99) : null })),
     scars: list(p.scars, 20).map((s) => str(s, 40)),
+    ...(p.rage === true ? { rage: true } : {}), spent: num(p.spent, 0, 3, 0),
     ready: [...new Set(list(p.ready, 30).map((s) => str(s, 80)))],
   };
   return c;
@@ -131,6 +133,7 @@ export function attributes(R, c, level = c.level) {
 }
 
 // ---------- feats
+const wayOf = (R, c) => { const k = R.cls.get(c.cls); return k && (k.ways || []).find((x) => x.id === c.way); };
 /** Every feat slot the character has at this level. */
 export function featSlots(R, c) {
   const out = [];
@@ -138,6 +141,8 @@ export function featSlots(R, c) {
   for (const [kind, levels] of Object.entries(FEAT_LEVELS)) for (const l of levels) if (l <= c.level) out.push({ key: `${kind}-${l}`, kind, level: l });
   const h = R.heritage.get(c.heritage);
   if (h && h.fx && h.fx.slot) out.push({ key: `${h.fx.slot}-heritage`, kind: h.fx.slot, level: 1, from: h.name });
+  const w = wayOf(R, c);
+  if (w && w.fx && w.fx.slot) out.push({ key: `${w.fx.slot}-way`, kind: w.fx.slot, level: 1, from: w.name });
   for (const s of [...out]) {
     const f = R.feat.get((c.feats[s.key] || {}).id);
     if (f && f.fx && f.fx.slot) out.push({ key: `${f.fx.slot}-x-${s.key}`, kind: f.fx.slot, level: f.id === 'advanced-general-training' ? 7 : 1, from: f.name, at: s.level });
@@ -151,6 +156,8 @@ export function heldFeats(R, c, level = c.level) {
   const out = [];
   const bg = R.background.get(c.background);
   if (bg) out.push({ id: bg.feat, feat: R.feat.get(bg.feat), from: bg.name, at: 0 });
+  const way = wayOf(R, c);
+  for (const id of (way && way.feats) || []) out.push({ id, feat: R.feat.get(id), from: way.name, at: 0 });
   for (const s of featSlots(R, c)) {
     const p = c.feats[s.key]; const at = s.at || s.level;
     if (p && at <= level) out.push({ id: p.id, feat: R.feat.get(p.id), slot: s, note: p.note, at });
@@ -192,6 +199,14 @@ export function tacticProblems(R, c, t, slot) {
   if (f.always === t) bad('Your subclass already gives you this tactic.');
   if (tacticSlots(R, c).some((s) => s.key !== slot.key && c.tactics[s.key] === t.id)) bad('This tactic is already in the folio.');
   return out;
+}
+
+// ---------- hunter's tricks
+/** The tricks a ranger knows and the points left to spend on them. */
+export function tricks(R, c) {
+  const k = R.cls.get(c.cls); if (!k || !k.tricks) return null;
+  const names = new Set(heldFeats(R, c).filter((f) => f.feat && f.feat.fx && f.feat.fx.trick).map((f) => f.note)), known = k.tricks.filter((t) => names.has(t.name)), max = Math.min(3, known.length);
+  return known.length ? { known, max, left: Math.max(0, max - c.play.spent) } : null;
 }
 
 // ---------- skills
@@ -301,7 +316,10 @@ export function modProblem(R, it, id) {
 }
 
 // ---------- the worked-out sheet
-const wayFx = (R, c) => { const k = R.cls.get(c.cls), w = k && (k.ways || []).find((x) => x.id === c.way); return (w && w.fx) || {}; };
+const wayFx = (R, c) => (wayOf(R, c) || {}).fx || {};
+export const isRaging = (R, c) => !!(c.play.rage && (R.cls.get(c.cls) || {}).rage);
+/** Extra damage from Rage: with an oversized weapon, with the beast's own attacks, or with anything else. */
+export const rageDamage = (R, c, how) => { const fx = wayFx(R, c); return atLevel(fx[how] || fx.rage || [[1, 2]], c.level); };
 const has = (R, c, id) => heldFeats(R, c).some((f) => f.id === id);
 export const atLevel = (steps, level) => steps.reduce((r, [l, v]) => (l <= level ? v : r), 0);
 /** The shield in hand, with its upgrade counted: {it, name, ac, hard, hp, max, broken, up}. */
@@ -328,7 +346,7 @@ export function weaponRank(R, c, w) {
 export function derive(R, c) {
   const L = c.level, k = R.cls.get(c.cls), race = R.race.get(c.race), h = R.heritage.get(c.heritage), a = attributes(R, c);
   const held = heldFeats(R, c), fx = [(h && h.fx) || {}, ...held.map((f) => (f.feat && f.feat.fx) || {})];
-  const W = (id) => c.play.wounds.filter((w) => w.id === id).length ? 1 : 0;
+  const raging = isRaging(R, c), W = (id) => !raging && c.play.wounds.some((w) => w.id === id) ? 1 : 0; // a raging barbarian doesn't feel Wounds
   const S = (id) => c.play.scars.includes(id) ? 1 : 0;
   const { ranks, auto } = skillRanks(R, c), pot = skillPotency(c, L);
 
@@ -337,13 +355,16 @@ export function derive(R, c) {
   const armorUps = held.filter((f) => f.id === 'armor-proficiency').length;
   const armorRanks = { unarmored: 1, light: 0, medium: 0, heavy: 0, ...(k ? k.armor : {}) };
   for (let i = 0; i < armorUps; i++) { const n = ['light', 'medium', 'heavy'].find((x) => !armorRanks[x]); if (n) armorRanks[n] = 1; }
+  const skin = held.some((f) => f.id === 'animal-skin'); if (skin) armorRanks.unarmored = 2;
+  if (held.some((f) => f.id === 'invulnerable-rager')) armorRanks.heavy = Math.max(armorRanks.heavy, 1);
+  const hide = skin && raging && !ar;
   const clothes = c.items.find((i) => i.worn && i.work && !['armor', 'shield'].includes((baseItem(R, i) || {}).t));
   const shield = heldShield(R, c);
   const work = (aIt && aIt.work) || (clothes && clothes.work) || '';
   const arRank = armorRanks[ar ? ar.kind : 'unarmored'];
   const strong = !ar || a.str >= ar.str;
-  const dex = ar ? Math.min(a.dex, ar.dex) : Math.min(a.dex, 5);
-  const ac = 10 + dex + profBonus(arRank) + (ar ? ar.ac : 0) + (work ? 1 : 0) + (shield && shield.up ? shield.ac : 0);
+  const dex = ar ? Math.min(a.dex, ar.dex) : Math.min(a.dex, hide ? 3 : 5);
+  const ac = 10 + dex + profBonus(arRank) + (ar ? ar.ac : 0) + (work ? 1 : 0) + (hide ? 2 : 0) + (shield && shield.up ? shield.ac : 0);
   const check = ar && !strong ? ar.check : 0;
   const noisy = ar && /^Noisy/.test(ar.text || '') ? ar.check : 0;
   const armorSpeed = ar ? Math.min(0, ar.speed + (strong ? 5 : 0) + (ar.kind === 'heavy' ? wayFx(R, c).heavySpeed || 0 : 0)) : 0;
@@ -354,7 +375,7 @@ export function derive(R, c) {
   const raceHp = ((h && h.fx && h.fx.ancestryHp) || (race && race.hp) || 0);
   const hp = Math.max(1, raceHp + L * ((k ? k.hp : 0) + a.con + perLevel));
   const baseSpeed = Math.max((race && race.speed) || 0, (h && h.fx && h.fx.speedSet) || 0);
-  const speed = Math.max(5, baseSpeed + fx.reduce((s, f) => s + (f.speed || 0), 0) + armorSpeed + (shield ? shield.speed : 0) - 10 * W('bad-leg') - 5 * S('bad-leg'));
+  const speed = Math.max(5, baseSpeed + atLevel((raging && k.rageSpeed) || (k && k.speed) || [], L) + fx.reduce((s, f) => s + (f.speed || 0), 0) + armorSpeed + (shield ? shield.speed : 0) - 10 * W('bad-leg') - 5 * S('bad-leg'));
 
   // saves and perception
   const canny = held.filter((f) => f.id === 'canny-acumen').map((f) => f.note);
@@ -384,7 +405,7 @@ export function derive(R, c) {
     a, hp, ac, armor: ar, shield, armorRank: arRank, armorRanks, work, speed, saves, perception, skills, ranks, key,
     classDc: 10 + (key ? a[key] : 0) + profBonus(dcRank), dcRank, vision: Object.keys(vis)[vi],
     size: h && h.id === 'compact-skeleton' ? 'Small' : race ? race.size : '', strikes: strikes(R, c, a, W('bad-arm')), wallet: wallet(R, c),
-    breath: Math.floor(hp / (W('gut-wound') ? 4 : 2)), slowReload: !!W('torn-hand'),
+    raging, rageHp: Math.max(0, L + a.con), breath: Math.floor(hp / (W('gut-wound') ? 4 : 2)), slowReload: !!W('torn-hand'),
   };
 }
 
@@ -398,7 +419,8 @@ function strikes(R, c, a, armPenalty) {
     const rank = weaponRank(R, c, { ...w, ...(o.as || {}) }); const melee = o.melee ?? (w.t === 'melee' || w.t === 'unarmed');
     const ab = melee && !o.thrown ? (hasTrait(w, 'finesse') && a.dex > a.str ? 'dex' : 'str') : 'dex';
     const kick = hasTrait(w, 'kickback'); const kickPen = kick && a.str < 2 && !(o.mods || []).includes('weighted-stock') ? 2 : 0;
-    const flat = (melee || o.thrown ? a.str : 0) + (kick ? 1 : 0) + spec(rank);
+    const mad = isRaging(R, c) && (melee || (o.thrown && has(R, c, 'raging-thrower'))) ? rageDamage(R, c, o.beast ? 'beast' : o.large ? 'big' : 'rage') : 0;
+    const flat = (melee || o.thrown ? a.str : 0) + (hasTrait(w, 'agile') ? Math.floor(mad / 2) : mad) + (kick ? 1 : 0) + spec(rank);
     const die = o.die || w.die;
     const precision = c.cls === 'gunslinger' && !melee && w.t === 'gun' ? ' + 1d4 precision' : c.cls === 'gunslinger' && w.group === 'crossbow' ? ' + 2 precision' : '';
     return {
@@ -417,9 +439,9 @@ function strikes(R, c, a, armPenalty) {
       if ((it.mods || []).includes('bayonet')) out.push(make({ t: 'melee', prof: 'simple', group: 'knife', die: has(R, c, 'bayonet-drill') ? 8 : 6, dt: 'P', traits: [] }, { uid: it.uid, name: nm + ', bayonet' }));
     } else if (b.t === 'bow') out.push(make(b, { uid: it.uid, name: nm }));
     else {
-      out.push(make(b, { uid: it.uid, name: nm }));
+      out.push(make(b, { uid: it.uid, name: nm, large: it.large }));
       const th = (b.traits || []).find((t) => traitKey(t) === 'thrown');
-      if (th) out.push(make(b, { uid: it.uid, name: nm + ', thrown', thrown: true, melee: false, range: +th.match(/\d+/)[0] }));
+      if (th) out.push(make(b, { uid: it.uid, name: nm + ', thrown', thrown: true, large: it.large, melee: false, range: +th.match(/\d+/)[0] }));
       if (hasTrait(b, 'built-in pistol')) out.push(make({ ...b, t: 'gun', die: 8, dt: 'P', traits: [] }, { uid: it.uid, name: nm + ', pistol', range: 20, melee: false }));
     }
   }
@@ -427,6 +449,8 @@ function strikes(R, c, a, armPenalty) {
   if (UNARMED[c.race]) fist(UNARMED[c.race]);
   if (c.heritage === 'razortooth-goblin') fist({ name: 'Jaws', die: 6, dt: 'P', traits: ['Finesse'] });
   if (c.heritage === 'moonborn' && c.mark === 'teeth') fist({ name: 'Second row of teeth', die: 6, dt: 'P', traits: [] });
+  const beast = isRaging(R, c) && ((wayOf(R, c) || {}).animals || []).find((x) => x.id === c.animal);
+  for (const x of beast ? beast.attacks : []) out.unshift(make({ t: 'unarmed', prof: 'unarmed', group: 'brawling', ...x, die: L >= 7 ? Math.min(12, x.die + 2) : x.die }, { beast: true }));
   const hard = wayFx(R, c).fist;
   fist({ name: 'Fist', die: hard || 4, dt: 'B', traits: ['Agile', 'Finesse', ...(hard ? [] : ['Nonlethal'])] });
   return out;
@@ -443,6 +467,7 @@ export function checkPrereq(R, c, text, level, heldIds) {
     if (/at least one skill/.test(m[2])) return Object.values(ranks).some((r) => r >= need) ? 'ok' : 'fail';
     if (/recall knowledge/.test(m[2])) return Object.entries(ranks).some(([s, r]) => r >= need && (s.startsWith('lore:') || ['arcana', 'crafting', 'medicine', 'nature', 'occultism', 'religion', 'society'].includes(s))) ? 'ok' : 'fail';
     if (m[2] === 'lore') return Object.entries(ranks).some(([s, r]) => r >= need && s.startsWith('lore:')) ? 'ok' : 'fail';
+    const sv = m[2].match(/^(fortitude|reflex|will)( saves?)?$/); if (sv) { const k = R.cls.get(c.cls); return k && atLevel(k.saves[sv[1]], level) >= need ? 'ok' : 'fail'; }
     if (/medium armor/.test(m[2])) { const k = R.cls.get(c.cls); return (ranks.acrobatics || 0) >= need && k && k.armor.medium ? 'ok' : 'fail'; }
     const all = / and /.test(m[2]);
     const names = m[2].replace(/^either /, '').split(/, or |, and | or | and |, /).map((s) => s.trim()).filter(Boolean);
@@ -465,6 +490,13 @@ export function checkPrereq(R, c, text, level, heldIds) {
   if (names) return c.heritage === names.id ? 'ok' : 'fail';
   const feats = t.split(/ or /).map((n) => [...R.feat.values()].find((f) => (f.name.toLowerCase() === n.toLowerCase().replace(/ dedication$/, '')) || (f.official || '').toLowerCase() === n.toLowerCase()));
   if (feats.every(Boolean)) return feats.some((f) => heldIds.has(f.id)) ? 'ok' : 'fail';
+  if (/change your additional damage from rage/.test(low)) return wayFx(R, c).rageType ? 'ok' : 'fail';
+  if (/^\w+ instinct$/.test(low)) { const w = wayOf(R, c); return w && [w.official, w.name].some((x) => x && x.toLowerCase() === low) ? 'ok' : 'fail'; }
+  if (low === 'weapon specialization') return c.cls && level >= 7 ? 'ok' : 'fail';
+  if (low === 'an animal companion') return heldIds.has('animal-companion') ? 'ok' : 'fail';
+  if (low === 'scent') return heldIds.has('acute-scent') ? 'ok' : 'fail';
+  if (/^(untamed|animal) order$/.test(low)) return 'fail';
+  if (/ or /.test(low)) { const r = t.split(/ or /).map((x) => checkPrereq(R, c, x, level, heldIds)); return ['ok', 'ask'].find((x) => r.includes(x)) || 'fail'; }
   return 'ask';
 }
 /** Everything wrong with taking this feat in this slot. */
@@ -493,7 +525,7 @@ export function featProblems(R, c, f, slot) {
 }
 /** Rules text without its bold marks. */
 export const plain = (t) => t.replace(/\*\*/g, '');
-const REPEATABLE = /multiple times|select this feat (?:more than once|again)|more than once/i;
+export const REPEATABLE = /multiple times|select this feat (?:more than once|again)|more than once/i;
 
 // ---------- the full list of warnings
 /** Returns [{key, sev:'illegal'|'ask', step, at, text, todo}]. `todo` marks a choice that is only missing. `key` changes when the choice changes, so an accepted warning comes back. */
@@ -527,6 +559,8 @@ export function validate(R, c) {
   else {
     const w0 = k.ways && k.ways.find((w) => w.id === c.way);
     if (k.ways && !w0) bad('class', 'way', c.way, `Choose what kind of ${k.name.toLowerCase()} this is.`);
+    if (w0 && w0.ask) ask('class', 'way', w0.id, w0.ask);
+    if (w0 && w0.animals && !w0.animals.some((x) => x.id === c.animal)) bad('class', 'animal', c.animal, 'Choose the animal.');
     if (k.key.length > 1 && !k.key.includes(c.key)) bad('class', 'key', c.key, `Choose ${k.key.map((x) => ABILITY_NAMES[x]).join(' or ')} as the key attribute.`);
     const way = (k.ways || []).find((w) => w.id === c.way), opts = k.skillPick || (way && way.skill) || [];
     if (opts.length > 1 && !opts.includes(c.classSkill)) bad('class', 'classSkill', c.classSkill, `Choose ${opts.map(cap).join(' or ')} as the class skill.`);
@@ -570,14 +604,16 @@ export function validate(R, c) {
 
   // 6 feats
   const slots = featSlots(R, c), seen = new Map();
-  if (bg) seen.set(bg.feat, bg.name);
+  for (const f of heldFeats(R, c)) if (f.at === 0 && !f.extra) seen.set(f.id, f.from);
+  const learned = new Set();
   for (const s of slots) {
     const p = c.feats[s.key], label = slotLabel(s);
     if (!p) { bad('feats', s.key, '', `${label}: no feat chosen.`); continue; }
     const f = R.feat.get(p.id); if (!f) { gone('feats', s.key, p.id); continue; }
     for (const x of featProblems(R, c, f, s)) add(x.sev, 'feats', s.key, f.id + ':' + x.text, `${f.name} (${label}): ${x.text}`);
     if (seen.has(f.id) && !REPEATABLE.test(f.text)) bad('feats', s.key, f.id + ':dup', `${f.name} (${label}): this character already has it.`);
-    if (f.fx && f.fx.choose && !f.fx.choose.includes(p.note)) bad('feats', s.key, f.id + ':choose', `${f.name}: choose ${f.fx.choose.map(cap).join(', ')}.`);
+    if (f.fx && f.fx.choose && !f.fx.choose.includes(p.note)) bad('feats', s.key, f.id + ':choose', `${f.name}: choose ${f.fx.choose.map(cap).join(', ')}.`, !p.note);
+    if (f.fx && f.fx.trick && p.note) { if (learned.has(p.note)) bad('feats', s.key, f.id + ':twice', `${f.name} (${label}): ${p.note} is already known.`); learned.add(p.note); }
     seen.set(f.id, label);
   }
   for (const f of c.extraFeats) { const n = f.name || (R.feat.get(f.id) || {}).name || f.id; bad('feats', 'extra', n + f.note, `${n}: an extra feat, outside the normal slots.`); }
@@ -597,6 +633,7 @@ export function validate(R, c) {
   if (c.earned > 0) ask('gear', 'earned', c.earned, `${money(c.earned)} was added to the purse since the character was made.`);
   const worn = c.items.filter((i) => i.worn && (baseItem(R, i) || {}).t === 'armor');
   if (worn.length > 1) bad('gear', 'worn', worn.length, 'Wearing more than one suit of armor.');
+  const kit = new Set((wayOf(R, c) || {}).kit || []), big = wayFx(R, c).big && c.items.find((i) => i.large && i.found && i.qty === 1 && itemPrice(R, { ...i, found: false }).listed <= 900); // what the subclass hands out
   if (c.items.filter((i) => i.worn && (baseItem(R, i) || {}).t === 'shield').length > 1) bad('gear', 'shields', 2, 'Holding more than one shield.');
   let named = 0;
   for (const it of c.items) {
@@ -605,7 +642,8 @@ export function validate(R, c) {
     if (!b) { ask('gear', at, n + it.price, `${n}: an item that isn’t in the rules${it.note ? ` (${it.note})` : ''}.`); continue; }
     if (b.ask) ask('gear', at, b.id, `${n} is ${b.t === 'armor' ? 'rare' : 'exotic'}, and no shop sells it.`);
     if (b.level > L) ask('gear', at, 'level', `${n} is a level ${b.level} item.`);
-    if (it.found) ask('gear', at, 'found', `${n} is marked as found, so it cost nothing.`);
+    if (it.large && !wayFx(R, c).big) bad('gear', at, 'large', `${n} is built for someone larger, and only a Gentle Giant can use it.`);
+    if (it.found && it !== big && !(kit.has(it.ref) && it.qty === 1)) ask('gear', at, 'found', `${n} is marked as found, so it cost nothing.`);
     const pr = itemPrice(R, it);
     if (it.price != null && pr.listed != null && it.price !== pr.listed && !it.found) ask('gear', at, 'price' + it.price, `${n}: paid ${money(it.price)}, and the price list says ${money(pr.listed)}.`);
     const mods = it.mods || []; const used = mods.reduce((s, m) => s + (m === 'bayonet' && has(R, c, 'bayonet-drill') ? 0 : ((R.mod.get(m) || {}).fx || {}).slots || 1), 0);
