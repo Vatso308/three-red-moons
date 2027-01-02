@@ -460,6 +460,22 @@
 ]
 },
 {
+"id": "blow-off-steam",
+"name": "Blow Off Steam",
+"level": 1,
+"act": "1",
+"text": "Steam fills the spaces next to you until the start of your next turn. You and everyone in it are concealed.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Steamfitter",
+"prereq": [
+"armor innovation"
+]
+},
+{
 "id": "bon-mot",
 "name": "Bon Mot",
 "text": "You launch an insightful quip at a foe, distracting them. Choose a foe within 30 feet and roll a Diplomacy check against the target's Will DC.\n**Critical Success** The target is distracted and takes a –3 status penalty to Perception and Will saves for 1 minute.\nThe target can end the effect early with a retort to your Bon Mot. This can either be a single action that has the concentrate trait or an appropriate skill action to frame their retort. The GM determines which skill actions qualify, though they must take at least 1 action. Typically, the retort needs to use a linguistic Charisma-based skill action.\n**Success** As critical success, but the penalty is –2.\n**Critical Failure** Your quip is atrocious. You take the same penalty an enemy would take had you succeeded. This ends after 1 minute or if you issue another Bon Mot and succeed.",
@@ -525,6 +541,23 @@
 "general"
 ],
 "kind": "general"
+},
+{
+"id": "built-in-tools",
+"name": "Built-In Tools",
+"text": "You've built tools into your innovation so you can access and use them easily. When you take this feat, choose up to two sets of tools you own, such as thieves' tools or healer's tools, that weigh a total of 2 Bulk or less. These tools become part of your innovation. The innovation's Bulk doesn't increase from this addition. As long as you are wielding, wearing, or adjacent to your innovation, you have the same quick access to these tools as the tools you are wearing, and they don't count against the usual limit of tools you can wear.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"inventor",
+"modification"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
 },
 {
 "id": "burn-it",
@@ -632,6 +665,19 @@
 "goblin"
 ],
 "kind": "ancestry"
+},
+{
+"id": "clean-and-oiled",
+"name": "Clean and Oiled",
+"level": 1,
+"act": "Passive",
+"text": "Each morning, you can clean up to six guns. The first time each one would jam that day, it doesn’t.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Gunsmith"
 },
 {
 "id": "collapse",
@@ -1180,6 +1226,25 @@
 "short": "You can Track at full Speed with a –5 penalty. At master the penalty is gone."
 },
 {
+"id": "explosive-leap",
+"name": "Explosive Leap",
+"text": "You aim an explosion from your innovation downward to launch yourself into the air. You jump up to 30 feet in any direction without touching the ground. You must land on a space of solid ground, or else you fall after using your next action. As normal for effects where you fall after using your next action, you still fall at the end of your turn, even if you don't use any further actions that turn.\n**Special** If your innovation is a minion, it can take this action rather than you.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 1,
+"act": "1",
+"traits": [
+"fire",
+"inventor",
+"move",
+"unstable"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "express-rider",
 "name": "Express Rider",
 "text": "You can encourage your mount to cover ground quickly. When calculating your travel Speed for the day while mounted, you can attempt a Nature check to Command an Animal to increase your mount's travel Speed. The DC is determined by the GM, but is typically based on the mount's level or the difficulty of the environment, whichever is harder. On a success, increase your mount's travel Speed by half. This has no effect on your mount's movement in encounters. This benefit extends to up to six other allies traveling with you, as long as all such allies are also mounted, or are quadrupeds with a Speed of at least 30 feet.",
@@ -1673,6 +1738,23 @@
 "halfling"
 ],
 "kind": "ancestry"
+},
+{
+"id": "haphazard-repair",
+"name": "Haphazard Repair",
+"text": "You quickly fix your innovation, at the cost of its stability. You Repair your innovation almost immediately. You don't have to place the innovation on a flat surface, but you do need to be adjacent to it (including holding or wearing it), as well as having a repair kit as normal.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 1,
+"act": "1",
+"traits": [
+"inventor",
+"unstable"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
 },
 {
 "id": "haughty-obstinacy",
@@ -2306,6 +2388,27 @@
 "kind": "skill"
 },
 {
+"id": "no-no-i-created-you",
+"name": "No! No! I Created You!",
+"text": "**Frequency** once per minute\n**Trigger** Your construct companion would become Confused or Controlled.\nYou appeal to your construct companion's bond with its creator to have it break free of a controlling effect. Attempt to counteract the effect that confused or controlled your construct companion, using your Crafting modifier for the counteract check and half your level rounded up for the counteract rank.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 1,
+"act": "Reaction",
+"prereq": [
+"construct companion"
+],
+"traits": [
+"auditory",
+"concentrate",
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "oddity-identification",
 "name": "Oddity Identification",
 "text": "When you become aware of a magical effect or see a spell being cast, you can immediately determine if it twists minds (with the mental trait), fights against fortune (with the fortune or misfortune trait), or reveals secrets (with the detection, prediction, revelation, or scrying traits). At the GM's discretion, similar effects can also fall into these categories. When you Identify Magic Skill=Occultism or Recall Knowledge Skill=Occultism to learn more about these effects, you can always use Occultism without penalty and gain a +2 circumstance bonus.",
@@ -2662,6 +2765,22 @@
 ]
 },
 "kind": "ancestry"
+},
+{
+"id": "prototype-companion",
+"name": "Prototype Companion",
+"text": "You have created a construct companion, and while it might not be an innovation, it serves as a trustworthy minion. You gain a prototype construct companion.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
 },
 {
 "id": "quick-coercion",
@@ -3447,6 +3566,24 @@
 ]
 },
 {
+"id": "tamper",
+"name": "Tamper",
+"text": "You tamper with a foe's weapon or armor, using a free hand. Choose either a weapon held by an enemy in your reach or a suit of armor worn by an enemy in your reach. Attempt a Crafting check against the enemy's Reflex DC.\n**Critical Success** Your tampering is incredibly effective. If you tampered with a weapon, the enemy takes a -2 circumstance penalty to attack rolls and damage rolls with that weapon. If you tampered with armor, the armor hampers the enemy's movement, making the enemy Off-Guard and inflicting a –10-foot penalty to its Speeds. The effect lasts until the enemy Interacts to remove it, regardless of which one you used.\n**Success** Your tampering is temporarily effective. As critical success, but the effect ends at the start of your next turn, even if the enemy doesn't Interact to end it.\n**Critical Failure** Your tampering backfires dramatically, creating a small explosion from your own tools or gear. You take fire damage equal to your level.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 1,
+"act": "1",
+"traits": [
+"inventor",
+"manipulate"
+],
+"kind": "class",
+"cls": [
+"inventor"
+],
+"change": "On a success, a gun also jams"
+},
+{
 "id": "tengu-lore",
 "name": "Tengu Lore",
 "text": "You learned skills for surviving in the place where your people were dispersed. You gain the trained proficiency rank in Society and Survival. If you would automatically become trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice.\nYou also gain the Additional Lore general feat for Tengu Lore.",
@@ -3885,6 +4022,23 @@
 "kind": "ancestry"
 },
 {
+"id": "variable-core",
+"name": "Variable Core",
+"text": "You adjust your innovation's core, changing the way it explodes. When you choose this feat, select acid, cold, or electricity. Your innovation's core runs on that power source. When using the Explode action, or any time your innovation explodes on a critical failure and damages you, change the damage type from fire damage to the type you chose.\nIf you have the offensive boost class feature and retrain Variable Core to a different damage type, you can also switch to a different offensive boost that deals the same damage type if you wish.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"inventor",
+"modification"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "very-sneaky",
 "name": "Very Sneaky",
 "text": "Taller folk rarely pay attention to the shadows at their feet, and you take full advantage of this. You can move 5 feet farther when you take the Sneak action, up to your Speed.\nIn addition, as long as you continue to use Sneak actions and succeed at your Stealth check, you don't become observed if you don't have cover or greater cover and aren't Concealed at the end of the Sneak action, as long as you have cover or greater cover or are concealed at the end of your turn.",
@@ -4016,6 +4170,22 @@
 "fx": {
 "weapon": 1
 }
+},
+{
+"id": "wind-up-toy",
+"name": "Wind-Up Toy",
+"level": 1,
+"act": "10 minutes",
+"text": "Build a small machine that walks, rings or plays a tune. You set when it starts, up to an hour ahead. It runs for one minute.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Clockmaker",
+"prereq": [
+"construct companion"
+]
 },
 {
 "id": "youre-next",
@@ -4432,6 +4602,48 @@
 "kind": "class",
 "cls": [
 "rogue"
+]
+},
+{
+"id": "collapse-armor",
+"name": "Collapse Armor",
+"text": "**Requirements** You are wearing your armor innovation, or holding it in both hands in its compact form (see text).\nYou've modified your armor innovation to collapse into a more compact form so you can don or remove it in an instant. If you're wearing your innovation when you Collapse your Armor, you remove it instantly, and it compresses into its compact form, after which it latches onto your body, typically by attaching to a belt, bandolier, or other convenient carrying surface as a nondescript satchel. If your armor is stowed and carried on your person in its compact form when you take this action, it unfolds back into its armor form onto your body. In compact form, your armor innovation is easier to carry, with a Bulk 1 lower than the Bulk listed for it, to a minimum of light Bulk (carried armor normally has a Bulk 1 higher than listed in the armor entry).",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"prereq": [
+"armor innovation"
+],
+"traits": [
+"inventor",
+"manipulate",
+"modification"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
+"id": "collapse-construct",
+"name": "Collapse Construct",
+"text": "You've modified your construct companion and built it out of light materials, enabling you to collapse it into a carrying case or other compact and innocuous form. Either your construct or you (if you're adjacent to it) can Collapse your Construct to turn it into its compact form or back into its normal form.\nIn compact form, your construct can't act but is easily carried, with a Bulk of 2 if it's Small, 4 if it's Medium, or 8 if it's Large. The compact form has wheels, so you can easily drag it behind you at half your Speed (rather than the usual slower Speed for dragging).",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"prereq": [
+"construct innovation"
+],
+"traits": [
+"inventor",
+"manipulate",
+"modification"
+],
+"kind": "class",
+"cls": [
+"inventor"
 ]
 },
 {
@@ -4980,6 +5192,22 @@
 "kind": "skill"
 },
 {
+"id": "it-knows-the-way",
+"name": "It Knows the Way",
+"level": 2,
+"act": "Passive",
+"text": "Your construct can follow one simple order out of your sight for up to an hour, such as guarding a door or carrying something home.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Clockmaker",
+"prereq": [
+"construct companion"
+]
+},
+{
 "id": "it-sees-them",
 "name": "It Sees Them",
 "level": 2,
@@ -5068,6 +5296,22 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "locked-gauntlets",
+"name": "Locked Gauntlets",
+"level": 2,
+"act": "Passive",
+"text": "You can’t be disarmed or lose your grip on a rope or ledge. Enemies take a –2 circumstance penalty to Escape from you.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Steamfitter",
+"prereq": [
+"armor innovation"
 ]
 },
 {
@@ -5226,6 +5470,28 @@
 "kind": "class",
 "cls": [
 "barbarian"
+]
+},
+{
+"id": "oil-fire",
+"name": "Oil Fire",
+"text": "**Requirements** You have a foe Grabbed.\nYour armor includes flame-resistant gauntlets with oil-filled finger joints. These joints can split apart, dousing your opponent in flammable oil and then igniting it. The opponent must attempt a Reflex save against your class DC.\n**Critical Success** The grab ends.\n**Success** The grab ends, and the target takes 1 persistent fire damage.\n**Failure** The target takes persistent fire damage equal to half your level.\n**Critical Failure** The target takes persistent fire damage equal to your level.",
+"src": "Lost Omens Tian Xia Character Guide",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"prereq": [
+"armor innovation"
+],
+"traits": [
+"fire",
+"inventor",
+"manipulate",
+"unstable"
+],
+"kind": "class",
+"cls": [
+"inventor"
 ]
 },
 {
@@ -5420,6 +5686,25 @@
 ]
 },
 {
+"id": "reverse-engineer",
+"name": "Reverse Engineer",
+"text": "You are incredibly skilled at reverse engineering items to learn their formulas or disassembling them just to disable them. If you are using the Critical Crafting alternate rules and you get a critical success on your Crafting check to reverse engineer an item, you can reassemble the original item with one of the critical success crafting benefits (as determined by your GM).\nFurthermore, you can use Crafting instead of Thievery to Disable Device Skill=Crafting or Pick A Lock Skill=Crafting.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"prereq": [
+"trained in Crafting"
+],
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "risky-reload",
 "name": "Risky Reload",
 "text": "**Requirements** You're wielding a firearm.\nYou've practiced a technique for rapidly reloading your firearm, but attempting to use this technique is a dangerous gamble with your firearm's functionality. Interact to reload a firearm, then make a Strike with that firearm. If the Strike fails, the firearm misfires.",
@@ -5471,6 +5756,19 @@
 "kind": "skill"
 },
 {
+"id": "room-for-one-more",
+"name": "Room for One More",
+"level": 2,
+"act": "1 hour",
+"text": "Refit a gun so that it can carry three mods, not two. You can keep one gun like this at a time.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Gunsmith"
+},
+{
 "id": "sand-in-the-eyes",
 "name": "Sand in the Eyes",
 "level": 2,
@@ -5495,6 +5793,26 @@
 ],
 "src": "Three Red Moons",
 "suits": "Wagon Master"
+},
+{
+"id": "searing-restoration",
+"name": "Searing Restoration",
+"text": "They told you there was no way that explosions could heal people, but they were fools… Fools who didn't understand your brilliance! You create a minor explosion from your innovation, altering the combustion to cauterize wounds using vaporized medicinal herbs. You or a living creature adjacent to you regains 1d10 Hit Points. In addition, the creature you heal can attempt an immediate flat check to recover from a single source of persistent bleed damage, with the DC reduction from appropriate assistance.\nAt 3rd level, and every 2 levels thereafter, increase the healing by 1d10.\n**Special** If your innovation is a minion, it can take this action rather than you, though because it's not a living creature, it can't use the ability on itself.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"traits": [
+"fire",
+"healing",
+"inventor",
+"manipulate",
+"unstable"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
 },
 {
 "id": "second-wind",
@@ -5681,6 +5999,28 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "telescoping-handle",
+"name": "Telescoping Handle",
+"text": "You activate hidden levers and cranks in your innovation, making it swiftly extend outward like a battering ram. Make a melee Strike with your weapon innovation; your reach for that Strike is 30 feet.",
+"src": "Lost Omens Tian Xia Character Guide",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"prereq": [
+"weapon innovation"
+],
+"traits": [
+"inventor",
+"manipulate",
+"unstable"
+],
+"kind": "class",
+"cls": [
+"inventor"
+],
+"official": "Wukong Extension"
 },
 {
 "id": "terrifying-resistance",
@@ -6035,6 +6375,25 @@
 "kind": "general"
 },
 {
+"id": "advanced-construct-companion",
+"name": "Advanced Construct Companion",
+"text": "You've upgraded your construct companion's power and decision-making ability. It becomes an advanced construct companion. During an encounter, even if you don't use the Command a Construct action, your construct companion can still use 1 action on your turn that round to Stride or Strike.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"construct companion"
+],
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "alchemical-shot",
 "name": "Alchemical Shot",
 "text": "**Requirements** You have an alchemical bomb worn or in one hand, and are wielding a firearm or crossbow.\nYou've practiced a technique for mixing alchemical bombs with your loaded shot. You Interact to retrieve the bomb (if it's not already in your hand) and pour its contents onto your ammunition, consuming the bomb, then resume your grip on the required weapon. Next, Strike with your firearm. The Strike deals damage of the same type as the bomb (for instance, fire damage for alchemist's fire), and it deals an additional 1d6 persistent damage of the same type as the bomb. If the Strike is a failure, you take 1d6 damage of the same type as the bomb you used, and the firearm misfires.\nThe persistent damage increases to 2d6 if the bomb is 11th level or higher, or 3d6 if it's 17th level or higher.",
@@ -6190,6 +6549,26 @@
 ]
 },
 {
+"id": "both-at-once",
+"name": "Both at Once",
+"text": "**Requirements** Your construct innovation is adjacent to you.\nYou and your construct have practiced launching each other through the air. You Command your construct companion to fight alongside you, after which you both Leap in the same direction, making an unarmed Strike at the start or end of the Leap; this uses your companion's actions for the turn. If the Strikes both hit the same creature, combine their damage for the purposes of resistances and weaknesses.\n**Unstable Function** You spin farther and higher, though the extreme movement risks discombobulating your innovation. Add the unstable trait to Both at Once. Increase the distance of your Leaps by 10 feet if horizontal or 5 feet if vertical.",
+"src": "Lost Omens Tian Xia Character Guide",
+"lic": "ORC",
+"level": 4,
+"act": "2",
+"prereq": [
+"construct innovation"
+],
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
+],
+"official": "Duo Dragon Kick"
+},
+{
 "id": "braced-strike",
 "name": "Braced Strike",
 "text": "**Requirements** You are wielding a shield in two hands.\nYour follow-up blow leaves you an opening to set your shield. Make a Strike with the wielded shield. If the Strike hits and deals damage, you also Raise your Shield.",
@@ -6342,6 +6721,26 @@
 "suits": "Gang Boss"
 },
 {
+"id": "diving-armor",
+"name": "Diving Armor",
+"text": "You've modified your armor with fins, rotors, and other devices to make it easy for you to move through the water, plus mechanical gills that can help you extract breathable air from water. While wearing your armor innovation, you can breathe underwater and gain a swim Speed equal to your land Speed.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"armor innovation"
+],
+"traits": [
+"inventor",
+"modification"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "dont-you-die",
 "name": "Don’t You Die",
 "level": 4,
@@ -6353,6 +6752,19 @@
 ],
 "src": "Three Red Moons",
 "suits": "Gentle Giant"
+},
+{
+"id": "double-charge",
+"name": "Double Charge",
+"level": 4,
+"act": "Free, once per turn",
+"text": "Before you Strike with a gun, overload the round. The Strike deals 1d6 extra damage, and the gun jams on a natural 5 or lower.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Gunsmith"
 },
 {
 "id": "double-shot",
@@ -6386,6 +6798,27 @@
 "kind": "class",
 "cls": [
 "rogue"
+]
+},
+{
+"id": "dual-form-weapon",
+"name": "Dual-Form Weapon",
+"text": "Your innovation has replaceable interlocking pieces that you can use to transform it into another type of weapon. When you select this feat, choose a level 0 weapon. It must be either a common weapon or another to which you have access. This weapon becomes your innovation's second configuration.\nSelect a new set of weapon modifications for this new configuration. You can spend two Interact actions to switch your weapon innovation between the two configurations. These actions don't need to be taken consecutively, but if you've provided the first and not the second, the weapon is non-functional as it is stranded between states. Your weapon's Bulk is always the greater Bulk of the two configurations, regardless of which configuration it's in—if one weapon is smaller than the other, you still need to keep any weapon parts on hand. Any runes on your weapon innovation affect the second weapon configuration as long as it would normally qualify for them.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"expert overdrive",
+"weapon innovation"
+],
+"traits": [
+"inventor",
+"modification"
+],
+"kind": "class",
+"cls": [
+"inventor"
 ]
 },
 {
@@ -6463,6 +6896,25 @@
 ],
 "src": "Three Red Moons",
 "suits": "Reporter"
+},
+{
+"id": "gadget-specialist",
+"name": "Gadget Specialist",
+"text": "Rather than just using your gadgets for various boosts and tweaks, you also craft a few specific temporary consumable gadgets each day. You gain the formulas for three common or uncommon gadgets. Each day during your daily preparations, you can create two temporary gadgets from your formula book. Gadgets prepared in this way don't cost you any resources to Craft and don't have any sale value. They are temporary items and fall apart the next time you make your daily preparations if you haven't already used them.\nIf you're a master in Crafting, you can create three gadgets per day, and you gain three additional common or uncommon gadget formulas. If you're legendary in Crafting, you can create four gadgets per day, and you gain another additional three common or uncommon gadget formulas, for a total of nine.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"expert in Crafting"
+],
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
 },
 {
 "id": "get-him-out",
@@ -6601,6 +7053,22 @@
 "suits": "Brawler"
 },
 {
+"id": "in-the-way",
+"name": "In the Way",
+"level": 4,
+"act": "Reaction",
+"text": "When an attack from Dead to Rights is about to hit someone next to your construct, the construct takes it instead.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Clockmaker",
+"prereq": [
+"construct companion"
+]
+},
+{
 "id": "instant-backup",
 "name": "Instant Backup",
 "text": "**Trigger** Your attack with a firearm misfires.\nEven as your firearm misfires, you quickly draw a backup. Release the misfired weapon and Interact to draw a different weapon that requires the same number of hands or fewer.",
@@ -6710,6 +7178,25 @@
 "kind": "class",
 "cls": [
 "investigator"
+]
+},
+{
+"id": "megaton-strike",
+"name": "Megaton Strike",
+"text": "You activate gears, explosives, and other hidden mechanisms in your innovation to make a powerful attack. You make a Strike, dealing an extra die of weapon damage. If you're at least 10th level, increase this to two extra dice, and if you're at least 18th level, increase it to three extra dice. The type of Strike you can make depends on your innovation.\n• **Armor** You Strike with a melee unarmed attack or a melee weapon. To use a melee weapon for this, you must have prepared it in advance with special contraptions when you make your daily preparations.\n• **Construct** Your minion innovation Strikes.\n• **Weapon** You Strike with your weapon innovation.\n**Unstable Function** You put even more force into the Strike, though you risk stress fractures to your innovation. Add the unstable trait to Megaton Strike. The Strike deals another extra damage die, for a total of two extra dice at 4th level, three at 10th level, and four at 18th level.\n**Special** If your innovation is a minion, it can take this action rather than you.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 4,
+"act": "2",
+"prereq": [
+"armor, construct, or weapon innovation"
+],
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
 ]
 },
 {
@@ -7150,6 +7637,22 @@
 "cls": [
 "ranger",
 "rogue"
+]
+},
+{
+"id": "sealed-up",
+"name": "Sealed Up",
+"level": 4,
+"act": "1",
+"text": "Close the suit. For ten minutes, gas, smoke and water can’t reach you, and you have air to breathe.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Steamfitter",
+"prereq": [
+"armor innovation"
 ]
 },
 {
@@ -8395,6 +8898,27 @@
 ]
 },
 {
+"id": "clockwork-celerity",
+"name": "Clockwork Celerity",
+"text": "**Trigger** Your turn begins.\nYou can use unstable clockwork devices in your innovation to push your invention to act more quickly. You are Quickened for this turn. How you can use the extra action depends on your innovation.\n• **Armor** You can use the extra action to Step, Stride, or use another movement action granted by your innovation (such as Swim if you have the Diving Armor feat).\n• **Construct** You can use the extra action to Command your construct innovation (or to provide 1 of the actions if you spend 2 actions to Command your construct).\n• **Weapon** You can use the extra action to Strike with your innovation or Reload your innovation.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 6,
+"act": "Free",
+"prereq": [
+"armor, construct, or weapon innovation"
+],
+"traits": [
+"inventor",
+"manipulate",
+"unstable"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "concentrate-fire",
 "name": "Concentrate Fire",
 "level": 6,
@@ -8424,6 +8948,25 @@
 "kind": "class",
 "cls": [
 "investigator"
+]
+},
+{
+"id": "construct-shell",
+"name": "Construct Shell",
+"text": "You've adjusted your construct innovation so that when you ride it, special plates, hollows, or similar form partial barriers around you to add additional protection. You have lesser cover from all attacks when mounted on your construct innovation, not just from attacks where the construct would be in the way.\nAdditionally, if your construct uses an emanation while you're riding on it, such as Explode, you can choose not to be affected by the emanation.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"prereq": [
+"construct innovation"
+],
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
 ]
 },
 {
@@ -8745,6 +9288,22 @@
 ]
 },
 {
+"id": "loader",
+"name": "Loader",
+"level": 6,
+"act": "Passive",
+"text": "Once per turn, your construct can use one of its actions to reload or unjam a gun held by you or an ally next to it.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Clockmaker",
+"prereq": [
+"construct companion"
+]
+},
+{
 "id": "mature-animal-companion",
 "name": "Mature Animal Companion",
 "text": "Your animal companion becomes a mature animal companion and gains additional capabilities.\nYour animal companion has greater independence.During an encounter, even if you don't use the Command an Animal action, your animal companion can still use 1 action that round on your turn to Strike or Stride (or Burrow, Climb, Fly, or Swim if it has that Speed). It can do this at any point during your turn, as long as you aren't currently taking an action. If it does, that's all the actions it gets that round—you can't Command it later.",
@@ -8761,6 +9320,24 @@
 "kind": "class",
 "cls": [
 "ranger"
+]
+},
+{
+"id": "megavolt",
+"name": "Megavolt",
+"text": "You bleed off some electric power from your innovation in the shape of a damaging bolt. Creatures in a 20-foot line from your innovation take 3d4 electricity damage, with a basic Reflex save against your class DC. The electricity damage increases by 1d4 at 8th level and every 2 levels thereafter.\n**Unstable Function** You overload and supercharge the voltage even higher. Add the unstable trait to Megavolt. The area increases to a 60-foot line and the damage increases from d4s to d12s. If you have the breakthrough innovation class feature, you can choose a 60-foot or 90-foot line when you use an unstable Megavolt.\n**Special** If your innovation is a minion, it can take this action rather than you.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 6,
+"act": "2",
+"traits": [
+"electricity",
+"inventor",
+"manipulate"
+],
+"kind": "class",
+"cls": [
+"inventor"
 ]
 },
 {
@@ -8832,6 +9409,19 @@
 "cls": [
 "barbarian"
 ]
+},
+{
+"id": "not-your-gun",
+"name": "Not Your Gun",
+"level": 6,
+"act": "1 minute",
+"text": "Rig a gun so that it backfires. The next person to fire it takes its damage themselves, and it jams.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Gunsmith"
 },
 {
 "id": "one-good-shot",
@@ -9071,6 +9661,26 @@
 "cls": [
 "fighter"
 ]
+},
+{
+"id": "river-mine",
+"name": "River Mine",
+"text": "You've rigged your armor innovation with a gizmo that can safely synthesize two sea mines a day, holding them in a protected compartment. You must be submerged in water to use this action, and the mines only detonate if they're underwater.\nYou off-load a mine onto an unoccupied square within your reach. The mine is primed to explode when a Small or larger creature moves into its square, or when you Interact to Activate your gizmo's remote detonation button, which explodes a single mine up to 50 feet away. As a 1-minute activity, you can hide a mine. Creatures can detect a hidden mine as they would any trap or hazard, using your Craft DC as the Stealth DC. If you don't Conceal the mine, its position is obvious.\nAny creature in a 5-foot emanation around the mine when it detonates takes 3d4 bludgeoning and 1d4 piercing damage, with a basic Reflex save against your class DC. The bludgeoning damage of your mines increases by 1d4 at 8th level and every 2 levels thereafter. Any mines that haven't detonated when you make your daily preparations become inert and harmless.\n**Unstable Function** You push the safety limits of your gizmo, forcing it to synthesize and launch additional sea mines, exceeding the daily limit. Add the unstable trait to River Mine. You create up to 3 additional sea mines that you can immediately deploy in different unoccupied spaces up to 30 feet away.",
+"src": "Lost Omens Tian Xia Character Guide",
+"lic": "ORC",
+"level": 6,
+"act": "2",
+"prereq": [
+"Diving Armor"
+],
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
+],
+"official": "Xidao Sea Mine Drop"
 },
 {
 "id": "scatter-blast",
@@ -9405,6 +10015,22 @@
 ]
 },
 {
+"id": "through-the-door",
+"name": "Through the Door",
+"level": 6,
+"act": "2",
+"text": "Stride in a straight line, through any door or thin wall in the way. Each enemy you pass must succeed at a Reflex save against your class DC or fall prone.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Steamfitter",
+"prereq": [
+"armor innovation"
+]
+},
+{
 "id": "through-the-spine",
 "name": "Through the Spine",
 "level": 6,
@@ -9485,6 +10111,22 @@
 "kind": "class",
 "cls": [
 "rogue"
+]
+},
+{
+"id": "visual-fidelity",
+"name": "Visual Fidelity",
+"text": "You've found a way to use a hodgepodge combination of devices to enhance your visual abilities in every situation. You gain darkvision and low-light vision, and you can see Invisible creatures and objects as translucent shapes, though these shapes are indistinct enough to be Concealed to you.\nIf an effect would give you the Blinded condition, the effect must attempt a counteract check against your class DC, with your counteract rank equaling half your level, rounded up. On a failed counteract check, you aren't blinded-your various devices are able to compensate.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
 ]
 },
 {
@@ -10218,6 +10860,19 @@
 ]
 },
 {
+"id": "bursting-shell",
+"name": "Bursting Shell",
+"level": 8,
+"act": "1, once per fight",
+"text": "The next round you fire this turn explodes if it hits. The target and everyone within 5 feet of it also take 3d6 fire damage, with a basic Reflex save against your class DC.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Gunsmith"
+},
+{
 "id": "cant-you-see",
 "name": "Can't You See?",
 "text": "The eye rebels, the mind recoils—no matter how much those who can see you try to explain what's there, their friends' gazes just skitter over you, like a bird afraid to land. A character who attempts to Point Out your location must attempt a DC 14 Flat check. If they fail, their allies misunderstand them and aren't sure where you are. On a critical failure, their allies think they pointed you out in a different location entirely, chosen by the GM. Similarly, when a creature critically fails to Seek you while you're Hidden to or Undetected by it, it thinks you're in a different location chosen by the GM. In either case, you appear to be hidden to a creature that thinks you're in a different location, though you're actually undetected by it for targeting and further uses of the Seek action.",
@@ -10540,6 +11195,25 @@
 ]
 },
 {
+"id": "gigaton-strike",
+"name": "Gigaton Strike",
+"text": "When you use a full-power Megaton Strike, you can knock your foe back. When you succeed at your Strike while using an unstable Megaton Strike, your target must attempt a Fortitude save against your class DC.\n**Critical Success** The creature is unaffected.\n**Success** The creature is pushed back 5 feet.\n**Failure** The creature is pushed back 10 feet.\n**Critical Failure** The creature is pushed back 20 feet.\n**Special** If your innovation is a minion, this benefit applies on its unstable Megaton Strikes.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"Megaton Strike"
+],
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "gnaw-free",
 "name": "Gnaw Free",
 "level": 8,
@@ -10670,6 +11344,25 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "incredible-construct-companion",
+"name": "Incredible Construct Companion",
+"text": "Thanks to your continual tinkering, your construct companion has advanced to an astounding new stage of engineering, enhancing all its attributes. Your construct companion becomes an incredible construct companion.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"Advanced Construct Companion"
+],
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
 ]
 },
 {
@@ -10836,6 +11529,26 @@
 "suits": "War Spy"
 },
 {
+"id": "manifold-modifications",
+"name": "Manifold Modifications",
+"text": "You've modified your innovation using clever workarounds, so you can include another initial modification without compromising its structure. Your innovation gains an additional initial modification from the list for innovations of its type.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"initial modification"
+],
+"traits": [
+"inventor",
+"modification"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "mobile-shot-stance",
 "name": "Mobile Shot Stance",
 "text": "Your shots become nimble and deadly. While you're in this stance, your ranged Strikes don't trigger Reactive Strike or other reactions that are triggered by a ranged attack.\n**Special** If you have Reactive Strike, you can use it with a loaded ranged weapon you're wielding. The triggering creature must be within 5 feet of you for you to do so.",
@@ -10983,6 +11696,26 @@
 ],
 "src": "Three Red Moons",
 "suits": "Gang Boss"
+},
+{
+"id": "overdrive-ally",
+"name": "Overdrive Ally",
+"text": "**Requirements** You are currently in overdrive.\nYou quickly fling some of your powered-up mechanisms to an ally, sharing your benefits with them briefly. Choose an ally within 30 feet. Until the end of their next turn, that ally's Strikes deal additional damage equal to half your Intelligence modifier, or your full Intelligence modifier if you were in critical overdrive. The ally doesn't gain the increased damage from expert, master, or legendary overdrive.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 8,
+"act": "1",
+"prereq": [
+"Overdrive"
+],
+"traits": [
+"inventor",
+"manipulate"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
 },
 {
 "id": "positioning-assault",
@@ -11147,6 +11880,22 @@
 "official": "Ricochet Stance"
 },
 {
+"id": "scald",
+"name": "Scald",
+"level": 8,
+"act": "Reaction, once per fight",
+"text": "When an adjacent enemy hits you, open a valve. It takes 4d6 fire damage, with a basic Reflex save against your class DC. If it fails, it’s also pushed back 10 feet.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Steamfitter",
+"prereq": [
+"armor innovation"
+]
+},
+{
 "id": "share-rage",
 "name": "Share Rage",
 "text": "**Requirements** You haven't used this ability since you last Raged.\nYou stoke an ally's fury. While you are raging, one willing creature within 30 feet gains the effects of the Rage action, except it can still use concentrate actions. It doesn't get any added benefits from your instinct, feats, or the like.",
@@ -11246,6 +11995,28 @@
 ],
 "src": "Three Red Moons",
 "suits": "Card Sharp"
+},
+{
+"id": "steam-whistle",
+"name": "Steam Whistle",
+"text": "Your innovation has a steam whistle loud enough to hurt. All creatures in a 20-foot line from your innovation take 2d8 sonic damage with a basic Fortitude save against your class DC. Creatures that fail this save become Off-Guard for 1 round. The damage from this effect increases by 1d8 at 10th level and every 2 levels thereafter.\n**Unstable Function** You open the valve all the way. Add the unstable trait to Steam Whistle. The range of the whistle increases to a 60-foot line. Creatures that succeed (but not critically succeed) at their save also become off-guard for 1 round. On a critical failure when attempting the flat check for this unstable action, you take sonic damage equal to your level instead of fire damage.\n**Special** If your innovation is a minion, it can take this action rather than you.",
+"src": "Lost Omens Tian Xia Character Guide",
+"lic": "ORC",
+"level": 8,
+"act": "2",
+"prereq": [
+"armor, construct, or weapon innovation"
+],
+"traits": [
+"auditory",
+"inventor",
+"sonic"
+],
+"kind": "class",
+"cls": [
+"inventor"
+],
+"official": "Guardian Lion Roar"
 },
 {
 "id": "still-walking",
@@ -11413,6 +12184,25 @@
 "suits": "Sniper"
 },
 {
+"id": "ubiquitous-gadgets",
+"name": "Ubiquitous Gadgets",
+"text": "They thought you had used up all your devices, but they thought wrong! You have a few more gadgets up your sleeve than others expect. Increase the number of temporary gadgets you can create each day by 2.\n**Special** You can select this feat a second time if you are 14th level or higher.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"Gadget Specialist"
+],
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "unrivaled-analysis",
 "name": "Unrivaled Analysis",
 "text": "Your experience allows you to derive even more information about your opponents from a mere glance. When you use Rapid Assessment, you can attempt up to four checks to Recall Knowledge about creatures you are observing.",
@@ -11474,6 +12264,22 @@
 "kind": "class",
 "cls": [
 "investigator"
+]
+},
+{
+"id": "wind-it-again",
+"name": "Wind It Again",
+"level": 8,
+"act": "Reaction, once per day",
+"text": "When your construct is destroyed, it stands back up with half its Hit Points.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Clockmaker",
+"prereq": [
+"construct companion"
 ]
 },
 {
@@ -12187,6 +12993,19 @@
 ]
 },
 {
+"id": "built-for-one-job",
+"name": "Built for One Job",
+"level": 10,
+"act": "1 day",
+"text": "Choose a kind of creature you’ve examined, dead or alive. Your weapon innovation ignores its resistances until you choose another.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Gunsmith"
+},
+{
 "id": "called-shot",
 "name": "Called Shot",
 "text": "You target a specific area of your foe's anatomy to debilitating effect. Declare a part of your foe's anatomy to target and make a ranged weapon Strike. If you hit and deal damage, the target takes one of the following effects, based on the body part you targeted. The GM should use the stated effects as a guideline when attacking creatures with stranger anatomy-for instance, applying the \"arms\" effect to a creature's tentacles if those are what the creature uses to attack.\n• **Arms** The target is Enfeebled 2 until the end of your next turn. On a critical hit, it's also Enfeebled 1 for 1 minute.\n• **Head** The target is Stupefied 2 until the end of your next turn. On a critical hit, it's also Stupefied 1 for 1 minute.\n• **Legs** The target takes a –10-foot status penalty to its Speeds until the end of your next turn. On a critical hit, it also takes a –5-foot penalty to its Speeds for 1 minute.\n• **Wings** If the target is flying using its wings, it immediately falls 20 feet, or 40 feet on a critical hit. The fall is gradual enough that if the target hits the ground, it takes no damage from the fall.",
@@ -12467,6 +13286,26 @@
 ]
 },
 {
+"id": "distracting-explosion",
+"name": "Distracting Explosion",
+"text": "**Trigger** A creature within your reach uses a concentrate action.\nYour enemies think they can concentrate on something else while you're nearby? Oh, you'll give them a distraction, all right! Make a melee Strike against the triggering creature with a weapon or unarmed attack that is benefiting from your offensive boost. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike.\n**Unstable Function** You pull out all the stops to create an explosive distraction. Add the unstable trait to Distracting Explosion. If the attack hits, you disrupt the triggering concentrate action.\n**Special** If your innovation is a minion, it can take this reaction instead of you, even though minions can't normally take reactions or act when it's not their turn. It uses your reaction for the turn to do so.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 10,
+"act": "Reaction",
+"prereq": [
+"offensive boost"
+],
+"traits": [
+"inventor",
+"manipulate"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "drilled-reflexes",
 "name": "Drilled Reflexes",
 "text": "You leave a lasting impression on your squadmates that makes them particularly adept at following your commands. When you use your Drilled Reactions ability, you can give an extra reaction to up to two allies instead of only one.",
@@ -12510,6 +13349,26 @@
 "kind": "class",
 "cls": [
 "ranger"
+]
+},
+{
+"id": "electrify-armor",
+"name": "Electrify Armor",
+"text": "**Requirements** You are wearing your armor innovation.\nYou electrify your armor to punish foes who dare to attack you. For 1 round, any creature that touches you, or that hits you with a melee unarmed attack or a non-reach melee weapon attack, takes 1d4 electricity damage. The effect ends if you cease wearing your armor innovation.\nIf you have the revolutionary innovation class feature, the damage increases to 2d4.\n**Unstable Function** You create an unstable chain reaction, sending countless sparks dancing across your armor. Add the unstable trait to Electrify Armor. The effects last for 1 minute instead of 1 round, and the damage dice increase from d4s to d12s.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 10,
+"act": "1",
+"prereq": [
+"armor innovation"
+],
+"traits": [
+"inventor",
+"manipulate"
+],
+"kind": "class",
+"cls": [
+"inventor"
 ]
 },
 {
@@ -12645,6 +13504,26 @@
 "suits": "Huntsman"
 },
 {
+"id": "helpful-tinkering",
+"name": "Helpful Tinkering",
+"text": "**Frequency** once per 10 minutes\nYou don't just tinker with your own innovation, you fiddle with your allies' weapons as well (for their benefit, of course). Choose an ally in your reach and one of their weapons. Attempt a Crafting check against a high DC for your level.\n**Success** For 1 minute, the chosen ally's Strikes with the chosen weapon gain the same offensive boost your innovation has.\n**Critical Failure** Your ally takes damage of the type and amount that your offensive boost normally deals on a successful Strike.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 10,
+"act": "1",
+"prereq": [
+"offensive boost"
+],
+"traits": [
+"inventor",
+"manipulate"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
+},
+{
 "id": "impressive-landing",
 "name": "Impressive Landing",
 "text": "**Trigger** You fall at least 10 feet and land on a solid surface.\nYou slam into the ground, shattering it around you. Treat the fall as 10 feet shorter. You land on your feet. The ground in a 5-foot area becomes difficult terrain. Any creature in the emanation when you land takes 5 bludgeoning damage as the debris hits it and is Off-Guard until the start of its next turn.",
@@ -12751,6 +13630,25 @@
 ],
 "src": "Three Red Moons",
 "suits": "Haunted"
+},
+{
+"id": "lock-on",
+"name": "Lock On",
+"text": "Aha! You lock on to your enemy's weak point to assist your construct companion in destroying it. When you Lock On, designate an enemy you can see. If your next action is to Command your construct, the construct gains a +2 circumstance bonus to attack rolls against the designated enemy until the end of the turn. If you use 2 actions for the Command, the bonus is instead a +3 circumstance bonus, or a +4 circumstance bonus if you're legendary in Crafting.",
+"src": "Guns & Gears",
+"lic": "ORC",
+"level": 10,
+"act": "1",
+"prereq": [
+"construct innovation"
+],
+"traits": [
+"inventor"
+],
+"kind": "class",
+"cls": [
+"inventor"
+]
 },
 {
 "id": "master-monster-hunter",
@@ -13032,6 +13930,29 @@
 "suits": "War Spy"
 },
 {
+"id": "shut-the-plates",
+"name": "Shut the Plates",
+"text": "**Trigger** You would take damage.\nYour armor has a retractable shell covered in spikes. The shell unfolds across your body, giving you a +4 circumstance bonus to AC and resistance 2 to bludgeoning, piercing, and slashing damage until the end of your next turn. Spiked chains propelled by small bursts of black powder also erupt from the shell, dealing 3d4 piercing,2 persistent fire damage (basic Reflex save against your class DC) to all creatures in a 5-foot emanation.",
+"src": "Lost Omens Tian Xia Character Guide",
+"lic": "ORC",
+"level": 10,
+"act": "Reaction",
+"prereq": [
+"armor innovation"
+],
+"traits": [
+"fire",
+"inventor",
+"modification",
+"unstable"
+],
+"kind": "class",
+"cls": [
+"inventor"
+],
+"official": "Geobukseon Retaliation"
+},
+{
 "id": "silencing-strike",
 "name": "Silencing Strike",
 "text": "A quick strike to the face or mouth silences your opponent. Make a melee Strike against an enemy. If it hits, the enemy must succeed at a Fortitude save against your class DC.\n**Success** The target is unaffected.\n**Failure** The target is dazed and can barely vocalize. It's Stunned 1 and its speech is raspy and hard to understand. It must succeed at a DC 11 Flat check to use linguistic actions or Cast a Spell, unless the spell has the subtle trait.\n**Critical Failure** As failure, but the creature is Stunned 3 instead of stunned 1.",
@@ -13118,6 +14039,22 @@
 ],
 "src": "Three Red Moons",
 "suits": "Soldier"
+},
+{
+"id": "still-standing",
+"name": "Still Standing",
+"level": 10,
+"act": "Passive",
+"text": "If you go down in your suit, it stays up. On each of your turns while you’re down, it can Stride once and Strike once, using your numbers.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Steamfitter",
+"prereq": [
+"armor innovation"
+]
 },
 {
 "id": "suspect-of-opportunity",
@@ -13329,6 +14266,22 @@
 "kind": "class",
 "cls": [
 "gunslinger"
+]
+},
+{
+"id": "two-of-them",
+"name": "Two of Them",
+"level": 10,
+"act": "Passive",
+"text": "You build a second construct, which stays a prototype companion. When you Command one, the other can take one action too.",
+"kind": "class",
+"cls": [
+"inventor"
+],
+"src": "Three Red Moons",
+"suits": "Clockmaker",
+"prereq": [
+"construct companion"
 ]
 },
 {

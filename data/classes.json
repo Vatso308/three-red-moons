@@ -2790,5 +2790,682 @@
    }
   ],
   "builds": []
+ },
+ {
+  "id": "inventor",
+  "name": "Inventor",
+  "hp": 8,
+  "key": [
+   "int"
+  ],
+  "train": 3,
+  "skills": [
+   "crafting"
+  ],
+  "skillUps": {
+   "crafting": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ]
+  },
+  "overdrive": true,
+  "best": "Building one thing nobody else has, and pushing it past what’s safe.",
+  "fears": "The moment it breaks.",
+  "saves": {
+   "fortitude": [
+    [
+     1,
+     2
+    ]
+   ],
+   "reflex": [
+    [
+     1,
+     1
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "will": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "perception": [
+   [
+    1,
+    1
+   ]
+  ],
+  "dc": [
+   [
+    1,
+    1
+   ],
+   [
+    9,
+    2
+   ]
+  ],
+  "armor": {
+   "unarmored": 1,
+   "light": 1,
+   "medium": 1,
+   "heavy": 0
+  },
+  "weapons": {
+   "firearm": {
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "other": {
+    "unarmed": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "features": [
+   {
+    "level": 1,
+    "name": "Overdrive",
+    "text": "**Frequency** once per round\nAttempt a Crafting check, DC 15, or DC 20 from 7th level.\n**Critical Success** Your Strikes deal extra damage equal to your Intelligence modifier for 1 minute. Then you can’t use Overdrive for 1 minute.\n**Success** As critical success, but the extra damage is half your Intelligence modifier.\n**Failure** Your Strikes deal 1 extra fire damage for 1 minute.\n**Critical Failure** You take fire damage equal to half your level, rounded up, and can’t use Overdrive for 1d4 rounds.",
+    "act": "1"
+   },
+   {
+    "level": 1,
+    "name": "Explode",
+    "text": "**Unstable** Your innovation blows up without breaking. Every creature in a 5-foot emanation around it takes fire damage, with a basic Reflex save against your class DC. You take none. The damage is 2d6, plus 1d6 for each level from 3rd. From 7th level, the emanation can be 10 feet.",
+    "act": "2"
+   },
+   {
+    "level": 1,
+    "name": "Unstable actions",
+    "text": "After an unstable action, attempt a DC 15 flat check. If you fail, you can’t use unstable actions until you spend 10 minutes retuning your innovation. On a critical failure, you also take fire damage equal to your level."
+   },
+   {
+    "level": 1,
+    "name": "Peerless inventor",
+    "text": "You gain the Inventor skill feat."
+   },
+   {
+    "level": 1,
+    "name": "Shield Block",
+    "text": "**Trigger** While you have your shield raised, you would take physical damage (bludgeoning, piercing, or slashing) from an attack.\nYou snap your shield in place to ward off a blow. Your shield prevents you from taking an amount of damage up to the shield's Hardness. You and the shield each take any remaining damage, possibly breaking or destroying the shield.\nIf the block stops all the damage, you don’t take the Wound.",
+    "act": "Reaction"
+   },
+   {
+    "level": 3,
+    "name": "Expert overdrive",
+    "text": "You are an expert in Crafting. When your Overdrive succeeds, it deals 1 more damage."
+   },
+   {
+    "level": 3,
+    "name": "Reconfigure",
+    "text": "Spend a day tinkering and attempt a Crafting check with a hard DC for your level. If you succeed, you can swap one of your innovation’s modifications for another of the same kind."
+   },
+   {
+    "level": 5,
+    "name": "Weapon expertise",
+    "text": "You are an expert with simple and martial weapons, guns included, and with unarmed attacks."
+   },
+   {
+    "level": 7,
+    "name": "Master overdrive",
+    "text": "You are a master in Crafting. When your Overdrive succeeds, it deals 2 more damage instead of 1."
+   },
+   {
+    "level": 7,
+    "name": "Reflex expertise",
+    "text": "You are an expert in Reflex saves."
+   },
+   {
+    "level": 7,
+    "name": "Weapon specialization",
+    "text": "You deal 2 extra damage with weapons you are an expert with, or 3 if you are a master."
+   },
+   {
+    "level": 9,
+    "name": "Inventive expertise",
+    "text": "You are an expert in your inventor class DC."
+   }
+  ],
+  "wayName": "Inventor Subclass",
+  "wayText": "Your subclass is the one invention that matters. You choose how it’s modified at 1st and 7th level, and what else it does to people at 9th.",
+  "ways": [
+   {
+    "id": "gunsmith",
+    "name": "Gunsmith",
+    "official": "Weapon innovation",
+    "text": "The one who has never left a gun the way they found it.",
+    "skill": [],
+    "feats": [
+     "inventor"
+    ],
+    "fx": {
+     "innovation": "weapon"
+    },
+    "mods": [
+     {
+      "id": "blunt-shot",
+      "name": "Blunt Shot",
+      "tier": 1,
+      "text": "It gains the concussive and ranged trip traits. Concussive doesn’t get a bullet past the undead’s resistance to piercing.",
+      "traits": [
+       "Concussive",
+       "Ranged trip"
+      ]
+     },
+     {
+      "id": "complex-simplicity",
+      "name": "Complex Simplicity",
+      "tier": 1,
+      "text": "For a simple gun. Its damage die goes up one size. It also gains two of these: versatile B, versatile P, versatile S or razing. Note which.",
+      "prof": "simple",
+      "dieUp": 1
+     },
+     {
+      "id": "hefty-composition",
+      "name": "Hefty Composition",
+      "tier": 1,
+      "text": "It gains the shove, razing and versatile B traits.",
+      "traits": [
+       "Shove",
+       "Razing",
+       "Versatile B"
+      ]
+     },
+     {
+      "id": "modular-head",
+      "name": "Modular Head",
+      "tier": 1,
+      "text": "It gains the modular trait, for bludgeoning, piercing and slashing. Each time you change it, you can make it nonlethal too. This doesn’t get a bullet past the undead’s resistance to piercing.",
+      "traits": [
+       "Modular"
+      ]
+     },
+     {
+      "id": "segmented-frame",
+      "name": "Segmented Frame",
+      "tier": 1,
+      "text": "It gains the modular trait, for bludgeoning, piercing and slashing. You can Interact to fold it up small, which makes it concealable.",
+      "traits": [
+       "Modular"
+      ]
+     },
+     {
+      "id": "advanced-rangefinder",
+      "name": "Advanced Rangefinder",
+      "tier": 7,
+      "text": "It gains the backstabber trait, and its range goes up by 20 feet.",
+      "traits": [
+       "Backstabber"
+      ],
+      "range": 20
+     },
+     {
+      "id": "integrated-gauntlet",
+      "name": "Integrated Gauntlet",
+      "tier": 7,
+      "text": "For a one-handed gun. It gains the free-hand trait.",
+      "hands": 1,
+      "traits": [
+       "Free-hand"
+      ]
+     },
+     {
+      "id": "manifold-alloy",
+      "name": "Manifold Alloy",
+      "tier": 7,
+      "text": "Your innovation counts as cold iron and silver."
+     },
+     {
+      "id": "rope-shot",
+      "name": "Rope Shot",
+      "tier": 7,
+      "text": "It can fire ropes and grapples. It gains the climbing and ranged trip traits.",
+      "traits": [
+       "Climbing",
+       "Ranged trip"
+      ]
+     },
+     {
+      "id": "chill",
+      "name": "Chill",
+      "tier": 9,
+      "text": "Strikes with your innovation deal 1d6 extra cold damage.",
+      "type": "cold"
+     },
+     {
+      "id": "ignition",
+      "name": "Ignition",
+      "tier": 9,
+      "text": "Strikes with your innovation deal 1d6 extra fire damage.",
+      "type": "fire"
+     },
+     {
+      "id": "jolt",
+      "name": "Jolt",
+      "tier": 9,
+      "text": "Strikes with your innovation deal 1d6 extra electricity damage.",
+      "type": "electricity"
+     },
+     {
+      "id": "momentum",
+      "name": "Momentum",
+      "tier": 9,
+      "text": "Strikes with your innovation deal 1d6 extra bludgeoning damage.",
+      "type": "bludgeoning"
+     },
+     {
+      "id": "saws",
+      "name": "Saws",
+      "tier": 9,
+      "text": "Strikes with your innovation deal 1d6 extra slashing damage.",
+      "type": "slashing"
+     },
+     {
+      "id": "spike",
+      "name": "Spike",
+      "tier": 9,
+      "text": "Strikes with your innovation deal 1d6 extra piercing damage.",
+      "type": "piercing"
+     },
+     {
+      "id": "vitriol",
+      "name": "Vitriol",
+      "tier": 9,
+      "text": "Strikes with your innovation deal 1d6 extra acid damage.",
+      "type": "acid"
+     }
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Weapon Innovation",
+      "text": "Your invention is a gun, any that isn’t exotic. You start with it. Nobody else is trained in it, and it takes gun mods as usual. Mark it in the gear list on your sheet.\nYour Overdrive can deal fire damage.",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 5,
+      "name": "Trusted mechanism",
+      "text": "You gain your innovation’s critical specialization effect."
+     }
+    ]
+   },
+   {
+    "id": "steamfitter",
+    "name": "Steamfitter",
+    "official": "Armor innovation",
+    "text": "The one inside the suit, watching the gauge.",
+    "skill": [],
+    "feats": [
+     "inventor"
+    ],
+    "fx": {
+     "innovation": "armor"
+    },
+    "mods": [
+     {
+      "id": "power-suit",
+      "name": "Power Suit",
+      "tier": 0,
+      "text": "AC +5, Dex cap +1, check penalty –2, Speed –5 feet, Strength +3.",
+      "gives": "armor:power-suit"
+     },
+     {
+      "id": "subterfuge-suit",
+      "name": "Subterfuge Suit",
+      "tier": 0,
+      "text": "AC +2, Dex cap +4, check penalty –1.",
+      "gives": "armor:subterfuge-suit"
+     },
+     {
+      "id": "muscular-exoskeleton",
+      "name": "Muscular Exoskeleton",
+      "tier": 1,
+      "text": "For a power suit. While you’re in Overdrive, you gain a +1 circumstance bonus to Athletics checks, or +2 if you’re a master in Crafting.",
+      "needs": "power-suit",
+      "skill": "athletics"
+     },
+     {
+      "id": "pressure-jacket",
+      "name": "Pressure Jacket",
+      "tier": 1,
+      "text": "Once per fight, when an enemy’s weapon would give you a Wound, the suit takes it instead. It can’t do this again until you’ve spent an hour repairing it.",
+      "src": "Three Red Moons"
+     },
+     {
+      "id": "speed-boosters",
+      "name": "Speed Boosters",
+      "tier": 1,
+      "text": "You gain a +5-foot status bonus to your Speed, or +10 feet while you’re in Overdrive.",
+      "speed": [
+       5,
+       10
+      ]
+     },
+     {
+      "id": "subtle-dampeners",
+      "name": "Subtle Dampeners",
+      "tier": 1,
+      "text": "For a subterfuge suit. While you’re in Overdrive, you gain a +1 circumstance bonus to Stealth checks, or +2 if you’re a master in Crafting.",
+      "needs": "subterfuge-suit",
+      "skill": "stealth"
+     },
+     {
+      "id": "antimagic-plating",
+      "name": "Antimagic Plating",
+      "tier": 7,
+      "text": "You gain a +1 circumstance bonus to AC and saving throws against spells."
+     },
+     {
+      "id": "camouflage-pigmentation",
+      "name": "Camouflage Pigmentation",
+      "tier": 7,
+      "text": "For a subterfuge suit. You can Hide without cover or concealment.",
+      "needs": "subterfuge-suit"
+     },
+     {
+      "id": "heavy-construction",
+      "name": "Heavy Construction",
+      "tier": 7,
+      "text": "For a power suit. It becomes heavy armor that you’re trained in, with a Speed penalty of –10 feet, or none if your Strength is +3 or higher. It gains the bulwark and entrench traits.",
+      "needs": "power-suit"
+     },
+     {
+      "id": "hyper-boosters",
+      "name": "Hyper Boosters",
+      "tier": 7,
+      "text": "Your Speed Boosters give +10 feet instead, or +20 feet while you’re in Overdrive.",
+      "needs": "speed-boosters",
+      "speed": [
+       5,
+       10
+      ]
+     },
+     {
+      "id": "chill",
+      "name": "Chill",
+      "tier": 9,
+      "text": "Your unarmed Strikes, and melee Strikes with one weapon you choose each morning, deal 1d6 extra cold damage.",
+      "type": "cold"
+     },
+     {
+      "id": "ignition",
+      "name": "Ignition",
+      "tier": 9,
+      "text": "Your unarmed Strikes, and melee Strikes with one weapon you choose each morning, deal 1d6 extra fire damage.",
+      "type": "fire"
+     },
+     {
+      "id": "jolt",
+      "name": "Jolt",
+      "tier": 9,
+      "text": "Your unarmed Strikes, and melee Strikes with one weapon you choose each morning, deal 1d6 extra electricity damage.",
+      "type": "electricity"
+     },
+     {
+      "id": "momentum",
+      "name": "Momentum",
+      "tier": 9,
+      "text": "Your unarmed Strikes, and melee Strikes with one weapon you choose each morning, deal 1d6 extra bludgeoning damage.",
+      "type": "bludgeoning"
+     },
+     {
+      "id": "saws",
+      "name": "Saws",
+      "tier": 9,
+      "text": "Your unarmed Strikes, and melee Strikes with one weapon you choose each morning, deal 1d6 extra slashing damage.",
+      "type": "slashing"
+     },
+     {
+      "id": "spike",
+      "name": "Spike",
+      "tier": 9,
+      "text": "Your unarmed Strikes, and melee Strikes with one weapon you choose each morning, deal 1d6 extra piercing damage.",
+      "type": "piercing"
+     },
+     {
+      "id": "vitriol",
+      "name": "Vitriol",
+      "tier": 9,
+      "text": "Your unarmed Strikes, and melee Strikes with one weapon you choose each morning, deal 1d6 extra acid damage.",
+      "type": "acid"
+     }
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Armor Innovation",
+      "text": "Your invention is a suit of medium armor. You start with it. Nobody else is trained in it, and it takes workmanship and fittings as usual.",
+      "src": "Three Red Moons"
+     }
+    ]
+   },
+   {
+    "id": "clockmaker",
+    "name": "Clockmaker",
+    "official": "Construct innovation",
+    "text": "The one who built something that walks.",
+    "skill": [],
+    "feats": [
+     "inventor"
+    ],
+    "fx": {
+     "innovation": "construct"
+    },
+    "mods": [
+     {
+      "id": "accelerated-mobility",
+      "name": "Accelerated Mobility",
+      "tier": 1,
+      "text": "Its Speed is 40 feet."
+     },
+     {
+      "id": "amphibious-construction",
+      "name": "Amphibious Construction",
+      "tier": 1,
+      "text": "It gains a swim Speed of 25 feet."
+     },
+     {
+      "id": "increased-size",
+      "name": "Increased Size",
+      "tier": 1,
+      "text": "It’s Large."
+     },
+     {
+      "id": "manual-dexterity",
+      "name": "Manual Dexterity",
+      "tier": 1,
+      "text": "It has hands. It can use two of them for manipulate actions, but not to hold weapons."
+     },
+     {
+      "id": "projectile-launcher",
+      "name": "Projectile Launcher",
+      "tier": 1,
+      "text": "It gains a ranged attack that deals 1d4 bludgeoning or piercing damage, with a range of 30 feet and the propulsive trait."
+     },
+     {
+      "id": "sensory-array",
+      "name": "Sensory Array",
+      "tier": 1,
+      "text": "It gains low-light vision and darkvision, and feels vibrations in the ground out to 30 feet."
+     },
+     {
+      "id": "wonder-gears",
+      "name": "Wonder Gears",
+      "tier": 1,
+      "text": "It’s trained in Intimidation, Stealth and Survival."
+     },
+     {
+      "id": "advanced-weaponry",
+      "name": "Advanced Weaponry",
+      "tier": 7,
+      "text": "One of its attacks gains an initial weapon modification, such as the trip or shove trait. Agree on it with your GM."
+     },
+     {
+      "id": "antimagic-construction",
+      "name": "Antimagic Construction",
+      "tier": 7,
+      "text": "It gains a +2 circumstance bonus to AC and saving throws against spells."
+     },
+     {
+      "id": "climbing-limbs",
+      "name": "Climbing Limbs",
+      "tier": 7,
+      "text": "It gains a climb Speed equal to half its Speed."
+     },
+     {
+      "id": "durable-construction",
+      "name": "Durable Construction",
+      "tier": 7,
+      "text": "It gains extra Hit Points equal to your level."
+     },
+     {
+      "id": "marvelous-gears",
+      "name": "Marvelous Gears",
+      "tier": 7,
+      "text": "It’s an expert in Intimidation, Stealth and Survival, or a master in any it was already an expert in.",
+      "needs": "wonder-gears"
+     },
+     {
+      "id": "turret-configuration",
+      "name": "Turret Configuration",
+      "tier": 7,
+      "text": "With one action, it folds into a turret, or back. As a turret it can’t move, but its projectile launcher deals 1d6 damage with a range of 60 feet.",
+      "needs": "projectile-launcher"
+     },
+     {
+      "id": "chill",
+      "name": "Chill",
+      "tier": 9,
+      "text": "Your construct’s Strikes deal 1d6 extra cold damage.",
+      "type": "cold"
+     },
+     {
+      "id": "ignition",
+      "name": "Ignition",
+      "tier": 9,
+      "text": "Your construct’s Strikes deal 1d6 extra fire damage.",
+      "type": "fire"
+     },
+     {
+      "id": "jolt",
+      "name": "Jolt",
+      "tier": 9,
+      "text": "Your construct’s Strikes deal 1d6 extra electricity damage.",
+      "type": "electricity"
+     },
+     {
+      "id": "momentum",
+      "name": "Momentum",
+      "tier": 9,
+      "text": "Your construct’s Strikes deal 1d6 extra bludgeoning damage.",
+      "type": "bludgeoning"
+     },
+     {
+      "id": "saws",
+      "name": "Saws",
+      "tier": 9,
+      "text": "Your construct’s Strikes deal 1d6 extra slashing damage.",
+      "type": "slashing"
+     },
+     {
+      "id": "spike",
+      "name": "Spike",
+      "tier": 9,
+      "text": "Your construct’s Strikes deal 1d6 extra piercing damage.",
+      "type": "piercing"
+     },
+     {
+      "id": "vitriol",
+      "name": "Vitriol",
+      "tier": 9,
+      "text": "Your construct’s Strikes deal 1d6 extra acid damage.",
+      "type": "acid"
+     }
+    ],
+    "features": [
+     {
+      "level": 1,
+      "name": "Construct Innovation",
+      "text": "Your invention walks. It takes two actions when you use one to Command it, or three when you use two. It shares your Overdrive, and the fire damage if that goes badly.\nIt has no Wound slots. An enemy’s critical hit deals double damage to it.",
+      "src": "Three Red Moons"
+     }
+    ]
+   }
+  ],
+  "builds": []
  }
 ]

@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "date": "2027-01-02",
  "changes": [
   {
@@ -118,6 +118,12 @@
    "version": 8,
    "date": "2027-01-02",
    "note": "The Rogue and the Investigator are in.",
+   "ids": []
+  },
+  {
+   "version": 9,
+   "date": "2027-01-02",
+   "note": "The Inventor is in.",
    "ids": []
   }
  ]

@@ -1,9 +1,9 @@
 // The gear editor, the sheet's Inventory tab.
-import * as E from './engine.js?v=1798846023';
-import { h, modal, closeModal, drawer, closeDrawer, sure } from './dom.js?v=1798846023';
-import { icon } from './icons.js?v=1798846023';
-import { pick, search, badge } from './pick.js?v=1798846023';
-import { note } from './marks.js?v=1798846023';
+import * as E from './engine.js?v=1798892898';
+import { h, modal, closeModal, drawer, closeDrawer, sure } from './dom.js?v=1798892898';
+import { icon } from './icons.js?v=1798892898';
+import { pick, search, badge } from './pick.js?v=1798892898';
+import { note } from './marks.js?v=1798892898';
 
 const TYPES = [['gun', 'Guns'], ['round', 'Ammunition'], ['melee', 'Melee weapons'], ['bow', 'Bows'], ['explosive', 'Explosives'], ['armor', 'Armor'], ['shield', 'Shields'], ['gear', 'Other gear']];
 const KIND = { handgun: 'Handgun', rifle: 'Rifle', shotgun: 'Shotgun', special: 'Special' };
@@ -30,13 +30,14 @@ let query = '';
 export function inventory(ctx, c, save) {
   const { R } = ctx, w = E.wallet(R, c), all = E.validate(R, c).filter((x) => x.step === 'gear'), issues = (it) => E.validate(R, c).filter((x) => x.at === 'item-' + it.uid);
   const take = (ref, b) => { const same = c.items.find((i) => i.ref === ref && !i.mods && !i.fit && !i.work && !i.found && i.price == null); if (same && ['round', 'explosive', 'gear'].includes(b.t)) same.qty++; else c.items.push({ uid: E.newId(), ref, qty: 1, ...(b.t === 'gun' ? { loaded: b.shots } : {}), ...((b.t === 'armor' && !c.items.some((i) => i.worn && (E.baseItem(R, i) || {}).t === 'armor')) || (b.t === 'shield' && !c.items.some((i) => i.worn && (E.baseItem(R, i) || {}).t === 'shield')) ? { worn: true } : {}) }); save(); };
-  const addItem = () => pick({ title: 'Add Item', what: 'Item', rows: [...R.item.entries()].map(([ref, b]) => ({ id: ref, b, name: b.name, text: [b.kind, b.group, ...(b.traits || [])].join(' '), tags: [b.ask ? badge('Ask GM', 'uncommon') : null, priceText(b.price)].filter(Boolean), detail: () => itemText(R, b) })), tabs: TYPES.map(([t, n]) => [n, (r) => r.b.t === t]), onPick: (ref, r) => take(ref, r.b) });
+  const addItem = () => pick({ title: 'Add Item', what: 'Item', rows: [...R.item.entries()].filter(([, b]) => !b.own || b.own === c.way).map(([ref, b]) => ({ id: ref, b, name: b.name, text: [b.kind, b.group, ...(b.traits || [])].join(' '), tags: [b.ask ? badge('Ask GM', 'uncommon') : null, priceText(b.price)].filter(Boolean), detail: () => itemText(R, b) })), tabs: TYPES.map(([t, n]) => [n, (r) => r.b.t === t]), onPick: (ref, r) => take(ref, r.b) });
   const addCustom = () => { const f = { name: '', gp: '', note: '' }; modal('Something else', () => [
     h('label', null, 'What is it?', h('input', { type: 'text', maxlength: 120, oninput: (e) => { f.name = e.target.value; } })), h('label', null, 'Price in dollars', h('input', { type: 'number', min: 0, step: '0.01', oninput: (e) => { f.gp = e.target.value; } })),
     h('label', null, 'What does it do?', h('textarea', { rows: 3, oninput: (e) => { f.note = e.target.value; } })), h('p', { class: 'small dim' }, 'Your GM sees a note about anything that isn’t in the rules.'),
     h('button', { type: 'button', class: 'btn', onclick: () => { if (!f.name.trim()) return; c.items.push({ uid: E.newId(), ref: '', name: f.name.trim(), qty: 1, price: Math.max(0, Math.round((+f.gp || 0) * 100)), ...(f.note ? { note: f.note } : {}) }); save(); closeModal(); } }, 'Add it')]); };
 
   const big = !!(((R.cls.get(c.cls) || {}).ways || []).find((w) => w.id === c.way) || { fx: {} }).fx?.big;
+  const made = (((R.cls.get(c.cls) || {}).ways || []).find((w) => w.id === c.way) || {}).fx?.innovation;
   const extras = (it) => {
     const b = E.baseItem(R, it); const armor = b && b.t === 'armor', gun = b && b.t === 'gun', weapon = b && ['gun', 'melee', 'bow'].includes(b.t), clothes = it.ref.startsWith('gear:clothing');
     const toggle = (key, id, s) => { const l = new Set(it[key] || []); l.has(id) ? l.delete(id) : l.add(id); it[key] = [...l]; if (!it[key].length) delete it[key]; s(); };
@@ -44,6 +45,7 @@ export function inventory(ctx, c, save) {
     drawer(E.itemName(R, it), (redraw) => { const s = () => { save(); redraw(); }; return [
       issues(it).map(note),
       b ? h('div', { class: 'tags left' }, facts(b).map((x) => badge(x))) : null, b && b.text && b.text !== 'None' ? h('p', null, b.text + (/[.]$/.test(b.text) ? '' : '.')) : null, traitNotes(R, (b && b.traits) || []),
+      (made === 'weapon' && gun) || (made === 'armor' && c.level >= 9 && b && b.t === 'melee') || it.inn ? h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: !!it.inn, onchange: (e) => { c.items.forEach((i) => delete i.inn); if (e.target.checked) { it.inn = true; if (gun && !it.found) it.found = true; } s(); } }), h('span', null, made === 'armor' ? 'Your offensive boost is on this weapon today' : 'This gun is your innovation, so it cost nothing')) : null,
       gun ? [h('h3', null, 'Mods: two slots'), h('ul', { class: 'ticks' }, R.armory.mods.map((m) => check('mods', m, s, E.modProblem(R, it, m.id))))] : null,
       armor ? [h('h3', null, 'Fittings: two at most'), h('ul', { class: 'ticks' }, R.armory.fittings.map((m) => check('fit', m, s)))] : null,
       armor || clothes ? [h('h3', null, 'Workmanship'), h('select', { 'aria-label': 'Workmanship', onchange: (e) => { if (e.target.value) it.work = e.target.value; else delete it.work; s(); } }, h('option', { value: '' }, 'Ordinary'), R.armory.workmanship.map((x) => h('option', { value: x.id, selected: it.work === x.id }, `${x.name}, level ${x.level}: ${x.text}`)))] : null,
@@ -61,7 +63,7 @@ export function inventory(ctx, c, save) {
   const wear = (it, b) => { if (it.worn) delete it.worn; else { if (b.t === 'armor' || b.t === 'shield') c.items.forEach((i) => { if ((E.baseItem(R, i) || {}).t === b.t) delete i.worn; }); it.worn = true; } save(); };
   const row = (it) => {
     const b = E.baseItem(R, it), p = E.itemPrice(R, it), mine = all.filter((x) => x.at === 'item-' + it.uid), bad = mine.some((x) => x.sev === 'illegal'), wearable = b && (b.t === 'armor' || b.t === 'shield' || it.ref.startsWith('gear:clothing')), nm = E.itemName(R, it);
-    const bits = [...(it.mods || []).map((m) => (R.mod.get(m) || { name: m }).name), ...(it.fit || []).map((m) => (R.fitting.get(m) || { name: m }).name), it.work && (R.work.get(it.work) || {}).name, it.plate && (R.plate.get(it.plate) || {}).name, it.rune && (R.rune.get(it.rune) || {}).name].filter(Boolean);
+    const bits = [it.inn && made === 'weapon' && 'Your innovation', ...(it.mods || []).map((m) => (R.mod.get(m) || { name: m }).name), ...(it.fit || []).map((m) => (R.fitting.get(m) || { name: m }).name), it.work && (R.work.get(it.work) || {}).name, it.plate && (R.plate.get(it.plate) || {}).name, it.rune && (R.rune.get(it.rune) || {}).name].filter(Boolean);
     return h('li', { class: bad ? 'bad' : '' }, h('button', { type: 'button', class: 'name', onclick: () => extras(it) }, h('span', null, nm, bits.length ? h('small', null, bits.join(', ')) : null), mine.length ? h('b', { class: bad ? 'bang' : 'query' }, bad ? '!' : '?') : null),
       h('span', { class: 'qty' }, h('button', { type: 'button', 'aria-label': `One less ${nm}`, disabled: it.qty < 1, onclick: () => { it.qty--; save(); } }, '–'), h('output', null, it.qty), h('button', { type: 'button', 'aria-label': `One more ${nm}`, onclick: () => { it.qty++; save(); } }, '+')),
       h('span', { class: 'price' }, it.found ? 'Found' : p.unpriced ? '—' : E.money(p.each * it.qty)), h('span', { class: 'eq' }, wearable ? h('button', { type: 'button', class: it.worn ? 'btn sm' : 'plain sm', onclick: () => wear(it, b) }, it.worn ? 'Unequip' : 'Equip') : null));
@@ -69,6 +71,6 @@ export function inventory(ctx, c, save) {
   const list = h('ul', { class: 'inv' }), draw = () => { const l = c.items.filter((i) => E.itemName(R, i).toLowerCase().includes(query.toLowerCase())); list.replaceChildren(h('li', { class: 'th' }, h('span', null, 'Name'), h('span', null, 'Qty'), h('span', { class: 'price' }, 'Price'), h('span', null)), ...(l.length ? l.map(row) : [h('li', { class: 'dim none' }, c.items.length ? 'Nothing matches.' : 'No items yet.')])); };
   draw();
   return [h('div', { class: 'toolbar' }, search('Search items', () => query, (v) => { query = v; draw(); }), h('button', { type: 'button', class: 'plain' + (w.left < 0 ? ' badline' : ''), onclick: money }, `${w.left < 0 ? '–' : ''}${E.money(Math.abs(w.left))}`), h('button', { type: 'button', class: 'plain', onclick: addCustom }, 'Write One In'), h('button', { type: 'button', class: 'btn', onclick: addItem }, 'Add Item', icon('plus'))),
-    all.filter((x) => ['money', 'earned', 'worn', 'shields', 'named'].includes(x.at)).map(note), list,
+    all.filter((x) => ['money', 'earned', 'worn', 'shields', 'named', 'innovation'].includes(x.at)).map(note), list,
     c.items.some((i) => E.itemPrice(R, i).unpriced) ? h('p', { class: 'small dim' }, 'An item marked — has no set price. Press its name to enter what you paid.') : null];
 }

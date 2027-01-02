@@ -1,10 +1,10 @@
 // The builder: Home, then the choices level by level. Laid out like Wanderer's Guide, which our players know.
-import * as E from './engine.js?v=1798846023';
-import { h, modal, closeModal, drawer, toast } from './dom.js?v=1798846023';
-import { note, lines, brief } from './marks.js?v=1798846023';
-import { icon, glyph } from './icons.js?v=1798846023';
-import { pick, slot, badge } from './pick.js?v=1798846023';
-import { statDrawer, rankBadge } from './stats.js?v=1798846023';
+import * as E from './engine.js?v=1798892898';
+import { h, modal, closeModal, drawer, toast } from './dom.js?v=1798892898';
+import { note, lines, brief } from './marks.js?v=1798892898';
+import { icon, glyph } from './icons.js?v=1798892898';
+import { pick, slot, badge } from './pick.js?v=1798892898';
+import { statDrawer, rankBadge } from './stats.js?v=1798892898';
 
 export const STEPS = [{ id: 'home', name: 'Home', icon: 'home' }, { id: 'levels', name: 'Builder', icon: 'hammer' }];
 export const nethys = (name) => 'https://2e.aonprd.com/Search.aspx?q=' + encodeURIComponent(name);
@@ -133,6 +133,7 @@ export function builder(ctx, c, step) {
     }
     for (const from of new Set(folio.map((s) => s.from))) if (!cls.features.some((f) => f.name === from)) { const s = tactics(from); out.push(item('tx' + n, `Tactics (${from})`, s, [h('p', null, 'Add two tactics to your folio.'), h('div', { class: 'pills' }, s.map((x) => x.node))], { at: at(from) })); }
     // automatic bonus progression
+    for (const s of E.modSlots(R, c).filter((x) => x.at === n)) { const m = way.mods.find((x) => x.id === c.mods[s.key]), p = one(m, slot({ label: s.key === 'suit' ? 'Select a Suit' : s.key === 'm9' ? 'Select a Boost' : 'Select a Modification', value: m && m.name, bad: wrong('imod-' + s.key), onPick: () => chooseMod(s), onShow: m && (() => drawer(m.name, () => h('p', null, m.text))), onClear: () => { setMod(s, ''); save(); } })); out.push(item('im' + s.key, s.label, [p], [h('p', null, MOD_SAYS[s.key]), p.node, m ? h('p', null, m.text) : null], { at: ['imod-' + s.key] })); }
     if (n === 2 || n === 10) gain('abp' + n, `Attack Potency +${n === 2 ? 1 : 2}`, `You gain a +${n === 2 ? 1 : 2} bonus to attack rolls with all weapons and unarmed attacks.`);
     if (n === 4) gain('abp4', 'Devastating Attacks (2 dice)', 'Your weapon and unarmed Strikes deal two damage dice.');
     if (n === 7) gain('abp7', 'Perception Potency +1', 'You gain a +1 bonus to Perception.');
@@ -145,9 +146,16 @@ export function builder(ctx, c, step) {
   /** Changes the subclass, along with the gear it hands out. */
   function setWay(v) {
     const kit = (id) => ((cls && (cls.ways || []).find((w) => w.id === id)) || {}).kit || [], old = kit(c.way);
-    c.items = c.items.filter((i) => !(i.found && i.qty === 1 && old.includes(i.ref))); c.way = v; c.animal = '';
+    c.items = c.items.filter((i) => !(i.found && i.qty === 1 && old.includes(i.ref))); c.way = v; c.animal = ''; c.mods = {}; for (const i of c.items) delete i.inn; c.items = c.items.filter((i) => !(E.baseItem(R, i) || {}).own);
     for (const ref of kit(v)) c.items.push({ uid: E.newId(), ref, qty: 1, found: true });
   }
+  const MOD_SAYS = { suit: 'Choose which suit you built. It’s added to your gear.', m1: 'Choose how your innovation is modified.', mm: 'Your innovation gains a second initial modification.', m7: 'Choose a breakthrough, or a second initial modification.', m9: 'Choose the extra damage your innovation deals.' };
+  function setMod(s, v) {
+    if (v) c.mods[s.key] = v; else delete c.mods[s.key]; if (s.key !== 'suit') return;
+    const old = c.items.find((i) => (E.baseItem(R, i) || {}).own), m = way.mods.find((x) => x.id === v); c.items = c.items.filter((i) => i !== old);
+    if (m) { c.items.forEach((i) => { if (i.ref.startsWith('armor:')) delete i.worn; }); c.items.push({ ...(old || { uid: E.newId(), qty: 1, found: true }), ref: m.gives, worn: true }); }
+  }
+  function chooseMod(s) { pick({ title: 'Select: ' + s.label, what: 'Modification', selected: c.mods[s.key], rows: way.mods.filter((m) => s.tiers.includes(m.tier)).sort((a, b) => b.tier - a.tier).map((m) => ({ id: m.id, name: m.name, text: m.text, tags: s.key === 'm7' ? [m.tier === 7 ? 'Breakthrough' : 'Initial'] : [], problems: E.innovationProblems(R, c, m, s), detail: () => h('p', null, m.text) })), onPick: (v) => { setMod(s, v); save(); } }); }
   const wayText = (w) => [h('p', null, w.text), w.official || w.skill.length || w.skills ? h('p', { class: 'dim' }, [w.official ? w.official + '.' : null, w.skill.length || w.skills ? `Trained in ${[...(w.skills || []).map(E.cap), w.skill.length ? w.skill.map(E.cap).join(' or ') : null].filter(Boolean).join(' and ')}.` : null, w.key ? `Key attribute: ${w.key.map(name).join(' or ')}.` : null].filter(Boolean).join(' ')) : null, w.features.map((f) => [h('h3', null, f.name, ' ', glyph(f.act), h('small', { class: 'dim' }, ` level ${f.level}`)), lines(f.text)])];
   function chooseTactic(s) {
     const kind = (k) => (r) => r.t.kind === k;

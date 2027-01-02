@@ -1252,6 +1252,34 @@
    "str": 4,
    "text": "Bulwark: on Reflex saves against damage, you can add +3 instead of your Dexterity; takes a Wound for you like the boiler-plate suit, but twice per fight, and it covers the legs",
    "ask": true
+  },
+  {
+   "id": "power-suit",
+   "name": "Power suit",
+   "kind": "medium",
+   "level": 0,
+   "price": 0,
+   "ac": 5,
+   "dex": 1,
+   "check": -2,
+   "speed": -5,
+   "str": 3,
+   "text": "Only the inventor who built it knows how to wear it",
+   "own": "steamfitter"
+  },
+  {
+   "id": "subterfuge-suit",
+   "name": "Subterfuge suit",
+   "kind": "medium",
+   "level": 0,
+   "price": 0,
+   "ac": 2,
+   "dex": 4,
+   "check": -1,
+   "speed": 0,
+   "str": 0,
+   "text": "Only the inventor who built it knows how to wear it",
+   "own": "steamfitter"
   }
  ],
  "shields": [

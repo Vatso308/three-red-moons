@@ -104,7 +104,7 @@ test('links and files round-trip, and hostile input is cut down', async () => {
   assert.equal(x.level, 10); assert.equal(x.name, ''); assert.deepEqual(x.boosts.b1, ['str']); assert.equal(x.items.length, 1); assert.equal(x.items[0].qty, 0); E.derive(R, x); E.validate(R, x);
 });
 test('rules changes only name choices this character made', () => {
-  const c = fighter(); const R2 = { ...R, version: 9, changes: [...R.changes, { version: 9, note: 'x', ids: ['sudden-charge', 'fan-the-hammer'] }] };
+  const c = fighter(); const R2 = { ...R, version: 99, changes: [...R.changes, { version: 99, note: 'x', ids: ['sudden-charge', 'fan-the-hammer'] }] };
   assert.deepEqual(E.rulesChanges(R2, c).hit, ['sudden-charge']); assert.equal(E.rulesChanges(R, c), null);
 });
 test('data hangs together, and holds nothing meant for the GM', () => {
@@ -200,4 +200,19 @@ test('the Investigator', () => {
   const t = E.validate(R, c).filter((x) => /odd level/.test(x.text)); assert.equal(t.length, 1); assert.ok(!E.validate(R, c).some((x) => /marked as found/.test(x.text)));
   assert.equal(E.skillRanks(R, c).ranks.medicine, 1); assert.equal(E.featSlots(R, c).filter((x) => x.kind === 'skill').length, 8);
   assert.equal(E.checkPrereq(R, c, 'forensic medicine methodology', 9, new Set()), 'ok'); assert.equal(E.checkPrereq(R, c, 'empiricism or interrogation methodology', 9, new Set()), 'fail');
+});
+test('the Inventor', () => {
+  const c = E.sanitize(R, { v: 1, level: 9, cls: 'inventor', way: 'gunsmith', adjust: { int: 2 }, mods: { m1: 'complex-simplicity', m7: 'advanced-rangefinder', m9: 'jolt', bogus: 'x' }, items: [item('gun:colt-1851-navy', { inn: true, found: true }), item('gun:colt-1851-navy', { found: true })] });
+  const [a, b] = E.derive(R, c).strikes; assert.match(a.damage, /^2d8/); assert.match(a.damage, /\+ 1d6 electricity/); assert.equal(a.range - b.range, 20); assert.match(b.damage, /^2d6/); assert.doesNotMatch(b.damage, /electricity/);
+  assert.equal(E.validate(R, c).filter((x) => /marked as found/.test(x.text)).length, 1); assert.equal(c.mods.bogus, undefined); assert.equal(E.skillRanks(R, c).ranks.crafting, 3);
+  const int = E.attributes(R, c).int; assert.deepEqual(['crit', 'hit', 'miss'].map((h) => E.overDamage(R, c, h)), [int + 2, Math.floor(int / 2) + 2, 1]); c.play.over = 'crit'; assert.match(E.derive(R, c).strikes[1].damage, new RegExp(`\\+ ${int + 4}`));
+  c.items[0].ref = 'gun:colt-walker'; assert.match(ill(c).join(), /only fits a simple gun/); c.mods.m7 = 'rope-shot'; delete c.items[0].inn; assert.match(ill(c).join(), /No gun is marked/); assert.equal(E.checkPrereq(R, c, 'armor innovation', 9, new Set()), 'fail');
+});
+test('the Steamfitter and the Clockmaker', () => {
+  const c = E.sanitize(R, { v: 1, level: 7, race: 'human', cls: 'inventor', way: 'steamfitter', adjust: { str: 3 }, mods: { suit: 'power-suit', m1: 'speed-boosters' }, items: [item('armor:power-suit', { worn: true, found: true })] });
+  const v = () => E.derive(R, c), a = v(); assert.equal(a.armor.ac, 5); assert.ok(a.armorRank); c.play.over = 'hit'; assert.equal(v().speed - a.speed, 5); c.mods.m7 = 'heavy-construction'; assert.equal(v().speed - a.speed, 5);
+  c.mods.m7 = 'camouflage-pigmentation'; assert.match(ill(c).join(), /needs the Subterfuge Suit/); assert.ok(!E.validate(R, c).some((x) => /marked as found/.test(x.text)));
+  assert.equal(E.construct(R, c), null); c.way = 'clockmaker'; c.mods = { m1: 'projectile-launcher', m7: 'durable-construction' }; c.play.over = ''; assert.match(ill(c).join(), /only works for the inventor/);
+  const k = E.construct(R, c); assert.deepEqual([k.hp, k.ac, k.speed, k.strikes.length], [73, 15, 25, 3]); assert.match(k.strikes[0].damage, /^1d8 \+ 3 B$/);
+  c.feats = { 'class-4': { id: 'advanced-construct-companion' } }; const u = E.construct(R, c); assert.deepEqual([u.hp, u.ac, u.strikes[0].attack], [80, 16, 6]); assert.match(u.strikes[0].damage, /^2d8 \+ 4 B$/); assert.ok(!ill(c).some((t) => /Advanced Construct/.test(t)));
 });
