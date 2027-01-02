@@ -1,4 +1,724 @@
 {
+ "alchemy": [
+  {
+   "id": "kerosene-bottle",
+   "name": "Kerosene Bottle",
+   "official": "Alchemist’s Fire",
+   "kind": "bomb",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "A Kerosene Bottle is a combination of volatile liquids that ignite when exposed to air. A Kerosene Bottle deals 1d8 fire damage, 1 persistent fire damage, and 1 fire splash damage.",
+     "grade": "Lesser",
+     "dmg": "1d8",
+     "dt": "fire",
+     "splash": 1,
+     "burn": "1"
+    },
+    {
+     "level": 3,
+     "text": "A Kerosene Bottle is a combination of volatile liquids that ignite when exposed to air. A Kerosene Bottle deals 2d8 fire damage, 2 persistent fire damage, and 2 fire splash damage. You gain a +1 item bonus to attack rolls.",
+     "grade": "Moderate",
+     "dmg": "2d8",
+     "dt": "fire",
+     "splash": 2,
+     "burn": "2"
+    }
+   ]
+  },
+  {
+   "id": "oil-of-vitriol",
+   "name": "Oil of Vitriol",
+   "official": "Acid Flask",
+   "kind": "bomb",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "This flask filled with corrosive acid deals 1 acid damage, 1d6 persistent acid damage, and 1 acid splash damage.",
+     "grade": "Lesser",
+     "dmg": "1",
+     "dt": "acid",
+     "splash": 1,
+     "burn": "1d6"
+    },
+    {
+     "level": 3,
+     "text": "This flask filled with corrosive acid deals 1 acid damage, 2d6 persistent acid damage, and 2 acid splash damage. You gain a +1 item bonus to attack rolls.",
+     "grade": "Moderate",
+     "dmg": "1",
+     "dt": "acid",
+     "splash": 2,
+     "burn": "2d6"
+    }
+   ]
+  },
+  {
+   "id": "mercury-cap",
+   "name": "Mercury Cap",
+   "official": "Blasting Stone",
+   "kind": "bomb",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "When this pebble hits a creature or a hard surface, it explodes with a deafening bang. A Mercury Cap deals 1d4 sonic damage and 1 sonic splash damage, and each creature within 10 feet of the space in which the stone exploded must succeed at a DC 17 Fortitude saving throw or be Deafened until the end of its next turn.",
+     "grade": "Lesser",
+     "dmg": "1d4",
+     "dt": "sonic",
+     "splash": 1
+    },
+    {
+     "level": 3,
+     "text": "When this pebble hits a creature or a hard surface, it explodes with a deafening bang. A Mercury Cap deals 2d4 sonic damage and 2 sonic splash damage, and each creature within 10 feet of the space in which the stone exploded must succeed at a DC 20 Fortitude saving throw or be Deafened until the end of its next turn. You gain a +1 item bonus to attack rolls.",
+     "grade": "Moderate",
+     "dmg": "2d4",
+     "dt": "sonic",
+     "splash": 2
+    }
+   ]
+  },
+  {
+   "id": "pine-tar",
+   "name": "Pine Tar",
+   "official": "Glue Bomb",
+   "kind": "bomb",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Pine Tar is a harmless explosive mechanism bursting with sticky substances. When you hit a creature with Pine Tar, that creature takes a –10-foot status penalty to its Speeds for 1 minute. The Escape DC is 17.\nOn a critical hit, a creature in contact with a solid surface becomes stuck to the surface and Immobilized for 1 round, and a creature flying via wings has its wings tangled, causing it to fall safely to the ground and become unable to Fly again for 1 round. Pine Tar are not effective when used on a creature that is in water.\nThe target can end any effects by Escaping or spending a total of 3 Interact actions to carefully remove the sticky substances. These Interact actions don’t have to be consecutive, and other creatures can provide the actions as well.",
+     "grade": "Lesser",
+     "dmg": "",
+     "dt": "bludgeoning",
+     "splash": 0
+    },
+    {
+     "level": 3,
+     "text": "Pine Tar is a harmless explosive mechanism bursting with sticky substances. When you hit a creature with Pine Tar, that creature takes a –15-foot status penalty to its Speeds for 1 minute. You gain a +1 item bonus to attack rolls, and the Escape DC is 19.\nOn a critical hit, a creature in contact with a solid surface becomes stuck to the surface and Immobilized for 1 round, and a creature flying via wings has its wings tangled, causing it to fall safely to the ground and become unable to Fly again for 1 round. Pine Tar are not effective when used on a creature that is in water.\nThe target can end any effects by Escaping or spending a total of 3 Interact actions to carefully remove the sticky substances. These Interact actions don’t have to be consecutive, and other creatures can provide the actions as well.",
+     "grade": "Moderate",
+     "dmg": "",
+     "dt": "bludgeoning",
+     "splash": 0
+    }
+   ]
+  },
+  {
+   "id": "grave-salt",
+   "name": "Grave Salt",
+   "official": "Ghost Charge",
+   "kind": "bomb",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "These spring-loaded metal canisters contain a mixture of chemicals and salts that drain and disintegrate nearby undead creatures.\nGrave Salt deals 1d8 vitality damage and 1 vitality splash damage, though as usual for vitality damage, this damage harms only undead and creatures with void healing. A primary target that takes damage from Grave Salt becomes Enfeebled 1 until the start of your next turn.\nGrave Salt are designed to explode even on contact with a spiritual substance, making them ideal for damaging incorporeal undead.",
+     "grade": "Lesser",
+     "dmg": "1d8",
+     "dt": "vitality",
+     "splash": 1
+    },
+    {
+     "level": 3,
+     "text": "These spring-loaded metal canisters contain a mixture of chemicals and salts that drain and disintegrate nearby undead creatures.\nGrave Salt gives a +1 item bonus to attack rolls, deals 2d8 vitality damage and 2 vitality splash damage, though as usual for vitality damage, this damage harms only undead and creatures with void healing. A primary target that takes damage from Grave Salt becomes Enfeebled 1 until the start of your next turn.\nGrave Salt are designed to explode even on contact with a spiritual substance, making them ideal for damaging incorporeal undead.",
+     "grade": "Moderate",
+     "dmg": "2d8",
+     "dt": "vitality",
+     "splash": 2
+    }
+   ]
+  },
+  {
+   "id": "bad-air",
+   "name": "Bad Air",
+   "official": "Dread Ampoule",
+   "kind": "bomb",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "This flask is filled with a murky purple gas that briefly interferes with normal brain activity. Bad Air deals 1d6 mental damage and 1 mental splash damage.\nOn a hit, the target becomes Frightened 1, or Frightened 2 on a critical hit. Many types also grant an item bonus to attack rolls.",
+     "grade": "Lesser",
+     "dmg": "1d6",
+     "dt": "mental",
+     "splash": 1
+    },
+    {
+     "level": 3,
+     "text": "This flask is filled with a murky purple gas that briefly interferes with normal brain activity. Bad Air deals 2d6 mental damage and 2 mental splash damage.\nOn a hit, the target becomes Frightened 1, or Frightened 2 on a critical hit. You gain a +1 item bonus to attack rolls.",
+     "grade": "Moderate",
+     "dmg": "2d6",
+     "dt": "mental",
+     "splash": 2
+    }
+   ]
+  },
+  {
+   "id": "skunk-bomb",
+   "name": "Skunk Bomb",
+   "kind": "bomb",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "It holds whatever a skunk has, and more of it. The bomb deals 1d4 poison damage and 1 poison splash damage. Any creature hit by the bomb or in its splash area must attempt a DC 15 Fortitude saving throw. Creatures in the splash area treat the results of their saving throw as one step better.\n**Critical Success** The target is unaffected.\n**Success** The target is Sickened 1.\n**Failure** The target is sickened 1 and Slowed 1 while sickened.\n**Critical Failure** The target is Blinded for 1 round, Sickened 2, and slowed 1 while sickened.\nCreatures sickened by the bomb emit an odor that lasts 10 minutes after the sickened condition ends (or 1 hour if they were also blinded). The odor can be removed or neutralized by spending 10 minutes scrubbing with ample soap and water. While the odor lasts, creatures within 30 feet can smell the target, enabling even those with a weak sense of smell to detect its presence, and all creatures gain a +1 item bonus to Track the affected creature for as long as it has the odor. A creature that has imprecise or precise scent doubles the range at which it can detect the target using this scent.",
+     "grade": "Lesser",
+     "dmg": "1d4",
+     "dt": "poison",
+     "splash": 1
+    },
+    {
+     "level": 3,
+     "text": "It holds whatever a skunk has, and more of it. The bomb grants a +1 item bonus to attack rolls and deals 2d4 poison damage and 2 poison splash damage. Any creature hit by the bomb or in its splash area must attempt a DC 17 Fortitude saving throw. Creatures in the splash area treat the results of their saving throw as one step better.\n**Critical Success** The target is unaffected.\n**Success** The target is Sickened 1.\n**Failure** The target is sickened 1 and Slowed 1 while sickened.\n**Critical Failure** The target is Blinded for 1 round, Sickened 2, and slowed 1 while sickened.\nCreatures sickened by the bomb emit an odor that lasts 10 minutes after the sickened condition ends (or 1 hour if they were also blinded). The odor can be removed or neutralized by spending 10 minutes scrubbing with ample soap and water. While the odor lasts, creatures within 30 feet can smell the target, enabling even those with a weak sense of smell to detect its presence, and all creatures gain a +1 item bonus to Track the affected creature for as long as it has the odor. A creature that has imprecise or precise scent doubles the range at which it can detect the target using this scent.",
+     "grade": "Moderate",
+     "dmg": "2d4",
+     "dt": "poison",
+     "splash": 2
+    }
+   ]
+  },
+  {
+   "id": "patent-medicine",
+   "name": "Patent Medicine",
+   "official": "Elixir of Life",
+   "kind": "medicine",
+   "healing": true,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Patent Medicine accelerates a living creature’s natural healing processes and immune system. Upon drinking this elixir, you regain 1d6 Hit Points and gain +1 item bonus to saving throws against diseases and poisons for 10 minutes.",
+     "grade": "Minor"
+    },
+    {
+     "level": 5,
+     "text": "Patent Medicine accelerates a living creature’s natural healing processes and immune system. Upon drinking this elixir, you regain 3d6+6 Hit Points and gain +1 item bonus to saving throws against diseases and poisons for 10 minutes.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 9,
+     "text": "Patent Medicine accelerates a living creature’s natural healing processes and immune system. Upon drinking this elixir, you regain 5d6+12 Hit Points and gain +2 item bonus to saving throws against diseases and poisons for 10 minutes.",
+     "grade": "Moderate"
+    }
+   ]
+  },
+  {
+   "id": "antidote",
+   "name": "Antidote",
+   "kind": "medicine",
+   "healing": true,
+   "forms": [
+    {
+     "level": 1,
+     "text": "An antidote protects you against toxins. Upon drinking an antidote, you gain a +2 item bonus to Fortitude saving throws against poisons for 6 hours.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 6,
+     "text": "An antidote protects you against toxins. Upon drinking an antidote, you gain a +3 item bonus to Fortitude saving throws against poisons for 6 hours.",
+     "grade": "Moderate"
+    },
+    {
+     "level": 10,
+     "text": "An antidote protects you against toxins. Upon drinking an antidote, you gain a +4 item bonus to Fortitude saving throws against poisons for 6 hours.",
+     "grade": "Greater"
+    }
+   ]
+  },
+  {
+   "id": "antiplague",
+   "name": "Antiplague",
+   "kind": "medicine",
+   "healing": true,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Antiplague can fortify the body’s defenses against diseases. Upon drinking an antiplague, you gain a +2 item bonus to Fortitude saving throws against diseases for 24 hours; this applies to your daily save against a disease’s progression.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 6,
+     "text": "Antiplague can fortify the body’s defenses against diseases. Upon drinking an antiplague, you gain a +3 item bonus to Fortitude saving throws against diseases for 24 hours; this applies to your daily save against a disease’s progression.",
+     "grade": "Moderate"
+    },
+    {
+     "level": 10,
+     "text": "Antiplague can fortify the body’s defenses against diseases. Upon drinking an antiplague, you gain a +4 item bonus to Fortitude saving throws against diseases for 24 hours; this applies to your daily save against a disease’s progression.",
+     "grade": "Greater"
+    }
+   ]
+  },
+  {
+   "id": "bravos-brew",
+   "name": "Bravo’s Brew",
+   "kind": "medicine",
+   "healing": false,
+   "forms": [
+    {
+     "level": 2,
+     "text": "This flask of foaming beer grants courage. For the next hour after drinking this elixir, you gain a +1 item bonus to Will saves, or +2 when attempting Will saves against fear.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 10,
+     "text": "This flask of foaming beer grants courage. For the next hour after drinking this elixir, you gain a +2 item bonus to Will saves, or +3 when attempting Will saves against fear.",
+     "grade": "Moderate"
+    }
+   ]
+  },
+  {
+   "id": "cats-eye-elixir",
+   "name": "Cat’s Eye Elixir",
+   "kind": "medicine",
+   "healing": false,
+   "forms": [
+    {
+     "level": 2,
+     "text": "After you consume this elixir, your vision sharpens and you become sensitive to even the most minute movements.\nFor the next minute, you reduce the flat check to target Hidden creatures to DC 5, and you don’t need to attempt a flat check to target Concealed creatures. These benefits apply only against creatures within 30 feet of you."
+    }
+   ]
+  },
+  {
+   "id": "cheetahs-elixir",
+   "name": "Cheetah’s Elixir",
+   "kind": "medicine",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Enzymatic compounds in this elixir strengthen and excite the muscles in your legs. You gain a +5 foot status bonus to your Speed for 1 minute.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 5,
+     "text": "Enzymatic compounds in this elixir strengthen and excite the muscles in your legs. You gain a +10 foot status bonus to your Speed for 10 minutes.",
+     "grade": "Moderate"
+    },
+    {
+     "level": 9,
+     "text": "Enzymatic compounds in this elixir strengthen and excite the muscles in your legs. You gain a +10 foot status bonus to your Speed for 1 hour.",
+     "grade": "Greater"
+    }
+   ]
+  },
+  {
+   "id": "darkvision-elixir",
+   "name": "Darkvision Elixir",
+   "kind": "medicine",
+   "healing": false,
+   "forms": [
+    {
+     "level": 2,
+     "text": "After you drink this elixir, your sight becomes sharper in darkness. You gain darkvision for 10 minutes.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 4,
+     "text": "After you drink this elixir, your sight becomes sharper in darkness. You gain darkvision for 1 hour.",
+     "grade": "Moderate"
+    },
+    {
+     "level": 8,
+     "text": "After you drink this elixir, your sight becomes sharper in darkness. You gain darkvision for 24 hours.",
+     "grade": "Greater"
+    }
+   ]
+  },
+  {
+   "id": "eagle-eye-elixir",
+   "name": "Eagle Eye Elixir",
+   "kind": "medicine",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "After you drink this elixir, you notice subtle visual details. For the next hour, you gain a +1 item bonus to Perception checks, or +2 when attempting to find secret doors and traps.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 5,
+     "text": "After you drink this elixir, you notice subtle visual details. For the next hour, you gain a +2 item bonus to Perception checks, or +3 when attempting to find secret doors and traps.",
+     "grade": "Moderate"
+    },
+    {
+     "level": 10,
+     "text": "After you drink this elixir, you notice subtle visual details. For the next hour, you gain a +3 item bonus to Perception checks, or +4 when attempting to find secret doors and traps.",
+     "grade": "Greater"
+    }
+   ]
+  },
+  {
+   "id": "numbing-tonic",
+   "name": "Numbing Tonic",
+   "kind": "medicine",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Numbing tonic makes it easier to push through the pain of battle and shrug off otherwise debilitating blows. You gain 2 temporary Hit Points when you drink the elixir, and again at the start of each of your turns for 1 minute.",
+     "grade": "Minor"
+    },
+    {
+     "level": 5,
+     "text": "Numbing tonic makes it easier to push through the pain of battle and shrug off otherwise debilitating blows. You gain 5 temporary Hit Points when you drink the elixir, and again at the start of each of your turns for 1 minute.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 9,
+     "text": "Numbing tonic makes it easier to push through the pain of battle and shrug off otherwise debilitating blows. You gain 10 temporary Hit Points when you drink the elixir, and again at the start of each of your turns for 1 minute.",
+     "grade": "Moderate"
+    }
+   ]
+  },
+  {
+   "id": "soothing-tonic",
+   "name": "Soothing Tonic",
+   "kind": "medicine",
+   "healing": true,
+   "forms": [
+    {
+     "level": 2,
+     "text": "Soothing tonic is a pleasantly savory concoction that speeds your natural healing, so your wounds recover faster over time. You gain fast healing 1 for 1 minute.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 5,
+     "text": "Soothing tonic is a pleasantly savory concoction that speeds your natural healing, so your wounds recover faster over time. You gain fast healing 3 for 1 minute.",
+     "grade": "Moderate"
+    },
+    {
+     "level": 10,
+     "text": "Soothing tonic is a pleasantly savory concoction that speeds your natural healing, so your wounds recover faster over time. You gain fast healing 5 for 1 minute.",
+     "grade": "Greater"
+    }
+   ]
+  },
+  {
+   "id": "bestial-mutagen",
+   "name": "Bestial Mutagen",
+   "kind": "mutagen",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Your features transform into something bestial and lumbering.\n**Benefit** You gain a +1 item bonus to Athletics checks and unarmed attack rolls. You gain a claw unarmed attack (1d4 slashing damage) with the agile trait and a jaws unarmed attack (1d6 piercing damage).\n**Drawback** You take a -2 penalty to Reflex saves, Acrobatics checks, and Stealth Checks.\n**Duration** 1 minute.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 3,
+     "text": "Your features transform into something bestial and lumbering.\n**Benefit** You gain a +2 item bonus to Athletics checks and unarmed attack rolls. You gain a claw unarmed attack (2d6 slashing damage) with the agile trait and a jaws unarmed attack (2d8 piercing damage).\n**Drawback** You take a -2 penalty to Reflex saves, Acrobatics checks, and Stealth Checks.\n**Duration** 10 minutes.",
+     "grade": "Moderate"
+    }
+   ]
+  },
+  {
+   "id": "cognitive-mutagen",
+   "name": "Cognitive Mutagen",
+   "kind": "mutagen",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Your mind becomes clear, but physical matters seem ephemeral.\n**Benefit** You gain a +1 item bonus to Arcana, Crafting, Lore, Occultism, and Society checks and all checks to Recall Knowledge. Your critical failures on Recall Knowledge checks become failures instead.\n**Drawback** You take a -2 penalty to weapon and unarmed attack rolls, Athletics checks, and acrobatics checks. You can carry 2 less Bulk than normal before becoming encumbered, and the maximum Bulk you can carry is reduced by 4.\n**Duration** 1 minute.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 3,
+     "text": "Your mind becomes clear, but physical matters seem ephemeral.\n**Benefit** You gain a +2 item bonus to Arcana, Crafting, Lore, Occultism, and Society checks and all checks to Recall Knowledge. Your critical failures on Recall Knowledge checks become failures instead.\n**Drawback** You take a -2 penalty to weapon and unarmed attack rolls, Athletics checks, and acrobatics checks. You can carry 2 less Bulk than normal before becoming encumbered, and the maximum Bulk you can carry is reduced by 4.\n**Duration** 10 minutes.",
+     "grade": "Moderate"
+    }
+   ]
+  },
+  {
+   "id": "juggernaut-mutagen",
+   "name": "Juggernaut Mutagen",
+   "kind": "mutagen",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Your body becomes sturdy and ponderous.\n**Benefit** You gain a +1 item bonus to Fortitude saves and 5 temporary Hit Points. Whenever you are at maximum Hit Points for at least 1 full minute, you regain the temporary Hit Points.\n**Drawback** You take a -2 penalty to Will saves, Perception checks and initiative rolls.\n**Duration** 1 minute.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 3,
+     "text": "Your body becomes sturdy and ponderous.\n**Benefit** You gain a +2 item bonus to Fortitude saves and 10 temporary Hit Points. Whenever you are at maximum Hit Points for at least 1 full minute, you regain the temporary Hit Points.\n**Drawback** You take a -2 penalty to Will saves, Perception checks and initiative rolls.\n**Duration** 10 minute.",
+     "grade": "Moderate"
+    }
+   ]
+  },
+  {
+   "id": "quicksilver-mutagen",
+   "name": "Quicksilver Mutagen",
+   "kind": "mutagen",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "You become swifter and nimbler but also fragile.\n**Benefit** You gain a +1 item bonus to Acrobatics checks, Stealth checks, Thievery checks, Reflex saves, and Dexterity-based attack rolls, and you gain a +5 foot status bonus to your Speed.\n**Drawback** You take damage equal to twice your level; you can’t recover Hit Points lost this way by any means while the mutagen lasts. You take a -2 penalty to Fortitude saves.\n**Duration** 1 minute.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 3,
+     "text": "You become swifter and nimbler but also fragile.\n**Benefit** You gain a +2 item bonus to Acrobatics checks, Stealth checks, Thievery checks, Reflex saves, and Dexterity-based attack rolls, and you gain a +10 foot status bonus to your Speed.\n**Drawback** You take damage equal to twice your level; you can’t recover Hit Points lost this way by any means while the mutagen lasts. You take a -2 penalty to Fortitude saves.\n**Duration** 10 minutes.",
+     "grade": "Moderate"
+    }
+   ]
+  },
+  {
+   "id": "sanguine-mutagen",
+   "name": "Sanguine Mutagen",
+   "kind": "mutagen",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "For 1 minute you gain greatly increased blood production, filtering out contagions and boosting your endurance but causing your body to bloat with blood.\n**Benefit** You gain a +1 item bonus to Fortitude and Reflex saves. This bonus improves to +2 when you attempt a save against an effect that has the disease trait, poison trait, or would give you the Fatigued condition.\n**Drawback** Whenever you take piercing or slashing damage, you take 1d6 bleed damage.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 3,
+     "text": "For 10 minutes you gain greatly increased blood production, filtering out contagions and boosting your endurance but causing your body to bloat with blood.\n**Benefit** You gain a +2 item bonus to Fortitude and Reflex saves. This bonus improves to +3 when you attempt a save against an effect that has the disease trait, poison trait, or would give you the Fatigued condition.\n**Drawback** Whenever you take piercing or slashing damage, you take 1d6 bleed damage.",
+     "grade": "Moderate"
+    }
+   ]
+  },
+  {
+   "id": "serene-mutagen",
+   "name": "Serene Mutagen",
+   "kind": "mutagen",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "You gain inner serenity, but you find violence off-putting.\n**Benefit** You gain a +1 item bonus to Will saves and Perception, Medicine, Nature, Religion, and Survival checks. This bonus improves to +2 when you attempt Will saves against mental effects.\n**Drawback** You take a -1 penalty to attack rolls and save DCs of offensive spells, and a -1 penalty per damage die to all weapon, unarmed attack, and spell damage.\n**Duration** 1 minute.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 3,
+     "text": "You gain inner serenity, but you find violence off-putting.\n**Benefit** You gain a +2 item bonus to Will saves and Perception, Medicine, Nature, Religion, and Survival checks. This bonus improves to +3 when you attempt Will saves against mental effects.\n**Drawback** You take a -1 penalty to attack rolls and save DCs of offensive spells, and a -1 penalty per damage die to all weapon, unarmed attack, and spell damage.\n**Duration** 10 minutes.",
+     "grade": "Moderate"
+    }
+   ]
+  },
+  {
+   "id": "silvertongue-mutagen",
+   "name": "Silvertongue Mutagen",
+   "kind": "mutagen",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Your features become striking, and your voice becomes musical and commanding, though emotion clouds your reason.\n**Benefit** You gain a +1 item bonus to Deception, Diplomacy, Intimidation and Performance checks. Your critical failures with any of these skills become failures instead.\n**Drawback** You take a -2 item penalty to Arcana, Crafting, Lore, Occultism, and Society checks. Choose one skill in which you are trained; for the duration, you become untrained in that skill. All your failures to Recall Knowledge become critical failures.\n**Duration** 1 minute.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 3,
+     "text": "Your features become striking, and your voice becomes musical and commanding, though emotion clouds your reason.\n**Benefit** You gain a +2 item bonus to Deception, Diplomacy, Intimidation and Performance checks. Your critical failures with any of these skills become failures instead.\n**Drawback** You take a -2 item penalty to Arcana, Crafting, Lore, Occultism, and Society checks. Choose one skill in which you are trained; for the duration, you become untrained in that skill. All your failures to Recall Knowledge become critical failures.\n**Duration** 10 minutes.",
+     "grade": "Moderate"
+    }
+   ]
+  },
+  {
+   "id": "arsenic",
+   "name": "Arsenic",
+   "kind": "poison",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "This toxin is a compound of arsenic and other substances. You can’t reduce your sickened condition while affected.\n**Saving Throw** DC 18 Fortitude save\n**Onset** 10 minutes\n**Maximum Duration** 5 minutes\n**Stage 1** 1d4 poison damage and Sickened 1 (1 minute)\n**Stage 2** 1d6 poison damage and Sickened 2 (1 minute)\n**Stage 3** 1d8 poison damage and Sickened 3 (1 minute)"
+    }
+   ]
+  },
+  {
+   "id": "belladonna",
+   "name": "Belladonna",
+   "kind": "poison",
+   "healing": false,
+   "forms": [
+    {
+     "level": 2,
+     "text": "Sometimes called \"deadly nightshade,\" belladonna is a widely available toxin produced from a plant similar to a tomato.\n**Saving Throw** DC 19 Fortitude save\n**Onset** 10 minutes\n**Maximum Duration** 30 minutes\n**Stage 1** Dazzled (10 minutes)\n**Stage 2** 1d6 poison damage and Sickened 1 (10 minutes)\n**Stage 3** 1d6 poison damage, Confused, and sickened 1 (1 minute)"
+    }
+   ]
+  },
+  {
+   "id": "rattlesnake-venom",
+   "name": "Rattlesnake Venom",
+   "official": "Black Adder Venom",
+   "kind": "poison",
+   "healing": false,
+   "forms": [
+    {
+     "level": 2,
+     "text": "Rattlesnake venom is a simple but effective way to enhance a weapon.\n**Saving Throw** DC 18 Fortitude save\n**Maximum Duration** 3 rounds\n**Stage 1** 1d4 poison damage (1 round)\n**Stage 2** 1d6 poison damage (1 round)\n**Stage 3** 1d8 poison damage (1 round)"
+    }
+   ]
+  },
+  {
+   "id": "curare",
+   "name": "Curare",
+   "kind": "poison",
+   "healing": false,
+   "forms": [
+    {
+     "level": 8,
+     "text": "**Saving Throw** DC 25 Fortitude save\n**Maximum Duration** 6 rounds (but see stage 3)\n**Stage 1** 2d6 poison damage, Clumsy 1, and Enfeebled 1 (1 round)\n**Stage 2** 3d6 poison damage, Clumsy 2, Enfeebled 2, and Slowed 1 (1 minute)\n**Stage 3** 4d6 poison damage, clumsy 2, enfeebled 2, and slowed 1 (1 round). If the victim fails the saving throw while at stage 3, the poison ends and the victim is Paralyzed for 2d6 minutes."
+    }
+   ]
+  },
+  {
+   "id": "giant-centipede-venom",
+   "name": "Giant Centipede Venom",
+   "kind": "poison",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Giant centipede venom causes severe muscle stiffness.\n**Saving Throw** DC 17 Fortitude save\n**Maximum Duration** 6 rounds\n**Stage 1** 1d4 poison damage (1 round)\n**Stage 2** 1d4 poison damage and Fatigued (1 round)\n**Stage 3** 1d4 poison damage, Clumsy 1, and Fatigued (1 round)"
+    }
+   ]
+  },
+  {
+   "id": "giant-scorpion-venom",
+   "name": "Giant Scorpion Venom",
+   "kind": "poison",
+   "healing": false,
+   "forms": [
+    {
+     "level": 6,
+     "text": "Scorpion venom is excruciating and its effects are somewhat debilitating.\n**Saving Throw** DC 22 Fortitude save\n**Maximum Duration** 6 rounds\n**Stage 1** 2d6 poison damage and Enfeebled 1 (1 round)\n**Stage 2** 2d8 poison damage and Enfeebled 1 (1 round)\n**Stage 3** 2d10 poison damage and Enfeebled 2 (1 round)"
+    }
+   ]
+  },
+  {
+   "id": "giant-wasp-venom",
+   "name": "Giant Wasp Venom",
+   "kind": "poison",
+   "healing": false,
+   "forms": [
+    {
+     "level": 7,
+     "text": "Giant wasp venom interferes with a victim’s movement.\n**Saving Throw** DC 25 Fortitude save\n**Maximum Duration** 6 rounds\n**Stage 1** 2d6 poison damage and Clumsy 1 (1 round)\n**Stage 2** 3d6 poison damage and Clumsy 2 (1 round)\n**Stage 3** 4d6 poison damage and clumsy 2 (1 round)"
+    }
+   ]
+  },
+  {
+   "id": "graveroot",
+   "name": "Graveroot",
+   "kind": "poison",
+   "healing": false,
+   "forms": [
+    {
+     "level": 3,
+     "text": "The opaque white sap from the graveroot shrub clouds the mind.\n**Saving Throw** DC 19 Fortitude save\n**Maximum Duration** 4 rounds\n**Stage 1** 1d8 poison damage (1 round)\n**Stage 2** 1d10 poison damage and Stupefied 1 (1 round)\n**Stage 3** 2d6 poison damage and Stupefied 2 (1 round)"
+    }
+   ]
+  },
+  {
+   "id": "spider-venom",
+   "name": "Spider Venom",
+   "kind": "poison",
+   "healing": false,
+   "forms": [
+    {
+     "level": 5,
+     "text": "This venom erodes its target’s defenses, aiding the spider in securing prey.\n**Saving Throw** DC 22 Fortitude save\n**Maximum Duration** 6 rounds\n**Stage 1** 1d10 poison damage and Sickened 1 (1 round)\n**Stage 2** 1d12 poison damage, Clumsy 1, and Sickened 2 (1 round)\n**Stage 3** 2d6 poison damage, Clumsy 2, and Sickened 3 (1 round)"
+    }
+   ]
+  },
+  {
+   "id": "wolfsbane",
+   "name": "Wolfsbane",
+   "kind": "poison",
+   "healing": false,
+   "forms": [
+    {
+     "level": 10,
+     "text": "Wolfsbane appears in folklore for its link to werecreatures. If you are afflicted with lycanthropy and survive Stage 3 of wolfsbane, you’re immediately cured of the lycanthropy.\n**Saving Throw** DC 30 Fortitude save\n**Onset** 10 minutes\n**Maximum Duration** 6 minutes\n**Stage 1** 3d10 poison damage (1 minute)\n**Stage 2** 4d10 poison damage (1 minute)\n**Stage 3** 5d10 poison damage (1 minute)"
+    }
+   ]
+  },
+  {
+   "id": "forensic-dye",
+   "name": "Forensic Dye",
+   "kind": "other",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Activating this vial of colorless liquid requires inserting a small amount of another chemical or material, such as blood or mud. The vial reacts rapidly, transforming into a murky, reddish-brown substance.\nOnce activated, the dye remains potent for up to 10 minutes, during which time you can spend 1 minute to brush it onto a single object of up to 1 Bulk or across the ground in a single 5-foot square. Where the dye comes in contact with an exact match for the activating chemical, it takes on a bright blue hue, while staying transparent in areas where there is no activating component present."
+    }
+   ]
+  },
+  {
+   "id": "ghost-ink",
+   "name": "Ghost Ink",
+   "kind": "other",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "This pale-blue ink dries rapidly, becoming fully transparent 1 minute after application. The ink glows red when exposed to heat, such as that from a torch or other open flame. This glow lasts only as long as the ink is exposed to heat, after which the ink becomes Invisible again. The crafter of the ghost ink can alter the formula slightly to instead make the ink sensitive to sunlight, starlight, magical light, or heatless light created by an alchemical effect, such as a Glow Rod.\nWhile the text isn’t glowing, a creature closely examining a surface marked with ghost ink can detect the presence of the ink with a successful DC 25 Perception check. On a critical success, they can make out the ink well enough to use Society to Decipher Writing. One vial of ghost ink is sufficient to write a page worth of text."
+    }
+   ]
+  },
+  {
+   "id": "glow-rod",
+   "name": "Glow Rod",
+   "kind": "other",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "This 1-foot-long, gold-tipped rod glows after it’s struck on a hard surface. For the next 6 hours, it sheds bright light in a 20-foot radius (and dim light to the next 40 feet)."
+    }
+   ]
+  },
+  {
+   "id": "matchstick",
+   "name": "Matchstick",
+   "kind": "other",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "An alchemical substance applied to one end of this tiny wooden stick ignites when struck against a rough surface. Creating a flame with a matchstick is much faster than creating a flame with flint and steel. You can ignite the matchstick and touch it to a flammable object as part of the same Interact action."
+    }
+   ]
+  },
+  {
+   "id": "smoke-ball",
+   "name": "Smoke Ball",
+   "kind": "other",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "Upon smashing this ball on the ground, you instantly create a screen of thick, opaque smoke in a 5-foot area centered on one corner of your space. All creatures within that area are Concealed, and all other creatures are concealed to them. The smoke lasts for 1 minute or until dispersed by a strong wind.",
+     "grade": "Lesser"
+    },
+    {
+     "level": 7,
+     "text": "Upon smashing this ball on the ground, you instantly create a screen of thick, opaque smoke in a 20-foot burst centered on one corner of your space. All creatures within that area are Concealed, and all other creatures are concealed to them. The smoke lasts for 1 minute or until dispersed by a strong wind.",
+     "grade": "Greater"
+    }
+   ]
+  },
+  {
+   "id": "snake-oil",
+   "name": "Snake Oil",
+   "kind": "other",
+   "healing": false,
+   "forms": [
+    {
+     "level": 1,
+     "text": "You can apply snake oil onto a wound or other outward symptom of an affliction or condition (such as sores from a disease or discoloration from a poison). For the next hour, the symptom disappears and the wounded or afflicted creature doesn’t feel as if it still has the wound or affliction, though all effects remain. A creature can uncover the ruse by succeeding at a DC 17 Perception check, but only if it uses a Seek action to specifically examine the snake oil’s effects."
+    }
+   ]
+  }
+ ],
  "guns": [
   {
    "id": "remington-double-derringer",

@@ -113,6 +113,25 @@
 ]
 },
 {
+"id": "alchemical-assessment",
+"name": "Alchemical Assessment",
+"text": "You can identify alchemical items quickly. When using the Crafting skill to Identify Alchemy on an alchemical item you hold, you can do so as a single action, rather than spending 10 minutes.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"prereq": [
+"trained in Crafting"
+],
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "alchemical-crafting",
 "name": "Alchemical Crafting",
 "text": "You can use the Craft activity to create alchemical items. When you select this feat, you immediately add the formulas for four common 1st-level alchemical items to your formula book.",
@@ -473,6 +492,22 @@
 "suits": "Steamfitter",
 "prereq": [
 "armor innovation"
+]
+},
+{
+"id": "blowgun-poisoner",
+"name": "Blowgun Poisoner",
+"text": "You can capably deliver toxins with a Blowgun. Your blowgun Strikes can apply injury poisons even if they deal no damage due to a creature’s resistance. If you critically succeed at a blowgun Strike using a poisoned dart, the target’s initial save against the poison is one degree of success worse than the creature rolls; this is a misfortune effect.\nIn addition, if you make a blowgun Strike while Hidden or Undetected, you don’t automatically become Observed. Instead, immediately attempt a Stealth check against the Perception DC of the target. If you succeed, you don’t become observed, and are hidden (if you were undetected, you still become hidden rather than remaining undetected).",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
 ]
 },
 {
@@ -1348,6 +1383,22 @@
 "kind": "ancestry"
 },
 {
+"id": "far-lobber",
+"name": "Far Lobber",
+"text": "You’ve learned how to throw a longer distance. When you throw an alchemical bomb, it has a range increment of 30 feet instead of the usual 20 feet.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "fascinating-performance",
 "name": "Fascinating Performance",
 "text": "When you Perform, compare your result to the Will DC of one observer. If you succeed, the target is Fascinated by you for 1 round. If the observer is in a situation that demands immediate attention, such as combat, you must critically succeed to fascinate it and the Perform action gains the incapacitation trait. You must choose which creature you're trying to fascinate before you roll your check, and the target is then temporarily immune for 1 hour.\nIf you're an expert in Performance, you can fascinate up to four observers; if you're a master, you can fascinate up to 10 observers; and if you're legendary, you can fascinate any number of observers at the same time.",
@@ -1919,6 +1970,19 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "in-the-coffee",
+"name": "In the Coffee",
+"level": 1,
+"act": "Passive",
+"text": "You can slip poison into food, drink or tobacco in front of people, using Crafting in place of Thievery. Nobody can taste it.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Poisoner"
 },
 {
 "id": "incredible-initiative",
@@ -2783,6 +2847,22 @@
 ]
 },
 {
+"id": "quick-bomber",
+"name": "Quick Bomber",
+"text": "You keep your bombs and bomb-related reagents in easy-toreach pouches from which you draw without thinking. You Interact to draw a bomb, draw a versatile vial, or use Quick Alchemy to create a bomb, then Strike with the bomb. If you have the ability to create more than one bomb at a time with Quick Alchemy (such as from the double brew class feature), you can Strike with only one of the bombs you create with this action.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "1",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "quick-coercion",
 "name": "Quick Coercion",
 "text": "You can bully others with just a few choice implications. You can Coerce a creature after 1 round of conversation instead of 1 minute. You still can't Coerce a creature in the midst of combat, or without engaging in a conversation.",
@@ -3183,6 +3263,19 @@
 "kind": "general"
 },
 {
+"id": "short-fuse",
+"name": "Short Fuse",
+"level": 1,
+"act": "Free, once per fight",
+"text": "When you throw an explosive, it goes off as it lands.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Prospector"
+},
+{
 "id": "sign-language",
 "name": "Sign Language",
 "text": "You learn the sign languages associated with the languages you know, allowing you to sign and understand signs. Sign languages typically require both hands to convey more complex concepts, and they are visual rather than auditory.\nSign language is difficult to understand during combat due to the level of attention needed, unlike basic gestures like pointing at a foe to suggest a target. Sign language is hard to use in areas of low visibility, just like speech is difficult in a noisy environment.",
@@ -3218,6 +3311,19 @@
 "fx": {
 "train": 1
 }
+},
+{
+"id": "smelling-salts",
+"name": "Smelling Salts",
+"level": 1,
+"act": "1",
+"text": "Choose an ally next to you. They wake up, if their bleeding has stopped, or their frightened condition goes down by 1.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Apothecary"
 },
 {
 "id": "snagging-strike",
@@ -3277,6 +3383,22 @@
 ],
 "src": "Three Red Moons",
 "suits": "Haunted"
+},
+{
+"id": "soothing-vials",
+"name": "Soothing Vials",
+"text": "The healing chemicals in your versatile vials also help calm a patient’s mind. When a living creature affected by a mental effect regains Hit Points from one of your versatile vials, it can immediately attempt a new Will saving throw to end one mental effect of its choice. It gains a +1 item bonus to the saving throw.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
 },
 {
 "id": "specialty-crafting",
@@ -3665,6 +3787,23 @@
 "cls": [
 "investigator"
 ]
+},
+{
+"id": "thing-in-the-jar",
+"name": "Thing in the Jar",
+"text": "You have used alchemy to create life, a simple creature formed from alchemical materials, reagents, and a bit of your own blood. You gain a familiar, which has the Construct familiar ability; this is permanent, doesn’t require the familiar to have the Tough familiar ability, and doesn’t count against your usual limit of familiar abilities (typically 2). The familiar uses your Intelligence modifier to determine its Perception, Acrobatics, and Stealth modifiers.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 1,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"official": "Alchemical Familiar"
 },
 {
 "id": "tinkering-fingers",
@@ -4444,6 +4583,19 @@
 "kind": "skill"
 },
 {
+"id": "bitter-blood",
+"name": "Bitter Blood",
+"level": 2,
+"act": "Passive",
+"text": "Each morning, you can swallow one of your own poisons without harm. The first creature to bite you that day is exposed to it.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Poisoner"
+},
+{
 "id": "blade-brake",
 "name": "Blade Brake",
 "text": "**Trigger** You would be moved by a forced movement effect.\n**Requirements** You are wielding a melee weapon and are within reach of a hard surface.\nYou plow your weapon into a floor, wall, or another sturdy surface, anchoring yourself in place. If you would be moved 20 feet or more, you are moved only 5 feet. Otherwise, you don't move at all.",
@@ -4602,6 +4754,22 @@
 "kind": "class",
 "cls": [
 "rogue"
+]
+},
+{
+"id": "clotting-elixirs",
+"name": "Clotting Elixirs",
+"text": "Your restorative concoctions have a clotting effect on the drinker’s blood. When a living creature drinks an infused elixir with the healing trait that you have created, it can immediately attempt a DC 10 Flat check to remove any persistent bleed damage.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
 ]
 },
 {
@@ -4772,6 +4940,22 @@
 "commander"
 ],
 "change": "Also works when Dead to Rights is about to hit. Whoever steps in takes the damage and the Wound"
+},
+{
+"id": "demolition-charge",
+"name": "Demolition Charge",
+"text": "You can rig your bombs to inanimate objects in order to cause destruction to the surrounding area.\nAs an activity that takes 1 minute, you attach between one and four bombs to an inanimate object within your reach, such as a chest, door, wall, or column.\nThis creates a hazard in one square occupied by or adjacent to the inanimate object, and the hazard’s Stealth DC to detect it and Thievery DC to disable it are equal to your class DC.\nThe hazard has the following reaction, which you can also trigger as a single action so long as you are within 30 feet of the hazard. The hazard retains its potency until it’s triggered, until the inanimate object moves from its space, or until you make your next daily preparations, whichever comes first.\n**Fire in the Hole** R\n**Trigger** A creature moves into the hazard’s space\n**Effect** The hazard explodes, dealing the bombs’ damage and splash damage to the inanimate object. Combine this damage for the purpose of resistances and weaknesses, and this damage ignores an amount of the object’s Hardness equal to your level. Any creatures adjacent to the hazard take the bombs’ splash damage, similarly combined for the purpose of resistances and weaknesses. As a reminder, since you didn’t throw the bombs, Calculated Splash and similar effects don’t apply.",
+"src": "Advanced Player's Guide",
+"lic": "OGL",
+"level": 2,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
 },
 {
 "id": "devoted-guardian",
@@ -5135,6 +5319,24 @@
 ]
 },
 {
+"id": "improvise-admixture",
+"name": "Improvise Admixture",
+"text": "**Frequency** once per day\n**Requirements** You have fewer than your maximum number of versatile vials, and you’re either holding or wearing an alchemist’s toolkit.\nYou scrounge together enough ingredients from what’s left in your alchemist’s toolkit to produce a few more versatile vials on the fly. Attempt a Crafting check. The DC is usually a standard-difficulty DC for your level, but the GM can assign a different DC based on the circumstances. The number of vials you regain depends on the result of your check (up to your maximum).\n**Critical Success** You regain 3 versatile vials.\n**Success** You regain 2 versatile vials.\n**Failure** You regain 1 versatile vial.\n**Critical Failure** You don’t regain any versatile vials.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"traits": [
+"alchemist",
+"concentrate",
+"manipulate"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "intimidating-prowess",
 "name": "Intimidating Prowess",
 "text": "In situations where you can physically menace the target when you Coerce or Demoralize, you gain a +1 circumstance bonus to your Intimidation check and you ignore the penalty for not sharing a language. If your Strength modifier is +5 or higher and you are a master in Intimidation, this bonus increases to +2.",
@@ -5315,6 +5517,19 @@
 ]
 },
 {
+"id": "look-them-over",
+"name": "Look Them Over",
+"level": 2,
+"act": "1",
+"text": "Look at someone within 10 feet. You learn what poisons, drugs and diseases are in them, and how close they are to dropping.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Apothecary"
+},
+{
 "id": "lunge",
 "name": "Lunge",
 "text": "**Requirements** You are wielding a melee weapon.\nYou attack an enemy at the edge of your reach. Make a Strike with a melee weapon, increasing your reach by 5 feet for that Strike. If the weapon has the disarm, shove, or trip trait, you can use the corresponding action instead of a Strike.",
@@ -5473,6 +5688,19 @@
 ]
 },
 {
+"id": "nose-for-gas",
+"name": "Nose for Gas",
+"level": 2,
+"act": "Passive",
+"text": "You notice bad air, rotten supports and hidden explosives within 60 feet. You also know where a charge would bring a structure down.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Prospector"
+},
+{
 "id": "oil-fire",
 "name": "Oil Fire",
 "text": "**Requirements** You have a foe Grabbed.\nYour armor includes flame-resistant gauntlets with oil-filled finger joints. These joints can split apart, dousing your opponent in flammable oil and then igniting it. The opponent must attempt a Reflex save against your class DC.\n**Critical Success** The grab ends.\n**Success** The grab ends, and the target takes 1 persistent fire damage.\n**Failure** The target takes persistent fire damage equal to half your level.\n**Critical Failure** The target takes persistent fire damage equal to your level.",
@@ -5492,6 +5720,23 @@
 "kind": "class",
 "cls": [
 "inventor"
+]
+},
+{
+"id": "pernicious-poison",
+"name": "Pernicious Poison",
+"text": "You can add a toxic additive to an alchemical poison to make it splash poison on its target. A poison with this additive deals an amount of poison damage equal to the poison’s level if the target succeeds at its initial saving throw against it. A target that critically succeeds at its saving throw against this poison still takes no damage.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"additive",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
 ]
 },
 {
@@ -5527,6 +5772,23 @@
 "kind": "class",
 "cls": [
 "gunslinger"
+]
+},
+{
+"id": "poison-resistance",
+"name": "Poison Resistance",
+"text": "Repeated exposure to toxic reagents has fortified your body against poisons of all kinds.\nYou gain poison resistance equal to half your level, and you gain a +1 status bonus to saving throws against poisons.",
+"src": "Player Core",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"alchemist",
+"druid"
+],
+"kind": "class",
+"cls": [
+"alchemist"
 ]
 },
 {
@@ -5702,6 +5964,23 @@
 "kind": "class",
 "cls": [
 "inventor"
+]
+},
+{
+"id": "revivifying-mutagen",
+"name": "Revivifying Mutagen",
+"text": "**Requirements** You are under the effects of a mutagen.\nYou metabolize a mutagen to heal yourself. You regain 1d6 Hit Points for every 2 levels you have, but the mutagen’s duration immediately ends.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "1",
+"traits": [
+"alchemist",
+"concentrate"
+],
+"kind": "class",
+"cls": [
+"alchemist"
 ]
 },
 {
@@ -5931,6 +6210,23 @@
 "skill"
 ],
 "kind": "skill"
+},
+{
+"id": "smoke-bomb",
+"name": "Smoke Bomb",
+"text": "You can add a tarry additive to an alchemical bomb to make it emit smoke. When thrown, in addition to its normal effects, the bomb creates a cloud of smoke in a 10-foot area. You choose which corner of the target’s space (or the space in which the bomb lands) the cloud is centered on. Creatures within that area have the Concealed condition, and all other creatures are concealed to them. The smoke lasts for 1 minute or until dissipated by a strong wind.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 2,
+"act": "Passive",
+"traits": [
+"additive",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
 },
 {
 "id": "solid-lead",
@@ -6612,6 +6908,39 @@
 ]
 },
 {
+"id": "calculated-splash",
+"name": "Calculated Splash",
+"text": "You have calculated all the angles to maximize a bomb’s splash. When you throw an alchemical bomb with the splash trait, you can cause the bomb to deal splash damage equal to your Intelligence modifier (minimum 0) instead of the normal amount.",
+"src": "Core Rulebook",
+"lic": "OGL",
+"level": 4,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
+"id": "chemical-purification",
+"name": "Chemical Purification",
+"text": "**Frequency** once per round\n**Trigger** You use Quick Alchemy to craft a Kerosene Bottle or Grave Salt, and that bomb’s level is at least 2 levels lower than your advanced alchemy level.\nYou developed a method to chemically purify and consecrate your bombs on the fly. You include this additive mixture when crafting your Kerosene Bottle or Grave Salt. The created bomb deals 1d4 persistent vitality damage in addition to whatever damage it would normally cause. As usual for vitality damage, this damage harms only undead and creatures with void healing.",
+"src": "Lost Omens Knights of Lastwall",
+"lic": "OGL",
+"level": 4,
+"act": "Free",
+"traits": [
+"additive2",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "companions-cry",
 "name": "Companion's Cry",
 "text": "You can urge your companion to do its utmost. You can spend 2 actions to Command an Animal instead of 1 when commanding your animal companion. If you do, your animal companion uses an additional action.",
@@ -6839,6 +7168,41 @@
 ]
 },
 {
+"id": "efficient-alchemy",
+"name": "Efficient Alchemy",
+"text": "Thanks to the time you’ve spent studying and experimenting, you know how to scale your formulas into larger batches that don’t require any additional attention. Increase the number of items you can create each day with Advanced Alchemy to 6 + your Intelligence modifier.\nIn addition, when you Craft alchemical consumables during downtime, you can produce twice as many alchemical items in a single batch without spending additional preparatory time. For instance, if you are creating Patent Medicine, you can craft up to eight elixirs in a single batch using downtime, rather than four. This doesn’t change the amount of alchemical reagents or other ingredients required to craft each item, nor does it change your rate of progress for days past the base downtime spent.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"prereq": [
+"advanced alchemy"
+],
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
+"id": "enduring-alchemy",
+"name": "Enduring Alchemy",
+"text": "You’ve learned how to make your personal energy last just a little bit longer when quickly brewing ad hoc concoctions. When using Quick Alchemy to create an alchemical tool or elixir, that tool or elixir remains potent until the end of your next turn, instead of losing its potency at the start of your next turn.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "fan-the-hammer",
 "name": "Fan the Hammer",
 "level": 4,
@@ -6883,6 +7247,25 @@
 "ranger"
 ],
 "change": "You can also choose undead or people"
+},
+{
+"id": "fire-eater",
+"name": "Fire-Eater",
+"text": "You can mix alchemically preserved peppers into an alchemical food consumable to spice it up with alchemical fire. When the modified alchemical food is consumed, the user’s mouth goes numb temporarily. Once within the next hour, they can spend a single action to breathe a gout of flame in a 15-foot cone. Each creature in the cone takes 1d6 fire damage for every two levels you have with a basic Reflex save against your class DC.",
+"src": "Lost Omens Tian Xia Character Guide",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"additive",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"official": "Numbing Spice Exhalation",
+"change": "It’s a mouthful of kerosene and a match"
 },
 {
 "id": "flash-powder",
@@ -6951,6 +7334,25 @@
 ]
 },
 {
+"id": "good-moonshine",
+"name": "Good Moonshine",
+"text": "**Frequency** once per day\n**Requirements** You have a hand free.\nYou always have a special batch of preserved liquor ready for each day. You serve your liquor to a willing adjacent creature. The creature recovers Hit Points equal to twice your level. Additionally, for 1 hour, all Diplomacy checks to influence the creature gain a +1 status bonus.",
+"src": "Lost Omens Tian Xia Character Guide",
+"lic": "ORC",
+"level": 4,
+"act": "1",
+"traits": [
+"alchemist",
+"healing",
+"manipulate"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"official": "Fermenting Liquors"
+},
+{
 "id": "haft-striker-stance",
 "name": "Haft Striker Stance",
 "text": "**Requirements** You are wielding a two-handed hammer, spear, or polearm.\nYou enter a stance that allows you to leverage the haft of your weapon to brutal effect as an effective and frighteningly efficient weapon in its own right. You treat the haft of your wielded weapon as a simple weapon dealing 1d4 bludgeoning damage. The haft is in the club group and has the agile and finesse traits. The haft shares any fundamental runes attached to the main weapon, so long as it would normally qualify for them.\nWhile in Haft Striker Stance, you can use feats and abilities that normally require you to be wielding two melee weapons each in a different hand, treating the haft as the second weapon, but you can't use abilities that require you to be wielding a two-handed weapon.",
@@ -7012,6 +7414,23 @@
 ],
 "src": "Three Red Moons",
 "suits": "Mad Dog"
+},
+{
+"id": "healing-bomb",
+"name": "Healing Bomb",
+"text": "You can add a foamy catalyst to Patent Medicine to turn it into a topical projectile. You can throw the elixir at a creature within 20 feet as an Interact action to heal that creature and those near it. The target is affected as though it drank the elixir, and each living creature adjacent to it regains HP from the bomb equal to the elixir’s number of damage dice (3 HP for a lesser Patent Medicine, for example).",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"additive",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
 },
 {
 "id": "herd-them",
@@ -7113,10 +7532,28 @@
 ],
 "kind": "class",
 "cls": [
+"alchemist",
 "barbarian",
 "fighter"
 ],
 "change": "Open to everyone, and covers tonics"
+},
+{
+"id": "invigorating-elixir",
+"name": "Invigorating Elixir",
+"text": "You can mix an aromatic salve into an elixir with the healing trait to soothe physical maladies. In addition to its normal effects, the elixir can be imbibed by a creature prevented from doing so (such as a Sickened creature).\nIn addition to its other effects, the elixir attempts to counteract an effect imposing one of the following conditions of the imbiber’s choice: Clumsy, Enfeebled, Sickened, or Stupefied. Use half your level rounded up for the counteract rank and your class DC – 10 for the counteract modifier. The imbiber is then temporarily immune to the effects of this additive for 10 minutes. The additive can’t counteract curses, diseases, or conditions that are part of the creature’s normal state.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"additive",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
 },
 {
 "id": "it-remembers",
@@ -7160,6 +7597,19 @@
 "cls": [
 "fighter"
 ]
+},
+{
+"id": "laudanum",
+"name": "Laudanum",
+"level": 4,
+"act": "1",
+"text": "Dose an ally next to you. They ignore the effects of their Wounds until the fight ends, and are then fatigued until the next morning. Each person can take it once per day.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Apothecary"
 },
 {
 "id": "lie-detector",
@@ -7486,6 +7936,23 @@
 ]
 },
 {
+"id": "regurgitate-mutagen",
+"name": "Regurgitate Mutagen",
+"text": "**Requirements** You are under the effects of a mutagen.\nYou redirect a mutagen within your body to spit a stream of stomach acid at a foe. A creature within 30 feet takes 1d6 acid damage for every 2 levels you have, with a basic Reflex save against your class DC. On a failure, the creature is also Sickened 1 (or Sickened 2 on a critical failure). The mutagen’s duration immediately ends.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "1",
+"traits": [
+"alchemist",
+"manipulate"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "rip-and-tear",
 "name": "Rip and Tear",
 "text": "**Requirements** Your last action dealt piercing or slashing damage using an unarmed Strike granted by a morph or polymorph effect.\nYou've learned to debilitate your enemies in the same way a hunter tears at their prey. Make an unarmed Strike against the same target. If the Strike hits and deals piercing or slashing damage, the target takes an additional 1d6 persistent bleed damage. If you're at least 12th level, increase this to 2d6 persistent bleed damage.",
@@ -7711,6 +8178,19 @@
 ]
 },
 {
+"id": "slow-to-show",
+"name": "Slow to Show",
+"level": 4,
+"act": "Passive",
+"text": "When you prepare a poison, you can delay it. Choose any time up to a day after the victim is exposed for it to start working.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Poisoner"
+},
+{
 "id": "snare-specialist",
 "name": "Snare Specialist",
 "text": "You specialize in creating quick traps to obstruct your enemies on the battlefield. If your proficiency rank in Crafting is expert, you gain the formulas for three common or uncommon snares. If your rank is master, you gain 6. If your rank is legendary, you gain 9.\nEach day during your daily preparations, you can prepare four snares from your formula book for quick deployment; if they normally take 1 minute to Craft, you can Craft them with 3 Interact actions. The number of snares increases to six if you have master proficiency in Crafting and eight if you have legendary proficiency in Crafting. Snares prepared in this way don't cost you any resources to Craft.",
@@ -7861,6 +8341,22 @@
 "suits": "Ironclad"
 },
 {
+"id": "tenacious-toxins",
+"name": "Tenacious Toxins",
+"text": "Your victims tend to expire long before your poisons, since the latter have been specifically formulated to last longer. The maximum duration of any poison you create increases by an amount equal to the poison’s stage 1 interval, to a maximum of twice the poison’s maximum duration.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 4,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "the-harder-they-fall-rogue",
 "name": "The Harder They Fall",
 "text": "You make your foes fall painfully when you trip them. When you successfully Trip an Off-Guard foe, your target takes 1d6 bludgeoning damage. On a critical success, the target takes 1d6 bludgeoning damage plus your sneak attack damage.",
@@ -7876,6 +8372,32 @@
 "rogue"
 ],
 "official": "The Harder They Fall"
+},
+{
+"id": "thin-it-out",
+"name": "Thin It Out",
+"level": 4,
+"act": "Passive",
+"text": "You can make your viscous tonic runny. Throw it as a bomb for the vial’s usual damage, or smear it on something people touch. The next creature to handle it takes the vial’s damage, with a basic Fortitude save against your class DC.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Poisoner"
+},
+{
+"id": "tie-them-together",
+"name": "Tie Them Together",
+"level": 4,
+"act": "1",
+"text": "Bind up to three sticks of dynamite. Each stick after the first adds 1d6 damage, and the burst grows by 5 feet.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Prospector"
 },
 {
 "id": "twin-distraction",
@@ -8811,6 +9333,19 @@
 "suits": "Ironclad"
 },
 {
+"id": "breathe-it-in",
+"name": "Breathe It In",
+"level": 6,
+"act": "2",
+"text": "Use up one of your tonics to spray it as a mist in a 10-foot burst within 20 feet. Everything there that breathes takes the vial’s damage, with a basic Fortitude save against your class DC.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Poisoner"
+},
+{
 "id": "brutal-bully",
 "name": "Brutal Bully",
 "text": "You push your foes around and leave bruises. While raging, when you successfully Disarm, Grapple, Reposition, Shove, or Trip an enemy, you deal that enemy bludgeoning damage equal to your Strength modifier; add this to the damage from a critical success to Trip.",
@@ -8919,6 +9454,23 @@
 ]
 },
 {
+"id": "combine-elixirs",
+"name": "Combine Elixirs",
+"text": "You can add the full ingredients of a second elixir to an elixir you make to create a hybrid concoction. You must expend an additional versatile vial to make this combined elixir, and the ingredients must be for an elixir of the same level or lower that you could create with Quick Alchemy. When this combination elixir is consumed, both the constituent elixirs take effect. For example, you can combine two Lesser Patent Medicine to create a combined elixir that heals twice the normal amount, or you can combine a Lesser Darkvision Elixir with a Lesser Eagle-Eye Elixir to both gain darkvision and find secret doors.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"additive",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "concentrate-fire",
 "name": "Concentrate Fire",
 "level": 6,
@@ -9013,6 +9565,23 @@
 ]
 },
 {
+"id": "debilitating-bomb",
+"name": "Debilitating Bomb",
+"text": "You can add a crystalline additive to an alchemical bomb to have it undermine your enemy. Choose Dazzled, Deafened, Off-Guard, or a –5-foot status penalty to Speeds. If the attack with the bomb hits, in addition to the bomb’s normal effects, the target must succeed at a Fortitude saving throw or take that effect until the start of your next turn. Use your class DC for this saving throw, even if someone else throws the bomb.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"additive",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "dig-in",
 "name": "Dig In",
 "level": 6,
@@ -9024,6 +9593,22 @@
 ],
 "src": "Three Red Moons",
 "suits": "Soldier"
+},
+{
+"id": "directional-bombs",
+"name": "Directional Bombs",
+"text": "You can lob bombs with great force and a precise trajectory to angle the splash in a cone that sprays in a single direction, potentially allowing you to avoid allies and splash deeper into enemy lines. When throwing an alchemical bomb with the splash trait, instead of splashing all squares adjacent to the target, you can create a splash in a 15-foot area. You choose the cone’s direction, but its first square must be a square in the target’s space.\n**Special** If you have the Expanded Splash feat or another ability that increases the radius of splash damage, you can have the splash damage be a 20-foot area.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
 },
 {
 "id": "disarming-stance",
@@ -9065,6 +9650,19 @@
 "gunslinger"
 ],
 "retired": true
+},
+{
+"id": "drop-the-roof",
+"name": "Drop the Roof",
+"level": 6,
+"act": "2",
+"text": "Throw an explosive at the supports of a building, mine or cave. When it goes off, the roof also comes down in a 15-foot burst, which becomes difficult terrain. Anyone who fails the Reflex save is knocked prone.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Prospector"
 },
 {
 "id": "efficient-preparation",
@@ -9113,6 +9711,22 @@
 ],
 "src": "Three Red Moons",
 "suits": "Card Sharp"
+},
+{
+"id": "fortified-elixirs",
+"name": "Fortified Elixirs",
+"text": "Your treatments for diseases and poisons can be very efficacious, though they tend not to last as long. A creature that is under the effect of an infused Antidote or Antiplague that you created can choose to reroll a failed Fortitude saving throw against an appropriate affliction (poison for antidote and disease for antiplague). The creature doesn’t gain the elixir’s usual item bonus to the reroll, and after the reroll, the elixir’s duration immediately ends. This is a fortune effect.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
 },
 {
 "id": "front-page",
@@ -9304,6 +9918,19 @@
 ]
 },
 {
+"id": "locked-jaw",
+"name": "Locked Jaw",
+"level": 6,
+"act": "Passive",
+"text": "When an enemy fails a save against your poison, it can’t speak or use reactions until the end of its next turn.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Poisoner"
+},
+{
 "id": "mature-animal-companion",
 "name": "Mature Animal Companion",
 "text": "Your animal companion becomes a mature animal companion and gains additional capabilities.\nYour animal companion has greater independence.During an encounter, even if you don't use the Command an Animal action, your animal companion can still use 1 action that round on your turn to Strike or Stride (or Burrow, Climb, Fly, or Swim if it has that Speed). It can do this at any point during your turn, as long as you aren't currently taking an action. If it does, that's all the actions it gets that round—you can't Command it later.",
@@ -9339,6 +9966,19 @@
 "cls": [
 "inventor"
 ]
+},
+{
+"id": "morning-dose",
+"name": "Morning Dose",
+"level": 6,
+"act": "Passive",
+"text": "Each morning, up to six people can take a dose from you. Once that day, each of them can reroll a failed save against poison, disease or fear.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Apothecary"
 },
 {
 "id": "munitions-machinist",
@@ -9843,6 +10483,24 @@
 ]
 },
 {
+"id": "slow-burn",
+"name": "Slow Burn",
+"text": "**Frequency** once per round\n**Trigger** You use Advanced Alchemy to craft a Kerosene Bottle, and that bomb’s level is at least 2 levels lower than your Advanced Alchemy level.\nYou add something that burns hotter and longer.\nThe Kerosene Bottle deals 1d4 persistent fire damage in addition to what the Kerosene Bottle would normally cause (for instance, a moderate Kerosene Bottle deals 1d4+2 persistent fire damage).\nA creature taking persistent fire damage from the Kerosene Bottle requires two successful flat checks to end the persistent damage, or one check if the creature had an assisted recovery that reduces the flat check to DC 10.\nThe enhanced Kerosene Bottle burns even underwater, and any attempts to end the persistent damage by using water have no effect.",
+"src": "Lost Omens Legends",
+"lic": "OGL",
+"level": 6,
+"act": "Free",
+"traits": [
+"additive2",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"official": "Artokus's Fire"
+},
+{
 "id": "sly-disarm",
 "name": "Sly Disarm",
 "text": "You can Disarm a creature through sleight of hand rather than brute force. You can use Thievery instead of Athletics when you attempt a Disarm. When you use Thievery to attempt a Disarm and succeed, the target is Off-Guard against the next attack you make before the end of your turn.",
@@ -9964,6 +10622,22 @@
 "rogue"
 ],
 "official": "Stella's Stab and Snag"
+},
+{
+"id": "sticky-poison",
+"name": "Sticky Poison",
+"text": "A combination of additional viscosity and careful application keeps your weapons poisoned even when suffering significant wear and tear.\nIf your Strike with a poisoned weapon would expend its poison without your target attempting an initial save (due to resistance or your Strike being a critical failure, for example), attempt a DC 5. On a success, your weapon remains poisoned.\nIf your Strike with a poisoned weapon succeeds, attempt a DC 17 Flat check. On a success, your weapon remains poisoned until the end of your next turn.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 6,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
 },
 {
 "id": "swift-tracker",
@@ -10737,6 +11411,23 @@
 "kind": "skill"
 },
 {
+"id": "alter-admixture",
+"name": "Alter Admixture",
+"text": "**Requirements** You are holding or wearing an alchemist’s toolkit.\nSometimes, you need to adapt your alchemical mixtures to new situations. In a process that takes 10 minutes, you change an item you created with advanced alchemy into a similar item. You can change an alchemical bomb into another type of alchemical bomb, an elixir into another type of elixir, or a poison into another type of poison. If it’s unclear whether two alchemical consumables are similar, the GM decides. You must know the formula for the new item, and the new item must be of the same or lower item level than the original item. The new item still keeps the infused trait, and it remains potent as long as the original item would have.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"alchemist",
+"exploration"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "ambushing-knockdown",
 "name": "Ambushing Knockdown",
 "text": "**Access** Side with the Washboard Dogs in the gang conflict.\n**Requirements** You're wielding a melee weapon that deals bludgeoning damage and you're Hidden from or Undetected by an enemy.\nYou emerge from hiding and deliver a blow that can knock an enemy sprawling to the ground. You Stride up to half your Speed, but you must end your movement next to a foe you're hidden from or undetected by. You then Strike that enemy with the required weapon; if you hit, the target is knocked Prone.",
@@ -10858,6 +11549,19 @@
 "cls": [
 "rogue"
 ]
+},
+{
+"id": "buried-charge",
+"name": "Buried Charge",
+"level": 8,
+"act": "1 minute",
+"text": "Bury an explosive next to you, with a wire up to 100 feet long. While you hold the other end, you can set it off as an action or a reaction.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Prospector"
 },
 {
 "id": "bursting-shell",
@@ -11099,6 +11803,25 @@
 ]
 },
 {
+"id": "epsom-salts",
+"name": "Epsom Salts",
+"text": "You can mix a blend of crushed flowers and alchemical salt into an alchemical elixir with the healing trait or alchemical food. Choose one of the following effects: reduce the drained condition by 1, reduce the stupefied condition by 1, remove the Dazzled condition, or remove the Deafened condition. The creature who consumes the modified healing elixir or alchemical food gains this benefit in addition to the food or elixir’s normal effects. This has no effect against permanent conditions.",
+"src": "Lost Omens Tian Xia Character Guide",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"additive",
+"alchemist",
+"healing"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"official": "Glitter Crystals"
+},
+{
 "id": "everyone-in-the-parlor",
 "name": "Everyone in the Parlor",
 "level": 8,
@@ -11308,6 +12031,25 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "improved-invigorating-elixir",
+"name": "Improved Invigorating Elixir",
+"text": "Choose physical invigoration or mental invigoration, and add the listed conditions to those you can choose for an invigorating elixir you create to counteract:\n**Physical Invigoration** Blinded, Deafened, Drained, Paralyzed, Slowed\n**Mental Invigoration** Confused, controlled, Fleeing, Frightened, Paralyzed, Slowed.\n**Special** You can select this feat a second time to choose a different type of invigoration and add its options to those you can choose.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"prereq": [
+"Invigorating Elixir"
+],
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
 ]
 },
 {
@@ -11566,6 +12308,22 @@
 ]
 },
 {
+"id": "mutant-physique",
+"name": "Mutant Physique",
+"text": "Basic mutagens that affect your physical form can bring out the beast within you, turn you nigh invincible, or make your body more elastic. While you’re affected by one of the listed mutagens, you get an additional benefit.\n• **Bestial Mutagen** You gain the mutagen’s item bonus to your Intimidation checks. In addition, you increase the damage die size of your claws and jaws by one step, and they gain the deadly d10 trait.\n• **Juggernaut Mutagen** You gain resistance to all physical damage equal to half your level.\n• **Quicksilver Mutagen** You can stretch your legs and Step up to 10 feet, and you can squish and compress your body, allowing you to make it through tight spaces as if you were one size smaller, in addition to any effect from Squeezing.\n**Special** If you can be under the effects of multiple mutagens (with the mutagenist greater field discovery, for example), you get all relevant benefits.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "never-lost-one",
 "name": "Never Lost One",
 "level": 8,
@@ -11718,6 +12476,22 @@
 ]
 },
 {
+"id": "pinpoint-poisoner",
+"name": "Pinpoint Poisoner",
+"text": "Unsuspecting targets are especially vulnerable to your poisons. When you successfully Strike an Off-Guard creature with a poisoned weapon or expose an off-guard creature to an inhaled poison, that creature takes a –2 circumstance penalty to its initial save against that poison.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "positioning-assault",
 "name": "Positioning Assault",
 "text": "**Requirements** You are wielding a two-handed melee weapon and your target is within your reach.\nWith punishing blows, you force your opponent into position. Make a Strike with the required weapon. If you hit, you Reposition the target 5 feet.",
@@ -11859,6 +12633,22 @@
 "kind": "class",
 "cls": [
 "fighter"
+]
+},
+{
+"id": "retaliatory-cleansing",
+"name": "Retaliatory Cleansing",
+"text": "**Trigger** You would take damage from an adjacent creature’s Strike.\n**Requirements** You’re holding holy water or a bomb that deals vitality damage in one of your hands.\nYou twist your hand in front of the blow, ensuring the enemy’s attack shatters the required holy water or bomb. The creature takes the on-hit and splash damage from the holy water or required bomb, not counting any additional effects you would add or apply when you throw the bomb, such as weapon specialization or Calculated Splash. You’re splashed by the holy water or required bomb, although since vitality damage harms only undead and creatures with void healing, it’s unlikely you will take damage.",
+"src": "Lost Omens Knights of Lastwall",
+"lic": "OGL",
+"level": 8,
+"act": "Reaction",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
 ]
 },
 {
@@ -12019,6 +12809,23 @@
 "official": "Guardian Lion Roar"
 },
 {
+"id": "sticky-bomb",
+"name": "Sticky Bomb",
+"text": "You can mix in a sticky additive to an alchemical bomb to make its contents adhere and continue to deal damage. A creature hit by a sticky bomb also takes persistent damage equal to and of the same type as the bomb’s splash damage. Use the splash damage amount listed in the bomb’s stat block, even if you used an ability to change the splash damage dealt. If the bomb already deals persistent damage, combine the two amounts.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 8,
+"act": "Passive",
+"traits": [
+"additive",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "still-walking",
 "name": "Still Walking",
 "level": 8,
@@ -12030,6 +12837,32 @@
 ],
 "src": "Three Red Moons",
 "suits": "Ironclad"
+},
+{
+"id": "strong-stuff",
+"name": "Strong Stuff",
+"level": 8,
+"act": "Passive",
+"text": "When someone at half their Hit Points or fewer drinks your Patent Medicine, they regain the most its dice could give. This works once per day for each person.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Apothecary"
+},
+{
+"id": "stronger-batch",
+"name": "Stronger Batch",
+"level": 8,
+"act": "Passive",
+"text": "Your viscous tonic deals one more die of damage, however you use it.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Poisoner"
 },
 {
 "id": "subtle-shank",
@@ -12169,6 +13002,19 @@
 "cls": [
 "barbarian"
 ]
+},
+{
+"id": "through-the-skin",
+"name": "Through the Skin",
+"level": 8,
+"act": "1",
+"text": "Make an unarmed Strike that deals no damage. If it hits, the target is exposed to a poison of any kind you’re carrying.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Poisoner"
 },
 {
 "id": "through-the-wall",
@@ -12958,6 +13804,25 @@
 "suits": "Sniper"
 },
 {
+"id": "advanced-efficient-alchemy",
+"name": "Advanced Efficient Alchemy",
+"text": "You make an even-larger batch of alchemical items each morning. Increase the maximum number of items you can create with advanced alchemy to 8 + your Intelligence modifier, or to 10 + your Intelligence modifier if you’re 16th level or higher.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"Efficient Alchemy"
+],
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "agile-grace",
 "name": "Agile Grace",
 "text": "Your graceful moves with agile weapons are beyond compare. Your multiple attack penalty with agile weapons and agile unarmed attacks becomes –3 for your second attack and –6 for subsequent attacks (rather than –4 and –8).",
@@ -13094,6 +13959,19 @@
 "cls": [
 "fighter"
 ]
+},
+{
+"id": "cure-all",
+"name": "Cure-All",
+"level": 10,
+"act": "10 minutes, once per day",
+"text": "End one poison, disease, addiction or condition on someone, unless it comes from a Wound or a scar.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Apothecary"
 },
 {
 "id": "cut-from-the-air",
@@ -13385,6 +14263,22 @@
 "suits": "Wagon Master"
 },
 {
+"id": "expanded-splash",
+"name": "Expanded Splash",
+"text": "You can throw bombs at just the right trajectory to create especially large and powerful explosions. When you throw an alchemical bomb and that bomb has the splash trait, you can have the splash damage affect all creatures within 10 feet of the target instead of 5 feet. If you do, you gain a status bonus to the bomb’s splash damage equal to your Intelligence modifier. If you have the bomber 5th-level field discovery, this additional damage applies even if you caused your bomb to deal splash damage equal to your Intelligence modifier instead of the normal amount, allowing your bombs to deal splash damage equal to double your Intelligence modifier.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "fearsome-brute",
 "name": "Fearsome Brute",
 "text": "Fear makes your foes weak and more vulnerable to your attacks. You gain a circumstance bonus to damage rolls for Strikes against Frightened creatures. The bonus is equal to double the target's frightened value.\nIf you're a master in Intimidation, increase the bonus to triple the target's frightened value.",
@@ -13465,6 +14359,25 @@
 "kind": "class",
 "cls": [
 "barbarian"
+]
+},
+{
+"id": "greater-debilitating-bomb",
+"name": "Greater Debilitating Bomb",
+"text": "You have learned enhanced techniques and alchemical secrets that allow you to expand the range of effects you can impose with your bombs. When you use Debilitating Bomb, add the following to the list you can choose from: Clumsy 1, Enfeebled 1, Stupefied 1, or –10-foot status penalty to Speeds.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"Debilitating Bomb"
+],
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
 ]
 },
 {
@@ -13671,6 +14584,23 @@
 ]
 },
 {
+"id": "merciful-elixir",
+"name": "Merciful Elixir",
+"text": "**Frequency** once per round\n**Trigger** You craft Patent Medicine using Quick Alchemy, and that elixir is at least 2 levels lower than your advanced alchemy level\nYou mix a special additive into your elixir that calms the drinker’s body and mind.\nThe Patent Medicine attempts to counteract one fear effect or one effect imposing the Paralyzed condition on the drinker using the item’s level and a counteract modifier equal to your class DC - 10.",
+"src": "Core Rulebook",
+"lic": "OGL",
+"level": 10,
+"act": "Free",
+"traits": [
+"additive2",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
+]
+},
+{
 "id": "methodical-debilitations",
 "name": "Methodical Debilitations",
 "text": "You strategically craft your debilitations to lessen or negate an enemy's tactical advantages. Add the following debilitations to the list you can choose from when you use Debilitating Strike.\n• **Debilitation** The target can't flank or contribute to allies' flanking.\n• **Debilitation** The target doesn't gain a circumstance bonus to AC from Raising a Shield, lesser cover, or standard cover; it gains a +2 circumstance bonus to AC only from greater cover or Taking Cover.",
@@ -13721,6 +14651,19 @@
 "cls": [
 "rogue"
 ]
+},
+{
+"id": "nitroglycerin",
+"name": "Nitroglycerin",
+"level": 10,
+"act": "2, once per day",
+"text": "Throw a bottle up to 30 feet. It goes off as it lands, for 6d6 bludgeoning damage in a 20-foot burst, with a basic Reflex save against your class DC. If you take a Wound before you’ve thrown it that day, it goes off where you stand.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Prospector"
 },
 {
 "id": "nobody-moves",
@@ -13831,6 +14774,38 @@
 "kind": "class",
 "cls": [
 "ranger"
+]
+},
+{
+"id": "poison-the-well",
+"name": "Poison the Well",
+"level": 10,
+"act": "10 minutes, once per day",
+"text": "Put one dose into a well, barrel or cooking pot. Everyone who eats or drinks from it in the next day is exposed.",
+"kind": "class",
+"cls": [
+"alchemist"
+],
+"src": "Three Red Moons",
+"suits": "Poisoner"
+},
+{
+"id": "potent-poisoner",
+"name": "Potent Poisoner",
+"text": "By concentrating your poisons’ toxic components, you make them harder for victims to resist. When you craft an alchemical item with the poison trait by any means, the DC is increased by up to 4, to a maximum of your class DC.",
+"src": "Core Rulebook",
+"lic": "OGL",
+"level": 10,
+"act": "Passive",
+"prereq": [
+"Powerful Alchemy"
+],
+"traits": [
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
 ]
 },
 {
@@ -13987,6 +14962,24 @@
 "kind": "class",
 "cls": [
 "rogue"
+]
+},
+{
+"id": "sour-bomb",
+"name": "Sour Bomb",
+"text": "You can mix ingredients with a powerful sour smell into an alchemical bomb to make its explosion an overpowering stench. Any creature hit by the bomb must attempt a Fortitude save against your class DC in addition to the bomb’s normal effects.\n**Success** The creature is unaffected beyond a strong craving for pickles.\n**Failure** The creature is Sickened 1.\n**Critical Failure** The creature is Sickened 2, and Fleeing for 1 round from the smell.",
+"src": "Lost Omens Tian Xia Character Guide",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"traits": [
+"additive",
+"alchemist",
+"olfactory"
+],
+"kind": "class",
+"cls": [
+"alchemist"
 ]
 },
 {
@@ -14282,6 +15275,23 @@
 "suits": "Clockmaker",
 "prereq": [
 "construct companion"
+]
+},
+{
+"id": "unstable-concoction",
+"name": "Unstable Concoction",
+"text": "You can mix a wondrous yet volatile liquid into an alchemical consumable if it has an initial effect that uses dice. You increase the size of any dice for the item’s initial effect by one step. For instance, you could increase damage from a Moderate Alchemist Fire to 2d10 or healing from a Moderate Patent Medicine to 5d8+12. Because this affects only initial dice, it wouldn’t increase unarmed attack damage from a bestial mutagen, persistent damage from Oil of Vitriol, and the like. When this item is activated, the creature activating it must succeed at a DC 10 Flat check or take acid damage equal to the item’s level.",
+"src": "Player Core 2",
+"lic": "ORC",
+"level": 10,
+"act": "Passive",
+"traits": [
+"additive",
+"alchemist"
+],
+"kind": "class",
+"cls": [
+"alchemist"
 ]
 },
 {

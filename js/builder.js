@@ -1,10 +1,10 @@
 // The builder: Home, then the choices level by level. Laid out like Wanderer's Guide, which our players know.
-import * as E from './engine.js?v=1798892898';
-import { h, modal, closeModal, drawer, toast } from './dom.js?v=1798892898';
-import { note, lines, brief } from './marks.js?v=1798892898';
-import { icon, glyph } from './icons.js?v=1798892898';
-import { pick, slot, badge } from './pick.js?v=1798892898';
-import { statDrawer, rankBadge } from './stats.js?v=1798892898';
+import * as E from './engine.js?v=1798893151';
+import { h, modal, closeModal, drawer, toast } from './dom.js?v=1798893151';
+import { note, lines, brief } from './marks.js?v=1798893151';
+import { icon, glyph } from './icons.js?v=1798893151';
+import { pick, slot, badge } from './pick.js?v=1798893151';
+import { statDrawer, rankBadge } from './stats.js?v=1798893151';
 
 export const STEPS = [{ id: 'home', name: 'Home', icon: 'home' }, { id: 'levels', name: 'Builder', icon: 'hammer' }];
 export const nethys = (name) => 'https://2e.aonprd.com/Search.aspx?q=' + encodeURIComponent(name);
@@ -133,6 +133,7 @@ export function builder(ctx, c, step) {
     }
     for (const from of new Set(folio.map((s) => s.from))) if (!cls.features.some((f) => f.name === from)) { const s = tactics(from); out.push(item('tx' + n, `Tactics (${from})`, s, [h('p', null, 'Add two tactics to your folio.'), h('div', { class: 'pills' }, s.map((x) => x.node))], { at: at(from) })); }
     // automatic bonus progression
+    const book = E.formulaSlots(R, c).filter((s) => s.at === n); if (book.length) { const s = book.map((x) => { const id = c.formulas[x.key], f = id && R.alchemy.get(id); return one(id, slot({ label: x.field && way ? `Select a ${E.cap(x.field === 'healing' ? 'medicine' : x.field)}` : 'Select a Formula', value: id && (f ? f.name : id), bad: wrong('formula-' + x.key), onPick: () => chooseFormula(x), onShow: f && (() => drawer(f.name, () => alchemyText(f))), onClear: () => { delete c.formulas[x.key]; save(); } })); }); out.push(item('book' + n, 'Formula Book', s, [h('p', null, n === 1 ? 'Choose eight items you can make. Each must be level 1, and the first two must suit your subclass.' : `Choose two more items you can make, up to level ${n}.`), h('div', { class: 'pills' }, s.map((x) => x.node))], { at: book.map((x) => 'formula-' + x.key) })); }
     for (const s of E.modSlots(R, c).filter((x) => x.at === n)) { const m = way.mods.find((x) => x.id === c.mods[s.key]), p = one(m, slot({ label: s.key === 'suit' ? 'Select a Suit' : s.key === 'm9' ? 'Select a Boost' : 'Select a Modification', value: m && m.name, bad: wrong('imod-' + s.key), onPick: () => chooseMod(s), onShow: m && (() => drawer(m.name, () => h('p', null, m.text))), onClear: () => { setMod(s, ''); save(); } })); out.push(item('im' + s.key, s.label, [p], [h('p', null, MOD_SAYS[s.key]), p.node, m ? h('p', null, m.text) : null], { at: ['imod-' + s.key] })); }
     if (n === 2 || n === 10) gain('abp' + n, `Attack Potency +${n === 2 ? 1 : 2}`, `You gain a +${n === 2 ? 1 : 2} bonus to attack rolls with all weapons and unarmed attacks.`);
     if (n === 4) gain('abp4', 'Devastating Attacks (2 dice)', 'Your weapon and unarmed Strikes deal two damage dice.');
@@ -155,6 +156,8 @@ export function builder(ctx, c, step) {
     const old = c.items.find((i) => (E.baseItem(R, i) || {}).own), m = way.mods.find((x) => x.id === v); c.items = c.items.filter((i) => i !== old);
     if (m) { c.items.forEach((i) => { if (i.ref.startsWith('armor:')) delete i.worn; }); c.items.push({ ...(old || { uid: E.newId(), qty: 1, found: true }), ref: m.gives, worn: true }); }
   }
+  function chooseFormula(s) { const kind = (k) => (r) => r.x.kind === k;
+    pick({ title: 'Select a Formula', what: 'Formula', selected: c.formulas[s.key], tabs: [['All', () => true], ['Bombs', kind('bomb')], ['Medicine', kind('medicine')], ['Mutagens', kind('mutagen')], ['Poisons', kind('poison')], ['Other', kind('other')]], rows: [...R.alchemy.values()].map((x) => ({ id: x.id, x, name: x.name, lv: x.forms[0].level, text: (x.official || '') + ' ' + x.forms[0].text, tags: [E.cap(x.kind)], problems: E.formulaProblems(R, c, x, s), detail: () => alchemyText(x) })), onPick: (v) => { c.formulas[s.key] = v; save(); } }); }
   function chooseMod(s) { pick({ title: 'Select: ' + s.label, what: 'Modification', selected: c.mods[s.key], rows: way.mods.filter((m) => s.tiers.includes(m.tier)).sort((a, b) => b.tier - a.tier).map((m) => ({ id: m.id, name: m.name, text: m.text, tags: s.key === 'm7' ? [m.tier === 7 ? 'Breakthrough' : 'Initial'] : [], problems: E.innovationProblems(R, c, m, s), detail: () => h('p', null, m.text) })), onPick: (v) => { setMod(s, v); save(); } }); }
   const wayText = (w) => [h('p', null, w.text), w.official || w.skill.length || w.skills ? h('p', { class: 'dim' }, [w.official ? w.official + '.' : null, w.skill.length || w.skills ? `Trained in ${[...(w.skills || []).map(E.cap), w.skill.length ? w.skill.map(E.cap).join(' or ') : null].filter(Boolean).join(' and ')}.` : null, w.key ? `Key attribute: ${w.key.map(name).join(' or ')}.` : null].filter(Boolean).join(' ')) : null, w.features.map((f) => [h('h3', null, f.name, ' ', glyph(f.act), h('small', { class: 'dim' }, ` level ${f.level}`)), lines(f.text)])];
   function chooseTactic(s) {
@@ -222,6 +225,8 @@ export const portrait = (c) => h('span', { class: 'portrait', 'aria-hidden': 'tr
 export const peopleFields = (text) => [text('people', 'People', { eg: 'Yankee, Dixie, Mexican, German, Lakota', options: ['Yankee', 'Dixie', 'Mexican', 'German', 'Lakota', 'Chinese', 'Tejano'] }),
   text('language', 'Languages', { eg: 'English, German, Spanish', options: ['English', 'German', 'Spanish'] }), text('faith', 'Faith', { eg: 'Catholic, Orthodox, Judaism, Shinto', options: ['Catholic', 'Orthodox', 'Judaism', 'Shinto'] }), text('home', 'Home', { eg: 'Montana, Knoxville, Germany, Asia', options: ['Montana', 'Knoxville', 'Germany', 'Asia'] })];
 export const actText = (a) => a.replace(/^1 or 2(?=$|,)/, '1 or 2 actions').replace(/^1(?=$|,)/, '1 action').replace(/^([23])(?=$|,)/, '$1 actions').toLowerCase();
+/** An alchemical item, strength by strength. */
+export const alchemyText = (x, only) => [x.official ? h('p', { class: 'dim' }, `Pathfinder’s ${x.official}.`) : null, (only ? [only] : x.forms).map((f) => [f.grade || !only ? h('h3', null, f.grade || x.name, h('small', { class: 'dim' }, ` level ${f.level}`)) : null, lines(f.text)])];
 export const meta = (f) => [`level ${f.level}`, f.act ? actText(f.act) : null, f.suits ? `suits ${/^[AEIOU]/.test(f.suits) ? 'an' : 'a'} ${f.suits}` : null].filter(Boolean).join(', ');
 /** Everything about a feat, for the side panel. */
 export function featText(f) {

@@ -3467,5 +3467,346 @@
    }
   ],
   "builds": []
+ },
+ {
+  "id": "alchemist",
+  "name": "Alchemist",
+  "hp": 8,
+  "key": [
+   "int"
+  ],
+  "train": 3,
+  "skills": [
+   "crafting"
+  ],
+  "alchemy": true,
+  "spec": 13,
+  "bombs": [
+   [
+    1,
+    1
+   ],
+   [
+    7,
+    2
+   ]
+  ],
+  "best": "Having the right bottle for it.",
+  "fears": "Running out of bottles.",
+  "saves": {
+   "fortitude": [
+    [
+     1,
+     2
+    ]
+   ],
+   "reflex": [
+    [
+     1,
+     2
+    ]
+   ],
+   "will": [
+    [
+     1,
+     1
+    ],
+    [
+     7,
+     2
+    ]
+   ]
+  },
+  "perception": [
+   [
+    1,
+    1
+   ],
+   [
+    9,
+    2
+   ]
+  ],
+  "dc": [
+   [
+    1,
+    1
+   ],
+   [
+    9,
+    2
+   ]
+  ],
+  "armor": {
+   "unarmored": 1,
+   "light": 1,
+   "medium": 1,
+   "heavy": 0
+  },
+  "weapons": {
+   "firearm": {
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      7,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      0
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "other": {
+    "unarmed": [
+     [
+      1,
+      1
+     ],
+     [
+      7,
+      2
+     ]
+    ],
+    "simple": [
+     [
+      1,
+      1
+     ],
+     [
+      7,
+      2
+     ]
+    ],
+    "martial": [
+     [
+      1,
+      0
+     ]
+    ],
+    "advanced": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "features": [
+   {
+    "level": 1,
+    "name": "Alchemy",
+    "text": "You gain the Alchemical Crafting feat, and recognize any alchemical item you have the formula for. Alchemical items aren’t sold in shops."
+   },
+   {
+    "level": 1,
+    "name": "Formula Book",
+    "text": "You know eight formulas at 1st level, and two more at each level after. Two of the first eight must suit your subclass. Knowing an item lets you make every strength of it up to your own level."
+   },
+   {
+    "level": 1,
+    "name": "Versatile Vials",
+    "text": "Each morning, you make 2 plus your Intelligence modifier vials. You regain two for every 10 minutes you spend exploring or catching your breath. Unused vials are ruined the next morning."
+   },
+   {
+    "level": 1,
+    "name": "Advanced Alchemy",
+    "text": "Each morning, you make 4 plus your Intelligence modifier items from your formula book, free and without a check. They last until the next morning."
+   },
+   {
+    "level": 1,
+    "name": "Quick Alchemy",
+    "text": "You need an alchemist’s toolkit and a free hand.\n**Create Consumable** Spend a vial to make any item in your formula book, up to your level. It lasts until the start of your next turn, and its effects last 10 minutes at most.\n**Quick Vial** Make a vial without spending one. You must use it as a bomb, or the way your subclass does, by the end of this turn.",
+    "act": "1"
+   },
+   {
+    "level": 5,
+    "name": "Powerful Alchemy",
+    "text": "When you make an item that allows a saving throw, you can use your class DC in place of its own."
+   },
+   {
+    "level": 7,
+    "name": "Alchemical weapon expertise",
+    "text": "You are an expert with simple weapons, simple guns included, with alchemical bombs and with unarmed attacks."
+   },
+   {
+    "level": 7,
+    "name": "Will expertise",
+    "text": "You are an expert in Will saves."
+   },
+   {
+    "level": 9,
+    "name": "Alchemical expertise",
+    "text": "You are an expert in your alchemist class DC. You regain three vials instead of two."
+   },
+   {
+    "level": 9,
+    "name": "Double Brew",
+    "text": "Quick Alchemy makes two items at once. Each one that isn’t a Quick Vial costs a vial."
+   },
+   {
+    "level": 9,
+    "name": "Perception expertise",
+    "text": "You are an expert in Perception."
+   }
+  ],
+  "wayName": "Alchemist Subclass",
+  "wayText": "Your subclass is what you cook. It decides what your vials are and what they do.",
+  "ways": [
+   {
+    "id": "prospector",
+    "name": "Prospector",
+    "official": "Bomber field",
+    "text": "The one who mixes their own dynamite.",
+    "skill": [],
+    "feats": [
+     "alchemical-crafting"
+    ],
+    "field": "bomb",
+    "fx": {
+     "vial": "stick"
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Short Stick of Dynamite",
+      "text": "Your vials are short sticks. Throw one as a bomb. It goes off as it lands, and deals the vial’s damage as bludgeoning.\nWith one action and two vials, you can make a full stick of dynamite, which uses your class DC.",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 1,
+      "name": "Bomber",
+      "text": "When you throw a bomb that splashes, you can keep the splash to your target alone."
+     },
+     {
+      "level": 1,
+      "name": "Fuse and Crimper",
+      "text": "You start with a crimping tool and a pocketful of fuse.",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 5,
+      "name": "Calculated blast",
+      "text": "Your bombs’ splash damage equals your Intelligence modifier, if that’s higher."
+     }
+    ]
+   },
+   {
+    "id": "apothecary",
+    "name": "Apothecary",
+    "official": "Chirurgeon field",
+    "text": "The one whose medicine works.",
+    "skill": [],
+    "feats": [
+     "alchemical-crafting",
+     "battle-medicine"
+    ],
+    "field": "healing",
+    "fx": {
+     "vial": "bitters",
+     "craftMed": true
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Invigorating Bitters",
+      "text": "You or a willing creature within 20 feet drinks a vial, regains Hit Points equal to its damage, and gains a +1 status bonus to saves until the end of your next turn. Then bitters do nothing more for that person for ten minutes.\nYou can still make an acid vial to throw.",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 1,
+      "name": "Chirurgeon",
+      "text": "You can use Crafting for anything that needs Medicine, from checks to feat requirements."
+     },
+     {
+      "level": 1,
+      "name": "Doctor’s Hands",
+      "text": "You start with the Battle Medicine feat.",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 5,
+      "name": "Fortifying medicine",
+      "text": "Whoever drinks one of your healing items also gains temporary Hit Points equal to your Intelligence modifier for 1 minute."
+     }
+    ]
+   },
+   {
+    "id": "poisoner",
+    "name": "Poisoner",
+    "official": "Toxicologist field",
+    "text": "The one nobody lets near the coffee.",
+    "skill": [],
+    "feats": [
+     "alchemical-crafting"
+    ],
+    "field": "poison",
+    "fx": {
+     "vial": "tonic"
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Viscous Tonic",
+      "text": "Coat a weapon or a round with a vial, and your first hit this turn deals its damage as extra poison damage. Or put it in food or drink. Whoever swallows it takes twice its damage, with a basic Fortitude save against your class DC.\nIt’s too thick to throw.",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 1,
+      "name": "Toxicologist",
+      "text": "You can apply an injury poison with one action. Your poisons work on creatures immune to poison, dealing acid damage instead."
+     },
+     {
+      "level": 1,
+      "name": "Ring",
+      "text": "You start with a ring that hides one dose.",
+      "src": "Three Red Moons"
+     },
+     {
+      "level": 5,
+      "name": "Used to it",
+      "text": "You gain poison resistance equal to half your level."
+     }
+    ]
+   },
+   {
+    "id": "mutagenist",
+    "name": "Mutagenist",
+    "official": "Mutagenist field",
+    "text": "The one who drinks what they make.",
+    "skill": [],
+    "feats": [
+     "alchemical-crafting"
+    ],
+    "field": "mutagen",
+    "fx": {
+     "vial": "acid"
+    },
+    "features": [
+     {
+      "level": 1,
+      "name": "Mutagenist",
+      "text": "When you drink a mutagen, you gain temporary Hit Points equal to your Intelligence modifier plus half your level. They last for 1 minute, and you can’t gain them again in that time.\nYou can drink a vial to ignore one mutagen’s drawback for 1 minute."
+     },
+     {
+      "level": 5,
+      "name": "Altered blood",
+      "text": "When you don’t like your Fortitude save while on a mutagen, you can end the mutagen to reroll it."
+     }
+    ]
+   }
+  ],
+  "builds": []
  }
 ]

@@ -1,8 +1,8 @@
 // The GM's page: invite link, imported party, warnings.
-import * as E from './engine.js?v=1798892898';
-import { h, sure, copy, pickFiles, toast } from './dom.js?v=1798892898';
-import { note } from './marks.js?v=1798892898';
-import { describe } from './app.js?v=1798892898';
+import * as E from './engine.js?v=1798893151';
+import { h, sure, copy, pickFiles, toast } from './dom.js?v=1798893151';
+import { note } from './marks.js?v=1798893151';
+import { describe } from './app.js?v=1798893151';
 export function addToParty(ctx, c) {
   const g = ctx.store.gm(), old = g.party.find((p) => p.c.id === c.id);
   if (old) old.c = c; else g.party.push({ c, accepted: [] });

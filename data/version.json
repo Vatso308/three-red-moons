@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 10,
  "date": "2027-01-02",
  "changes": [
   {
@@ -124,6 +124,12 @@
    "version": 9,
    "date": "2027-01-02",
    "note": "The Inventor is in.",
+   "ids": []
+  },
+  {
+   "version": 10,
+   "date": "2027-01-02",
+   "note": "The Alchemist is in.",
    "ids": []
   }
  ]

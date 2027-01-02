@@ -216,3 +216,13 @@ test('the Steamfitter and the Clockmaker', () => {
   const k = E.construct(R, c); assert.deepEqual([k.hp, k.ac, k.speed, k.strikes.length], [73, 15, 25, 3]); assert.match(k.strikes[0].damage, /^1d8 \+ 3 B$/);
   c.feats = { 'class-4': { id: 'advanced-construct-companion' } }; const u = E.construct(R, c); assert.deepEqual([u.hp, u.ac, u.strikes[0].attack], [80, 16, 6]); assert.match(u.strikes[0].damage, /^2d8 \+ 4 B$/); assert.ok(!ill(c).some((t) => /Advanced Construct/.test(t)));
 });
+test('the Alchemist', () => {
+  const c = E.sanitize(R, { v: 1, level: 5, cls: 'alchemist', way: 'prospector', adjust: { int: 3, dex: 2 }, formulas: { 'f1-0': 'kerosene-bottle', 'f1-1': 'antidote', 'f1-2': 'kerosene-bottle', 'f1-3': 'curare', 'f5-1': 'spider-venom', 'f9-9': 'x' }, feats: { 'class-4': { id: 'efficient-alchemy' } }, play: { vials: 2, brew: { 'kerosene-bottle': 3, 'no good': 2 } } });
+  const t = ill(c).join('\n'), a = E.alchemy(R, c), int = E.attributes(R, c).int, d = E.derive(R, c);
+  assert.match(t, /Antidote: This formula must be a bomb/); assert.match(t, /Kerosene Bottle: This formula is already/); assert.match(t, /Curare: It’s a level 8/); assert.doesNotMatch(t, /Spider Venom|Efficient Alchemy/); assert.equal(c.formulas['f9-9'], undefined);
+  assert.equal(E.formulaSlots(R, c).length, 16); assert.deepEqual([a.max, a.left, a.daily, a.made, a.dice], [2 + int, int, 6 + int, 3, 2]); assert.equal(strike(d, 'Short stick of dynamite').damage, `2d6 bludgeoning + ${Math.max(2, int)} splash`);
+  assert.match(strike(d, 'Kerosene Bottle (moderate), ×3').damage, /^2d8 fire \+ 2 persistent/); assert.equal(E.weaponRank(R, c, { t: 'gun', prof: 'martial' }), 0);
+  c.way = 'poisoner'; assert.ok(!E.derive(R, c).strikes.some((s) => /tonic/i.test(s.name))); c.feats['class-4'] = { id: 'thin-it-out' }; assert.ok(strike(E.derive(R, c), 'Viscous tonic, thinned'));
+  c.way = 'apothecary'; assert.equal(E.derive(R, c).skills.find((s) => s.id === 'medicine').total, E.derive(R, c).skills.find((s) => s.id === 'crafting').total); assert.equal(E.checkPrereq(R, c, 'trained in Medicine', 5, new Set()), 'ok'); assert.equal(E.checkPrereq(R, c, 'expert in Fortitude saves', 5, new Set()), 'ok');
+  c.cls = 'fighter'; assert.equal(E.alchemy(R, c), null);
+});

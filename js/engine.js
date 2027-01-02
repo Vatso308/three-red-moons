@@ -38,7 +38,7 @@ export function indexRules(raw) {
     race: by(raw.races.races), heritage: by(raw.races.heritages), illness: by(raw.races.illnesses), background: by(raw.backgrounds), cls: by(raw.classes), feat: by(raw.feats),
     item: new Map([...[['gun', a.guns], ['melee', a.melee], ['bow', a.bows], ['armor', a.armor], ['shield', a.shields], ['round', a.rounds], ['explosive', a.explosives], ['gear', a.gear]]
       .flatMap(([t, l]) => l.map((x) => [t + ':' + x.id, { ...x, t }]))]),
-    mod: by(a.mods), fitting: by(a.fittings), plate: by(a.plates), work: by(a.workmanship), rune: by(a.runes), wound: by(raw.rules.wounds), scar: by(raw.rules.scars),
+    mod: by(a.mods), fitting: by(a.fittings), plate: by(a.plates), alchemy: by(a.alchemy), work: by(a.workmanship), rune: by(a.runes), wound: by(raw.rules.wounds), scar: by(raw.rules.scars),
   };
 }
 
@@ -52,7 +52,7 @@ export function blankCharacter(R, { level = 3, gp = null } = {}) {
     level, start: { level, money: gp == null ? R.rules.money[level - 1] : Math.max(0, Math.round(gp * 100)) },
     race: '', heritage: '', mark: '', illness: '', brain: '', background: '', cls: '', way: '', animal: '', classSkill: '', group: '', key: '',
     boosts: { race: [], bg: [], b1: [], b5: [], b10: [] }, altBoosts: false, adjust: {},
-    trained: [], tactics: {}, mods: {}, increases: {}, potency: {}, feats: {}, extraFeats: [], items: [], earned: 0, grudge: '',
+    trained: [], tactics: {}, mods: {}, formulas: {}, increases: {}, potency: {}, feats: {}, extraFeats: [], items: [], earned: 0, grudge: '',
     play: { hp: null, wounds: [], scars: [], hero: 1, ready: [], spent: 0 },
   };
 }
@@ -77,6 +77,7 @@ export function sanitize(R, x) {
   c.altBoosts = x.altBoosts === true;
   c.adjust = pick(x.adjust, ABILITIES, (v) => num(v, -10, 10) || null);
   c.tactics = pick(x.tactics, TACTIC_KEYS, (v) => str(v, 80));
+  c.formulas = pick(x.formulas, FORMULA_KEYS, (v) => str(v, 80));
   c.mods = pick(x.mods, MOD_KEYS, (v) => str(v, 80));
   c.trained = list(x.trained, 60).map((s) => str(s, 80)).filter(Boolean);
   c.increases = pick(x.increases, Array.from({ length: MAX_LEVEL }, (_, i) => String(i + 1)), (v) => str(v, 80));
@@ -111,7 +112,7 @@ export function sanitize(R, x) {
     hp: Number.isFinite(p.hp) ? num(p.hp, 0, 999) : null, hero: num(p.hero, 0, 3, 1),
     wounds: list(p.wounds, 3).filter((w) => w && typeof w === 'object').map((w, i) => ({ slot: num(w.slot, 0, 2, i), id: str(w.id, 40), days: Number.isFinite(w.days) ? num(w.days, 0, 99) : null })),
     scars: list(p.scars, 20).map((s) => str(s, 40)),
-    ...(p.rage === true ? { rage: true } : {}), ...(['crit', 'hit', 'miss'].includes(p.over) ? { over: p.over } : {}), ...(Number.isFinite(p.conHp) ? { conHp: num(p.conHp, 0, 999) } : {}), spent: num(p.spent, 0, 3, 0),
+    ...(p.rage === true ? { rage: true } : {}), ...(['crit', 'hit', 'miss'].includes(p.over) ? { over: p.over } : {}), ...(Number.isFinite(p.vials) && p.vials > 0 ? { vials: num(p.vials, 0, 30) } : {}), ...(Object.keys(obj(p.brew)).length ? { brew: Object.fromEntries(Object.entries(p.brew).slice(0, 60).filter(([id, n]) => /^[a-z0-9-]{1,60}$/.test(id) && Number.isFinite(n) && n > 0).map(([id, n]) => [id, num(n, 1, 30)])) } : {}), ...(Number.isFinite(p.conHp) ? { conHp: num(p.conHp, 0, 999) } : {}), spent: num(p.spent, 0, 3, 0),
     ready: [...new Set(list(p.ready, 30).map((s) => str(s, 80)))],
   };
   return c;
@@ -247,6 +248,32 @@ export function construct(R, c) {
     strikes: [hit('Heavy attack', 8, 'B', 'str', [5, 10], a.str + (inc ? 2 : 0) + plus), hit('Quick attack', 6, 'S or P', 'dex', [4, 8], a.str + (inc ? 2 : 0) + plus), ...(m('projectile-launcher') ? [hit('Launcher', 4, 'B or P', 'dex', [5, 10], Math.floor(a.str / 2) + (inc ? 2 : 0) + plus, { range: 30, turret: turret ? ', or 1d6 dice and 60 ft as a turret' : '' })] : [])],
   };
 }
+
+// ---------- alchemy
+const FORMULA_KEYS = [...Array.from({ length: 8 }, (_, i) => `f1-${i}`), ...Array.from({ length: MAX_LEVEL - 1 }, (_, i) => [`f${i + 2}-0`, `f${i + 2}-1`]).flat()];
+/** The places in an alchemist's formula book: {key, at, field}. The first two belong to the research field. */
+export function formulaSlots(R, c) {
+  if (!(R.cls.get(c.cls) || {}).alchemy) return [];
+  return FORMULA_KEYS.map((key) => ({ key, at: +key.slice(1).split('-')[0], field: key === 'f1-0' || key === 'f1-1' ? (wayOf(R, c) || {}).field : '' })).filter((s) => s.at <= c.level);
+}
+const FIELD = { bomb: 'a bomb', healing: 'a healing medicine', poison: 'a poison', mutagen: 'a mutagen' };
+export const suitsField = (x, field) => (field === 'healing' ? x.healing : x.kind === field);
+export function formulaProblems(R, c, x, slot) {
+  const out = [], bad = (text) => out.push({ sev: 'illegal', text });
+  if (x.forms[0].level > slot.at) bad(`It’s a level ${x.forms[0].level} item, learned at level ${slot.at}.`);
+  if (slot.field && !suitsField(x, slot.field)) bad(`This formula must be ${FIELD[slot.field]}.`);
+  if (formulaSlots(R, c).some((s) => s.key !== slot.key && c.formulas[s.key] === x.id)) bad('This formula is already in the book.');
+  return out;
+}
+/** What an alchemist has to work with: vials, the day's items and the known formulas at their best strength. */
+export function alchemy(R, c) {
+  const k = R.cls.get(c.cls); if (!k || !k.alchemy) return null;
+  const L = c.level, int = Math.max(0, attributes(R, c).int), kind = wayFx(R, c).vial, batch = has(R, c, 'advanced-efficient-alchemy') ? 8 : has(R, c, 'efficient-alchemy') ? 6 : 4;
+  const known = [...new Set(formulaSlots(R, c).map((s) => c.formulas[s.key]))].map((id) => R.alchemy.get(id)).filter(Boolean).map((x) => { const form = x.forms.filter((f) => f.level <= L).pop(); return form && { ...x, form, title: form.grade ? `${x.name} (${form.grade.toLowerCase()})` : x.name, made: (c.play.brew || {})[x.id] || 0 }; }).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
+  const dice = (L >= 4 ? 2 : 1) + (kind === 'tonic' && has(R, c, 'stronger-batch') ? 1 : 0), max = 2 + int;
+  return { max, left: Math.max(0, max - (c.play.vials || 0)), back: L >= 9 ? 3 : 2, daily: batch + int, made: known.reduce((n, x) => n + x.made, 0), known, kind, dice, splash: blast(R, c, L >= 4 ? 2 : 1) };
+}
+const blast = (R, c, n) => (n && (wayFx(R, c).vial === 'stick' && c.level >= 5 || has(R, c, 'calculated-splash')) ? Math.max(n, attributes(R, c).int) : n);
 
 // ---------- hunter's tricks
 /** The tricks a ranger knows and the points left to spend on them. */
@@ -443,6 +470,7 @@ export function derive(R, c) {
     const ab = SKILLS[s] || 'int'; const phys = ab === 'str' || ab === 'dex';
     let pen = phys ? check : 0;
     if (s === 'stealth') { if (ar && /Stealth/.test(ar.text) && !noisy) pen = 0; if (noisy) pen = noisy; }
+    if (s === 'medicine' && wayFx(R, c).craftMed && a.int + profBonus(ranks.crafting) + (pot.crafting || 0) > a.wis + profBonus(ranks[s]) + (pot[s] || 0)) return { id: s, name: skillName(s), ability: 'int', rank: ranks.crafting, auto: auto.crafting, potency: pot.crafting || 0, penalty: 0, total: a.int + profBonus(ranks.crafting) + (pot.crafting || 0) + scarMod(s) };
     return { id: s, name: skillName(s), ability: ab, rank: ranks[s], auto: auto[s], potency: pot[s] || 0, penalty: pen, total: a[ab] + profBonus(ranks[s]) + (pot[s] || 0) + pen + gizmo(s) + scarMod(s) };
   });
 
@@ -465,7 +493,7 @@ const UNARMED = {
 };
 function strikes(R, c, a, armPenalty) {
   const L = c.level, dice = damageDice(L), out = [], inn = innovations(R, c), boost = inn.find((m) => m.tier === 9), over = overDamage(R, c), theGun = gunInnovation(R, c), made = wayFx(R, c).innovation;
-  const spec = (r) => (L >= 7 ? (r >= 3 ? 3 : r >= 2 ? 2 : 0) : 0);
+  const spec = (r) => (L >= ((R.cls.get(c.cls) || {}).spec || 7) ? (r >= 3 ? 3 : r >= 2 ? 2 : 0) : 0);
   const make = (w, o = {}) => {
     const rank = weaponRank(R, c, { ...w, ...(o.as || {}) }); const melee = o.melee ?? (w.t === 'melee' || w.t === 'unarmed');
     const ab = melee && !o.thrown ? (hasTrait(w, 'finesse') && a.dex > a.str ? 'dex' : 'str') : 'dex';
@@ -500,6 +528,12 @@ function strikes(R, c, a, armPenalty) {
       if (hasTrait(b, 'built-in pistol')) out.push(make({ ...b, t: 'gun', die: 8, dt: 'P', traits: [] }, { uid: it.uid, name: nm + ', pistol', range: 20, melee: false }));
     }
   }
+  const al = alchemy(R, c);
+  if (al) {
+    const rank = atLevel(R.cls.get(c.cls).bombs, L), bomb = (name, dmg, dt, splash, burn, text) => out.push({ name, rank, attack: a.dex + profBonus(rank) + potencyBonus(L) - armPenalty, map: [5, 10], damage: [dmg && `${dmg} ${dt}`, burn && `${burn} persistent`, splash && `${splash} splash`].filter(Boolean).join(' + ') || 'No damage', range: has(R, c, 'far-lobber') ? 30 : 20, traits: ['Bomb'], melee: false, text });
+    const v = `${al.dice}d6`; if (al.kind === 'stick') bomb('Short stick of dynamite', v, 'bludgeoning', al.splash); else if (al.kind === 'tonic') { if (has(R, c, 'thin-it-out')) bomb('Viscous tonic, thinned', v, 'poison', al.splash); } else bomb('Acid vial', v, 'acid', al.splash);
+    for (const x of al.known) if (x.kind === 'bomb' && x.made) bomb(`${x.title}, ×${x.made}`, x.form.dmg, x.form.dt, blast(R, c, x.form.splash), x.form.burn, x.form.text);
+  }
   const fist = (w) => out.push(make({ t: 'unarmed', prof: 'unarmed', group: 'brawling', ...w }));
   if (UNARMED[c.race]) fist(UNARMED[c.race]);
   if (c.heritage === 'razortooth-goblin') fist({ name: 'Jaws', die: 6, dt: 'P', traits: ['Finesse'] });
@@ -519,7 +553,9 @@ export function checkPrereq(R, c, text, level, heldIds) {
   if (m) {
     const need = RANK_WORDS[m[1]], { ranks } = skillRanks(R, c, level);
     if (m[2] === 'perception') { const k = R.cls.get(c.cls); return k && atLevel(k.perception, level) >= need ? 'ok' : 'fail'; }
+    if ((m[2].match(/^(fortitude|reflex|will) saves?$/))) { const k = R.cls.get(c.cls); return k && atLevel(k.saves[m[2].split(' ')[0]], level) >= need ? 'ok' : 'fail'; }
     if (/at least one skill/.test(m[2])) return Object.values(ranks).some((r) => r >= need) ? 'ok' : 'fail';
+    if (m[2] === 'medicine' && wayFx(R, c).craftMed && (ranks.crafting || 0) >= need) return 'ok';
     if (/recall knowledge/.test(m[2])) return Object.entries(ranks).some(([s, r]) => r >= need && (s.startsWith('lore:') || ['arcana', 'crafting', 'medicine', 'nature', 'occultism', 'religion', 'society'].includes(s))) ? 'ok' : 'fail';
     if (m[2] === 'lore') return Object.entries(ranks).some(([s, r]) => r >= need && s.startsWith('lore:')) ? 'ok' : 'fail';
     const sv = m[2].match(/^(fortitude|reflex|will)( saves?)?$/); if (sv) { const k = R.cls.get(c.cls); return k && atLevel(k.saves[sv[1]], level) >= need ? 'ok' : 'fail'; }
@@ -556,6 +592,7 @@ export function checkPrereq(R, c, text, level, heldIds) {
   if ((m = low.match(/^(armor|weapon|construct) innovation$/))) return wayFx(R, c).innovation === m[1] ? 'ok' : 'fail';
   if (low === 'construct companion') return wayFx(R, c).innovation === 'construct' || heldIds.has('prototype-companion') ? 'ok' : 'fail';
   if (['overdrive', 'initial modification', 'expert overdrive', 'offensive boost'].includes(low)) return c.cls === 'inventor' && level >= ({ 'expert overdrive': 3, 'offensive boost': 9 }[low] || 1) ? 'ok' : 'fail';
+  if (low === 'advanced alchemy' || low === 'powerful alchemy') return c.cls === 'alchemist' && level >= (low[0] === 'p' ? 5 : 1) ? 'ok' : 'fail';
   if (/^\w+ instinct$/.test(low)) { const w = wayOf(R, c); return w && [w.official, w.name].some((x) => x && x.toLowerCase() === low) ? 'ok' : 'fail'; }
   if (low === 'weapon specialization') return c.cls && level >= 7 ? 'ok' : 'fail';
   if (low === 'an animal companion') return heldIds.has('animal-companion') ? 'ok' : 'fail';
@@ -701,6 +738,12 @@ export function validate(R, c) {
     const id = c.mods[s.key], m = id && wayOf(R, c).mods.find((x) => x.id === id), at = 'imod-' + s.key;
     if (!id) bad('feats', at, '', `${s.label}: nothing chosen.`); else if (!m) gone('feats', at, id);
     else { if (!s.tiers.includes(m.tier)) bad('feats', at, id + 'tier', `${m.name} doesn’t fit this choice.`); for (const x of innovationProblems(R, c, m, s)) bad('feats', at, id + x.text, `${m.name}: ${x.text}`); }
+  }
+
+  for (const s of formulaSlots(R, c)) {
+    const id = c.formulas[s.key], x = id && R.alchemy.get(id), at = 'formula-' + s.key;
+    if (!id) bad('feats', at, '', `Formula book, level ${s.at}: a formula hasn’t been chosen.`); else if (!x) gone('feats', at, id);
+    else for (const q of formulaProblems(R, c, x, s)) bad('feats', at, id + q.text, `${x.name}: ${q.text}`);
   }
 
   // 7 gear
